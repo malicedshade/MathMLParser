@@ -1,0 +1,3219 @@
+From: <Saved by Blink>
+Snapshot-Content-Location: https://www.w3.org/TR/MathML3/appendixa.html#parsing_bvar
+Subject: Parsing MathML
+Date: Wed, 22 May 2024 00:17:34 -0700
+MIME-Version: 1.0
+Content-Type: multipart/related;
+	type="text/html";
+	boundary="----MultipartBoundary--n038juJ73MYFDBrhOwEUevaaLZ1Nx6ARAyDWo8kCx8----"
+
+
+------MultipartBoundary--n038juJ73MYFDBrhOwEUevaaLZ1Nx6ARAyDWo8kCx8----
+Content-Type: text/html
+Content-ID: <frame-29FCB90011A5A9A4795A4363F3AED15A@mhtml.blink>
+Content-Transfer-Encoding: quoted-printable
+Content-Location: https://www.w3.org/TR/MathML3/appendixa.html#parsing_bvar
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.=
+w3.org/TR/html4/loose.dtd"><html><head><meta http-equiv=3D"Content-Type" co=
+ntent=3D"text/html; charset=3DUTF-8"><link rel=3D"stylesheet" type=3D"text/=
+css" href=3D"cid:css-e2fac15c-2f8e-4efc-b3a0-2c4b8f0e944d@mhtml.blink" />
+     =20
+      <title>Parsing MathML</title><link rel=3D"stylesheet" type=3D"text/cs=
+s" href=3D"https://www.w3.org/StyleSheets/TR/W3C-REC.css">
+   </head>
+   <body>
+     =20
+      <h1><a name=3D"parsing" id=3D"parsing"></a>A Parsing MathML
+      </h1>
+     =20
+      <!-- TOP NAVIGATION BAR -->
+     =20
+      <div class=3D"minitoc">
+        =20
+         Overview: <a href=3D"https://www.w3.org/TR/MathML3/Overview.html">=
+Mathematical Markup Language (MathML) Version 3.0 2nd Edition</a><br>
+         Previous: 7 <a href=3D"https://www.w3.org/TR/MathML3/chapter7.html=
+">Characters, Entities and Fonts</a><br>
+         Next: B <a href=3D"https://www.w3.org/TR/MathML3/appendixb.html">M=
+edia Types Registrations</a><br><br>
+         A <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html">Parsing=
+ MathML</a><br>
+         &nbsp;&nbsp;&nbsp;&nbsp;A.1 <a href=3D"https://www.w3.org/TR/MathM=
+L3/appendixa.html#parsing.wellformed">Use of MathML as Well-Formed
+            XML</a><br>
+         &nbsp;&nbsp;&nbsp;&nbsp;A.2 <a href=3D"https://www.w3.org/TR/MathM=
+L3/appendixa.html#parsing.usingrnc">Using the RelaxNG Schema for MathML3</a=
+><br>
+         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;A.2.1 <a href=3D"h=
+ttps://www.w3.org/TR/MathML3/appendixa.html#parsing.rnc.full">Full MathML</=
+a><br>
+         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;A.2.2 <a href=3D"h=
+ttps://www.w3.org/TR/MathML3/appendixa.html#parsing.rnc.common">Elements Co=
+mmon to Presentation and Content MathML</a><br>
+         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;A.2.3 <a href=3D"h=
+ttps://www.w3.org/TR/MathML3/appendixa.html#parsing.rnc.pres">The Grammar f=
+or Presentation MathML</a><br>
+         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;A.2.4 <a href=3D"h=
+ttps://www.w3.org/TR/MathML3/appendixa.html#parsing.rnc.strict">The Grammar=
+ for Strict Content MathML3</a><br>
+         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;A.2.5 <a href=3D"h=
+ttps://www.w3.org/TR/MathML3/appendixa.html#parsing.rnc.content">The Gramma=
+r for Content MathML</a><br>
+         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;A.2.6 <a href=3D"h=
+ttps://www.w3.org/TR/MathML3/appendixa.html#parsing.rnc.module">MathML as a=
+ module in a RelaxNG Schema</a><br>
+         &nbsp;&nbsp;&nbsp;&nbsp;A.3 <a href=3D"https://www.w3.org/TR/MathM=
+L3/appendixa.html#parsing.usingdtd">Using the MathML DTD</a><br>
+         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;A.3.1 <a href=3D"h=
+ttps://www.w3.org/TR/MathML3/appendixa.html#interf.validation">Document Val=
+idation Issues</a><br>
+         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;A.3.2 <a href=3D"h=
+ttps://www.w3.org/TR/MathML3/appendixa.html#id.A.3.2">Attribute values in t=
+he MathML DTD</a><br>
+         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;A.3.3 <a href=3D"h=
+ttps://www.w3.org/TR/MathML3/appendixa.html#parsing.doctype">DOCTYPE declar=
+ation for MathML</a><br>
+         &nbsp;&nbsp;&nbsp;&nbsp;A.4 <a href=3D"https://www.w3.org/TR/MathM=
+L3/appendixa.html#parsing.usingxsd">Using the MathML XML Schema</a><br>
+         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;A.4.1 <a href=3D"h=
+ttps://www.w3.org/TR/MathML3/appendixa.html#parsing.schemalocation">Associa=
+ting the MathML schema with MathML fragments</a><br>
+         &nbsp;&nbsp;&nbsp;&nbsp;A.5 <a href=3D"https://www.w3.org/TR/MathM=
+L3/appendixa.html#parsing.mml.xhtml">Parsing MathML in XHTML</a><br>
+         &nbsp;&nbsp;&nbsp;&nbsp;A.6 <a href=3D"https://www.w3.org/TR/MathM=
+L3/appendixa.html#parsing.mml.html">Parsing MathML in HTML</a><br>
+        =20
+      </div>
+     =20
+      <div class=3D"div1">
+         <div class=3D"div2">
+           =20
+            <h2><a name=3D"parsing.wellformed" id=3D"parsing.wellformed"></=
+a>A.1 Use of MathML as Well-Formed
+               XML
+            </h2>
+            <p>A MathML document must be a well-formed XML document using e=
+lements in the MathML
+               namespace as defined by this specification, however it is no=
+t required that the document
+               refer to any specific Document Type Definition (DTD) or sche=
+ma that specifies MathML. It
+               is sometimes advantageous <em>not</em> to specify such a lan=
+guage definition as these
+               files are large, often much larger than the MathML expressio=
+n and unless they have been
+               previously cached by the MathML application, the time taken =
+to fetch the DTD or schema may
+               have an appreciable effect on the processing of the MathML d=
+ocument.
+            </p>
+            <p>Note that if no DTD is specified with a DOCTYPE declaration,=
+ that entity
+               references (for example to refer to MathML characters by nam=
+e) may not be used. The
+               document should be encoded in an encoding (for example UTF-8=
+) in which all needed
+               characters may be encoded as character data, or characters m=
+ay be referenced using numeric
+               character references, for example &amp;#x222B; rather than &=
+amp;int;
+            </p>
+            <p>If a MathML fragment is parsed without a DTD, in other words=
+ as a well-formed XML
+               fragment, it is the responsibility of the processing applica=
+tion to treat the white space
+               characters occurring outside of token elements as not signif=
+icant.
+            </p>
+            <p>However, in many circumstances, especially while producing o=
+r editing MathML, it is
+               useful to use a language definition to constrain the editing=
+ process or to check the
+               correctness of generated files. The following section, <a hr=
+ef=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing.usingrnc">Sectio=
+n&nbsp;A.2 Using the RelaxNG Schema for MathML3</a>,
+               discusses the RelaxNG Schema for MathML3 <a href=3D"https://=
+www.w3.org/TR/MathML3/appendixg.html#RELAX-NG">[RELAX-NG]</a>, which forms =
+a normative
+               part of the specification. Following that, <a href=3D"https:=
+//www.w3.org/TR/MathML3/appendixa.html#parsing.usingxsd">Section&nbsp;A.4 U=
+sing the MathML XML Schema</a>, and <a href=3D"https://www.w3.org/TR/MathML=
+3/appendixa.html#parsing.usingdtd">Section&nbsp;A.3 Using the MathML DTD</a=
+> discuss alternative languages definition using the document type
+               definitions (DTD) and the W3C XML schema language, <a href=
+=3D"https://www.w3.org/TR/MathML3/appendixh.html#XMLSchemas">[XMLSchemas]</=
+a>, both of
+               which are derived from the normative RelaxNG schema automati=
+cally.  One should note that
+               the schema definitions of the language is currently stricter=
+ than the DTD version. That
+               is, a schema validating processor will declare invalid docum=
+ents that are declared valid
+               by a (DTD) validating XML parser. This is partly due to the =
+fact that the XML schema
+               language may express additional constraints not expressable =
+in the DTD, and partly due to
+               the fact that for reasons of compatibility with earlier rele=
+ases, the DTD is intentionally
+               forgiving in some places and does not enforce constraints th=
+at are specified in the text
+               of this specification.
+            </p>
+         </div>
+         <div class=3D"div2">
+           =20
+            <h2><a name=3D"parsing.usingrnc" id=3D"parsing.usingrnc"></a>A.=
+2 Using the RelaxNG Schema for MathML3
+            </h2>
+            <p>MathML documents should be validated using the RelaxNG Schem=
+a for MathML, either in
+               the XML encoding (<a href=3D"https://www.w3.org/Math/RelaxNG=
+/mathml3/mathml3.rng">http://www.w3.org/Math/RelaxNG/mathml3/mathml3.rng</a=
+>)
+               or in compact notation (<a href=3D"https://www.w3.org/Math/R=
+elaxNG/mathml3/mathml3.rnc">http://www.w3.org/Math/RelaxNG/mathml3/mathml3.=
+rnc</a>)
+               which is also shown below.
+            </p>
+            <p>In contrast to DTDs there is no in-document method to associ=
+ate a RelaxNG schema with
+               a document.
+            </p>
+            <p>We provide five RelaxNG schema for MathML3 in five parts:
+              =20
+            </p>
+            <ul>
+               <li>
+                  <p>The grammar for full MathML</p>
+               </li>
+               <li>
+                  <p>The grammar for elements common to Content and Present=
+ation</p>
+               </li>
+               <li>
+                  <p>The grammar for Presentation MathML</p>
+               </li>
+               <li>
+                  <p>The grammar for Strict Content MathML</p>
+               </li>
+               <li>
+                  <p>The grammar for Content MathML3</p>
+               </li>
+            </ul>
+            <div class=3D"div3">
+              =20
+               <h3><a name=3D"parsing.rnc.full" id=3D"parsing.rnc.full"></a=
+>A.2.1 Full MathML
+               </h3>
+               <p>The RelaxNG schema for full MathML builds on the schema d=
+escribing the various parts
+                  of the language which are given in the following sections=
+. It can be found at <a href=3D"https://www.w3.org/Math/RelaxNG/mathml3/mat=
+hml3.rnc">http://www.w3.org/Math/RelaxNG/mathml3/mathml3.rnc</a>.
+               </p><pre>#     This is the Mathematical Markup Language (Mat=
+hML) 3.0, an XML
+#     application for describing mathematical notation and capturing
+#     both its structure and content.
+#
+#     Copyright 1998-2010 W3C (MIT, ERCIM, Keio)
+#=20
+#     Use and distribution of this code are permitted under the terms
+#     W3C Software Notice and License
+#     http://www.w3.org/Consortium/Legal/2002/copyright-software-20021231
+
+
+<b>default</b> <b>namespace</b> <b id=3D"parsing_m">m</b> =3D "http://www.w=
+3.org/1998/Math/MathML"
+
+## Content  MathML
+<b>include</b> "mathml3-content.rnc"=20
+
+## Presentation MathML
+<b>include</b> "mathml3-presentation.rnc"
+
+## math and semantics common to both Content and Presentation
+<b>include</b> "mathml3-common.rnc"
+
+</pre></div>
+            <div class=3D"div3">
+              =20
+               <h3><a name=3D"parsing.rnc.common" id=3D"parsing.rnc.common"=
+></a>A.2.2 Elements Common to Presentation and Content MathML
+               </h3><pre>#     This is the Mathematical Markup Language (Ma=
+thML) 3.0, an XML
+#     application for describing mathematical notation and capturing
+#     both its structure and content.
+#
+#     Copyright 1998-2014 W3C (MIT, ERCIM, Keio, Beihang)
+#=20
+#     Use and distribution of this code are permitted under the terms
+#     W3C Software Notice and License
+#     http://www.w3.org/Consortium/Legal/2002/copyright-software-20021231
+
+
+<b>default</b> <b>namespace</b> <b>m</b> =3D "http://www.w3.org/1998/Math/M=
+athML"
+<b>namespace</b> <b id=3D"parsing_local">local</b> =3D ""
+
+<b id=3D"parsing_start">start</b> =3D <a href=3D"https://www.w3.org/TR/Math=
+ML3/appendixa.html#parsing_math">math</a>
+
+<b id=3D"parsing_math">math</b> =3D <b>element</b> <code>math</code> {<a hr=
+ef=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_math.attributes"=
+>math.attributes</a>,<a href=3D"https://www.w3.org/TR/MathML3/appendixa.htm=
+l#parsing_MathExpression">MathExpression</a>*}
+<b id=3D"parsing_MathExpression">MathExpression</b> =3D <a href=3D"https://=
+www.w3.org/TR/MathML3/appendixa.html#parsing_semantics">semantics</a>
+
+<b id=3D"parsing_NonMathMLAtt">NonMathMLAtt</b> =3D <b>attribute</b> <code>=
+(* - (local:*|m:*)</code>) {xsd:string}=20
+
+<b id=3D"parsing_CommonDeprecatedAtt">CommonDeprecatedAtt</b> =3D <b>attrib=
+ute</b> <code>other</code> {text}?
+
+<b id=3D"parsing_CommonAtt">CommonAtt</b> =3D <b>attribute</b> <code>id</co=
+de> {xsd:ID}?,
+            <b>attribute</b> <code>xref</code> {text}?,
+            <b>attribute</b> <code>class</code> {xsd:NMTOKENS}?,
+            <b>attribute</b> <code>style</code> {xsd:string}?,
+            <b>attribute</b> <code>href</code> {xsd:anyURI}?,
+            <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing=
+_CommonDeprecatedAtt">CommonDeprecatedAtt</a>,
+            <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing=
+_NonMathMLAtt">NonMathMLAtt</a>*
+
+
+<b id=3D"parsing_math.attributes">math.attributes</b> =3D <a href=3D"https:=
+//www.w3.org/TR/MathML3/appendixa.html#parsing_CommonAtt">CommonAtt</a>,
+               <b>attribute</b> <code>display</code> {"block" | "inline"}?,
+               <b>attribute</b> <code>maxwidth</code> {<a href=3D"https://w=
+ww.w3.org/TR/MathML3/appendixa.html#parsing_length">length</a>}?,
+               <b>attribute</b> <code>overflow</code> {"linebreak" | "scrol=
+l" | "elide" | "truncate" | "scale"}?,
+               <b>attribute</b> <code>altimg</code> {xsd:anyURI}?,
+               <b>attribute</b> <code>altimg-width</code> {<a href=3D"https=
+://www.w3.org/TR/MathML3/appendixa.html#parsing_length">length</a>}?,
+               <b>attribute</b> <code>altimg-height</code> {<a href=3D"http=
+s://www.w3.org/TR/MathML3/appendixa.html#parsing_length">length</a>}?,
+               <b>attribute</b> <code>altimg-valign</code> {<a href=3D"http=
+s://www.w3.org/TR/MathML3/appendixa.html#parsing_length">length</a> | "top"=
+ | "middle" | "bottom"}?,
+               <b>attribute</b> <code>alttext</code> {text}?,
+               <b>attribute</b> <code>cdgroup</code> {xsd:anyURI}?,
+               <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#pars=
+ing_math.deprecatedattributes">math.deprecatedattributes</a>
+
+# the mathml3-presentation schema  adds additional attributes
+# to the math element, all those valid on mstyle
+
+<b id=3D"parsing_math.deprecatedattributes">math.deprecatedattributes</b> =
+=3D <b>attribute</b> <code>mode</code> {xsd:string}?,
+                            <b>attribute</b> <code>macros</code> {xsd:strin=
+g}?
+
+
+<b id=3D"parsing_name">name</b> =3D <b>attribute</b> <code>name</code> {xsd=
+:NCName}
+<b id=3D"parsing_cd">cd</b> =3D <b>attribute</b> <code>cd</code> {xsd:NCNam=
+e}
+
+<b id=3D"parsing_src">src</b> =3D <b>attribute</b> <code>src</code> {xsd:an=
+yURI}?
+
+<b id=3D"parsing_annotation">annotation</b> =3D <b>element</b> <code>annota=
+tion</code> {<a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsin=
+g_annotation.attributes">annotation.attributes</a>,text}
+                    =20
+<b id=3D"parsing_annotation-xml.model">annotation-xml.model</b> =3D (<a hre=
+f=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_MathExpression">M=
+athExpression</a>|<a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#p=
+arsing_anyElement">anyElement</a>)*
+
+<b id=3D"parsing_anyElement">anyElement</b> =3D  <b>element</b> (* - m:*) {=
+(<b>attribute</b> <code>*</code> {text}|text| <a href=3D"https://www.w3.org=
+/TR/MathML3/appendixa.html#parsing_anyElement">anyElement</a>)*}
+
+<b id=3D"parsing_annotation-xml">annotation-xml</b> =3D <b>element</b> <cod=
+e>annotation-xml</code> {<a href=3D"https://www.w3.org/TR/MathML3/appendixa=
+.html#parsing_annotation.attributes">annotation.attributes</a>,
+                                         <a href=3D"https://www.w3.org/TR/M=
+athML3/appendixa.html#parsing_annotation-xml.model">annotation-xml.model</a=
+>}
+<b id=3D"parsing_annotation.attributes">annotation.attributes</b> =3D <a hr=
+ef=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_CommonAtt">Commo=
+nAtt</a>,
+	                <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#pa=
+rsing_cd">cd</a>?,
+                        <a href=3D"https://www.w3.org/TR/MathML3/appendixa.=
+html#parsing_name">name</a>?,
+                        <a href=3D"https://www.w3.org/TR/MathML3/appendixa.=
+html#parsing_DefEncAtt">DefEncAtt</a>,
+                        <a href=3D"https://www.w3.org/TR/MathML3/appendixa.=
+html#parsing_src">src</a>?
+
+<b id=3D"parsing_DefEncAtt">DefEncAtt</b> =3D <b>attribute</b> <code>encodi=
+ng</code> {xsd:string}?,
+            <b>attribute</b> <code>definitionURL</code> {xsd:anyURI}?
+
+<b id=3D"parsing_semantics">semantics</b> =3D <b>element</b> <code>semantic=
+s</code> {<a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_s=
+emantics.attributes">semantics.attributes</a>,
+                               <a href=3D"https://www.w3.org/TR/MathML3/app=
+endixa.html#parsing_MathExpression">MathExpression</a>,=20
+                              (<a href=3D"https://www.w3.org/TR/MathML3/app=
+endixa.html#parsing_annotation">annotation</a>|<a href=3D"https://www.w3.or=
+g/TR/MathML3/appendixa.html#parsing_annotation-xml">annotation-xml</a>)*}
+<b id=3D"parsing_semantics.attributes">semantics.attributes</b> =3D <a href=
+=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_CommonAtt">CommonA=
+tt</a>,<a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_DefE=
+ncAtt">DefEncAtt</a>,<a href=3D"https://www.w3.org/TR/MathML3/appendixa.htm=
+l#parsing_cd">cd</a>?,<a href=3D"https://www.w3.org/TR/MathML3/appendixa.ht=
+ml#parsing_name">name</a>?
+
+
+
+<b id=3D"parsing_length">length</b>
+# wrapped for display
+ =3D xsd:string {
+  pattern =3D '\s*((-?[0-9]*([0-9]\.?|\.[0-9])[0-9]*(e[mx]|in|cm|mm|p[xtc]|=
+%)?)|(negative)?((very){0,2}thi(n|
+         ck)|medium)mathspace)\s*'=20
+}
+
+
+</pre></div>
+            <div class=3D"div3">
+              =20
+               <h3><a name=3D"parsing.rnc.pres" id=3D"parsing.rnc.pres"></a=
+>A.2.3 The Grammar for Presentation MathML
+               </h3><pre>#     This is the Mathematical Markup Language (Ma=
+thML) 3.0, an XML
+#     application for describing mathematical notation and capturing
+#     both its structure and content.
+#
+#     Copyright 1998-2014 W3C (MIT, ERCIM, Keio, Beihang)
+#=20
+#     Use and distribution of this code are permitted under the terms
+#     W3C Software Notice and License
+#     http://www.w3.org/Consortium/Legal/2002/copyright-software-20021231
+
+<b>default</b> <b>namespace</b> <b>m</b> =3D "http://www.w3.org/1998/Math/M=
+athML"
+
+<a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_MathExpress=
+ion">MathExpression</a> |=3D <a href=3D"https://www.w3.org/TR/MathML3/appen=
+dixa.html#parsing_PresentationExpression">PresentationExpression</a>
+
+<b id=3D"parsing_ImpliedMrow">ImpliedMrow</b> =3D <a href=3D"https://www.w3=
+.org/TR/MathML3/appendixa.html#parsing_MathExpression">MathExpression</a>*
+
+<b id=3D"parsing_TableRowExpression">TableRowExpression</b> =3D <a href=3D"=
+https://www.w3.org/TR/MathML3/appendixa.html#parsing_mtr">mtr</a>|<a href=
+=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_mlabeledtr">mlabel=
+edtr</a>
+
+<b id=3D"parsing_TableCellExpression">TableCellExpression</b> =3D <a href=
+=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_mtd">mtd</a>
+
+<b id=3D"parsing_MstackExpression">MstackExpression</b> =3D <a href=3D"http=
+s://www.w3.org/TR/MathML3/appendixa.html#parsing_MathExpression">MathExpres=
+sion</a>|<a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_ms=
+carries">mscarries</a>|<a href=3D"https://www.w3.org/TR/MathML3/appendixa.h=
+tml#parsing_msline">msline</a>|<a href=3D"https://www.w3.org/TR/MathML3/app=
+endixa.html#parsing_msrow">msrow</a>|<a href=3D"https://www.w3.org/TR/MathM=
+L3/appendixa.html#parsing_msgroup">msgroup</a>
+
+<b id=3D"parsing_MsrowExpression">MsrowExpression</b> =3D <a href=3D"https:=
+//www.w3.org/TR/MathML3/appendixa.html#parsing_MathExpression">MathExpressi=
+on</a>|<a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_none=
+">none</a>
+
+<b id=3D"parsing_MultiScriptExpression">MultiScriptExpression</b> =3D (<a h=
+ref=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_MathExpression"=
+>MathExpression</a>|<a href=3D"https://www.w3.org/TR/MathML3/appendixa.html=
+#parsing_none">none</a>),(<a href=3D"https://www.w3.org/TR/MathML3/appendix=
+a.html#parsing_MathExpression">MathExpression</a>|<a href=3D"https://www.w3=
+.org/TR/MathML3/appendixa.html#parsing_none">none</a>)
+
+<b id=3D"parsing_mpadded-length">mpadded-length</b>
+# wrapped for display
+ =3D xsd:string {
+  pattern =3D '\s*([\+\-]?[0-9]*([0-9]\.?|\.[0-9])[0-9]*\s*((%?\s*(height|d=
+epth|width)?)|
+         e[mx]|in|cm|mm|p[xtc]|((negative)?((very){0,2}thi(n|ck)|medium)mat=
+hspace))?)\s*' }
+
+<b id=3D"parsing_linestyle">linestyle</b> =3D "none" | "solid" | "dashed"
+
+<b id=3D"parsing_verticalalign">verticalalign</b> =3D
+      "top" |
+      "bottom" |
+      "center" |
+      "baseline" |
+      "axis"
+
+<b id=3D"parsing_columnalignstyle">columnalignstyle</b> =3D "left" | "cente=
+r" | "right"
+
+<b id=3D"parsing_notationstyle">notationstyle</b> =3D
+     "longdiv" |
+     "actuarial" |
+     "radical" |
+     "box" |
+     "roundedbox" |
+     "circle" |
+     "left" |
+     "right" |
+     "top" |
+     "bottom" |
+     "updiagonalstrike" |
+     "downdiagonalstrike" |
+     "verticalstrike" |
+     "horizontalstrike" |
+     "madruwb"
+
+<b id=3D"parsing_idref">idref</b> =3D text
+<b id=3D"parsing_unsigned-integer">unsigned-integer</b> =3D xsd:unsignedLon=
+g
+<b id=3D"parsing_integer">integer</b> =3D xsd:integer
+<b id=3D"parsing_number">number</b> =3D xsd:decimal
+
+<b id=3D"parsing_character">character</b> =3D xsd:string {
+  pattern =3D '\s*\S\s*'}
+
+<b id=3D"parsing_color">color</b>
+# wrapped for display
+ =3D  xsd:string {
+  pattern =3D '\s*((#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?)|[aA][qQ][uU][aA]|[bB]=
+[lL][aA][cC][kK]|
+         [bB][lL][uU][eE]|[fF][uU][cC][hH][sS][iI][aA]|[gG][rR][aA][yY]|[gG=
+][rR][eE][eE][nN]|
+         [lL][iI][mM][eE]|[mM][aA][rR][oO][oO][nN]|[nN][aA][vV][yY]|[oO][lL=
+][iI][vV][eE]|[pP][uU][rR][pP][lL][eE]|
+         [rR][eE][dD]|[sS][iI][lL][vV][eE][rR]|[tT][eE][aA][lL]|[wW][hH][iI=
+][tT][eE]|[yY][eE][lL][lL][oO][wW])\s*'}
+
+
+<b id=3D"parsing_group-alignment">group-alignment</b> =3D "left" | "center"=
+ | "right" | "decimalpoint"
+<b id=3D"parsing_group-alignment-list">group-alignment-list</b> =3D <a href=
+=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_list">list</a> {<a=
+ href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_group-alignme=
+nt">group-alignment</a>+}
+<b id=3D"parsing_group-alignment-list-list">group-alignment-list-list</b> =
+=3D xsd:string {
+  pattern =3D '(\s*\{\s*(left|center|right|decimalpoint)(\s+(left|center|ri=
+ght|decimalpoint))*\})*\s*' }
+<b id=3D"parsing_positive-integer">positive-integer</b> =3D xsd:positiveInt=
+eger
+
+
+<b id=3D"parsing_TokenExpression">TokenExpression</b> =3D <a href=3D"https:=
+//www.w3.org/TR/MathML3/appendixa.html#parsing_mi">mi</a>|<a href=3D"https:=
+//www.w3.org/TR/MathML3/appendixa.html#parsing_mn">mn</a>|<a href=3D"https:=
+//www.w3.org/TR/MathML3/appendixa.html#parsing_mo">mo</a>|<a href=3D"https:=
+//www.w3.org/TR/MathML3/appendixa.html#parsing_mtext">mtext</a>|<a href=3D"=
+https://www.w3.org/TR/MathML3/appendixa.html#parsing_mspace">mspace</a>|<a =
+href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_ms">ms</a>
+
+<b id=3D"parsing_token.content">token.content</b> =3D <a href=3D"https://ww=
+w.w3.org/TR/MathML3/appendixa.html#parsing_mglyph">mglyph</a>|<a href=3D"ht=
+tps://www.w3.org/TR/MathML3/appendixa.html#parsing_malignmark">malignmark</=
+a>|text
+
+<b id=3D"parsing_mi">mi</b> =3D <b>element</b> <code>mi</code> {<a href=3D"=
+https://www.w3.org/TR/MathML3/appendixa.html#parsing_mi.attributes">mi.attr=
+ibutes</a>, <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing=
+_token.content">token.content</a>*}
+<b id=3D"parsing_mi.attributes">mi.attributes</b> =3D=20
+  <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_CommonAtt=
+">CommonAtt</a>,
+  <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_CommonPre=
+sAtt">CommonPresAtt</a>,
+  <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_TokenAtt"=
+>TokenAtt</a>
+
+
+<b id=3D"parsing_mn">mn</b> =3D <b>element</b> <code>mn</code> {<a href=3D"=
+https://www.w3.org/TR/MathML3/appendixa.html#parsing_mn.attributes">mn.attr=
+ibutes</a>, <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing=
+_token.content">token.content</a>*}
+<b id=3D"parsing_mn.attributes">mn.attributes</b> =3D=20
+  <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_CommonAtt=
+">CommonAtt</a>,
+  <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_CommonPre=
+sAtt">CommonPresAtt</a>,
+  <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_TokenAtt"=
+>TokenAtt</a>
+
+
+<b id=3D"parsing_mo">mo</b> =3D <b>element</b> <code>mo</code> {<a href=3D"=
+https://www.w3.org/TR/MathML3/appendixa.html#parsing_mo.attributes">mo.attr=
+ibutes</a>, <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing=
+_token.content">token.content</a>*}
+<b id=3D"parsing_mo.attributes">mo.attributes</b> =3D=20
+  <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_CommonAtt=
+">CommonAtt</a>,
+  <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_CommonPre=
+sAtt">CommonPresAtt</a>,
+  <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_TokenAtt"=
+>TokenAtt</a>,
+  <b>attribute</b> <code>form</code> {"prefix" | "infix" | "postfix"}?,
+  <b>attribute</b> <code>fence</code> {"true" | "false"}?,
+  <b>attribute</b> <code>separator</code> {"true" | "false"}?,
+  <b>attribute</b> <code>lspace</code> {<a href=3D"https://www.w3.org/TR/Ma=
+thML3/appendixa.html#parsing_length">length</a>}?,
+  <b>attribute</b> <code>rspace</code> {<a href=3D"https://www.w3.org/TR/Ma=
+thML3/appendixa.html#parsing_length">length</a>}?,
+  <b>attribute</b> <code>stretchy</code> {"true" | "false"}?,
+  <b>attribute</b> <code>symmetric</code> {"true" | "false"}?,
+  <b>attribute</b> <code>maxsize</code> {<a href=3D"https://www.w3.org/TR/M=
+athML3/appendixa.html#parsing_length">length</a> | "infinity"}?,
+  <b>attribute</b> <code>minsize</code> {<a href=3D"https://www.w3.org/TR/M=
+athML3/appendixa.html#parsing_length">length</a>}?,
+  <b>attribute</b> <code>largeop</code> {"true" | "false"}?,
+  <b>attribute</b> <code>movablelimits</code> {"true" | "false"}?,
+  <b>attribute</b> <code>accent</code> {"true" | "false"}?,
+  <b>attribute</b> <code>linebreak</code> {"auto" | "newline" | "nobreak" |=
+ "goodbreak" | "badbreak"}?,
+  <b>attribute</b> <code>lineleading</code> {<a href=3D"https://www.w3.org/=
+TR/MathML3/appendixa.html#parsing_length">length</a>}?,
+  <b>attribute</b> <code>linebreakstyle</code> {"before" | "after" | "dupli=
+cate" | "infixlinebreakstyle"}?,
+  <b>attribute</b> <code>linebreakmultchar</code> {text}?,
+  <b>attribute</b> <code>indentalign</code> {"left" | "center" | "right" | =
+"auto" | "id"}?,
+  <b>attribute</b> <code>indentshift</code> {<a href=3D"https://www.w3.org/=
+TR/MathML3/appendixa.html#parsing_length">length</a>}?,
+  <b>attribute</b> <code>indenttarget</code> {<a href=3D"https://www.w3.org=
+/TR/MathML3/appendixa.html#parsing_idref">idref</a>}?,
+  <b>attribute</b> <code>indentalignfirst</code> {"left" | "center" | "righ=
+t" | "auto" | "id" | "indentalign"}?,
+  <b>attribute</b> <code>indentshiftfirst</code> {<a href=3D"https://www.w3=
+.org/TR/MathML3/appendixa.html#parsing_length">length</a> | "indentshift"}?=
+,
+  <b>attribute</b> <code>indentalignlast</code> {"left" | "center" | "right=
+" | "auto" | "id" | "indentalign"}?,
+  <b>attribute</b> <code>indentshiftlast</code> {<a href=3D"https://www.w3.=
+org/TR/MathML3/appendixa.html#parsing_length">length</a> | "indentshift"}?
+
+
+<b id=3D"parsing_mtext">mtext</b> =3D <b>element</b> <code>mtext</code> {<a=
+ href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_mtext.attribu=
+tes">mtext.attributes</a>, <a href=3D"https://www.w3.org/TR/MathML3/appendi=
+xa.html#parsing_token.content">token.content</a>*}
+<b id=3D"parsing_mtext.attributes">mtext.attributes</b> =3D=20
+  <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_CommonAtt=
+">CommonAtt</a>,
+  <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_CommonPre=
+sAtt">CommonPresAtt</a>,
+  <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_TokenAtt"=
+>TokenAtt</a>
+
+
+<b id=3D"parsing_mspace">mspace</b> =3D <b>element</b> <code>mspace</code> =
+{<a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_mspace.att=
+ributes">mspace.attributes</a>, empty}
+<b id=3D"parsing_mspace.attributes">mspace.attributes</b> =3D=20
+  <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_CommonAtt=
+">CommonAtt</a>,
+  <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_CommonPre=
+sAtt">CommonPresAtt</a>,
+  <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_TokenAtt"=
+>TokenAtt</a>,
+  <b>attribute</b> <code>width</code> {<a href=3D"https://www.w3.org/TR/Mat=
+hML3/appendixa.html#parsing_length">length</a>}?,
+  <b>attribute</b> <code>height</code> {<a href=3D"https://www.w3.org/TR/Ma=
+thML3/appendixa.html#parsing_length">length</a>}?,
+  <b>attribute</b> <code>depth</code> {<a href=3D"https://www.w3.org/TR/Mat=
+hML3/appendixa.html#parsing_length">length</a>}?,
+  <b>attribute</b> <code>linebreak</code> {"auto" | "newline" | "nobreak" |=
+ "goodbreak" | "badbreak" | "indentingnewline"}?,
+  <b>attribute</b> <code>indentalign</code> {"left" | "center" | "right" | =
+"auto" | "id"}?,
+  <b>attribute</b> <code>indentshift</code> {<a href=3D"https://www.w3.org/=
+TR/MathML3/appendixa.html#parsing_length">length</a>}?,
+  <b>attribute</b> <code>indenttarget</code> {<a href=3D"https://www.w3.org=
+/TR/MathML3/appendixa.html#parsing_idref">idref</a>}?,
+  <b>attribute</b> <code>indentalignfirst</code> {"left" | "center" | "righ=
+t" | "auto" | "id" | "indentalign"}?,
+  <b>attribute</b> <code>indentshiftfirst</code> {<a href=3D"https://www.w3=
+.org/TR/MathML3/appendixa.html#parsing_length">length</a> | "indentshift"}?=
+,
+  <b>attribute</b> <code>indentalignlast</code> {"left" | "center" | "right=
+" | "auto" | "id" | "indentalign"}?,
+  <b>attribute</b> <code>indentshiftlast</code> {<a href=3D"https://www.w3.=
+org/TR/MathML3/appendixa.html#parsing_length">length</a> | "indentshift"}?
+
+
+<b id=3D"parsing_ms">ms</b> =3D <b>element</b> <code>ms</code> {<a href=3D"=
+https://www.w3.org/TR/MathML3/appendixa.html#parsing_ms.attributes">ms.attr=
+ibutes</a>, <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing=
+_token.content">token.content</a>*}
+<b id=3D"parsing_ms.attributes">ms.attributes</b> =3D=20
+  <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_CommonAtt=
+">CommonAtt</a>,
+  <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_CommonPre=
+sAtt">CommonPresAtt</a>,
+  <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_TokenAtt"=
+>TokenAtt</a>,
+  <b>attribute</b> <code>lquote</code> {text}?,
+  <b>attribute</b> <code>rquote</code> {text}?
+
+
+<b id=3D"parsing_mglyph">mglyph</b> =3D <b>element</b> <code>mglyph</code> =
+{<a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_mglyph.att=
+ributes">mglyph.attributes</a>,<a href=3D"https://www.w3.org/TR/MathML3/app=
+endixa.html#parsing_mglyph.deprecatedattributes">mglyph.deprecatedattribute=
+s</a>,empty}
+<b id=3D"parsing_mglyph.attributes">mglyph.attributes</b> =3D=20
+  <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_CommonAtt=
+">CommonAtt</a>,  <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#p=
+arsing_CommonPresAtt">CommonPresAtt</a>,
+  <b>attribute</b> <code>src</code> {xsd:anyURI}?,
+  <b>attribute</b> <code>width</code> {<a href=3D"https://www.w3.org/TR/Mat=
+hML3/appendixa.html#parsing_length">length</a>}?,
+  <b>attribute</b> <code>height</code> {<a href=3D"https://www.w3.org/TR/Ma=
+thML3/appendixa.html#parsing_length">length</a>}?,
+  <b>attribute</b> <code>valign</code> {<a href=3D"https://www.w3.org/TR/Ma=
+thML3/appendixa.html#parsing_length">length</a>}?,
+  <b>attribute</b> <code>alt</code> {text}?
+<b id=3D"parsing_mglyph.deprecatedattributes">mglyph.deprecatedattributes</=
+b> =3D
+  <b>attribute</b> <code>index</code> {<a href=3D"https://www.w3.org/TR/Mat=
+hML3/appendixa.html#parsing_integer">integer</a>}?,
+  <b>attribute</b> <code>mathvariant</code> {"normal" | "bold" | "italic" |=
+ "bold-italic" | "double-struck" | "bold-fraktur" |
+          "script" | "bold-script" | "fraktur" | "sans-serif" | "bold-sans-=
+serif" | "sans-serif-italic" |
+          "sans-serif-bold-italic" | "monospace" | "initial" | "tailed" | "=
+looped" | "stretched"}?,
+  <b>attribute</b> <code>mathsize</code> {"small" | "normal" | "big" | <a h=
+ref=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_length">length<=
+/a>}?,
+  <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_Deprecate=
+dTokenAtt">DeprecatedTokenAtt</a>
+
+<b id=3D"parsing_msline">msline</b> =3D <b>element</b> <code>msline</code> =
+{<a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_msline.att=
+ributes">msline.attributes</a>,empty}
+<b id=3D"parsing_msline.attributes">msline.attributes</b> =3D=20
+  <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_CommonAtt=
+">CommonAtt</a>,  <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#p=
+arsing_CommonPresAtt">CommonPresAtt</a>,
+  <b>attribute</b> <code>position</code> {<a href=3D"https://www.w3.org/TR/=
+MathML3/appendixa.html#parsing_integer">integer</a>}?,
+  <b>attribute</b> <code>length</code> {<a href=3D"https://www.w3.org/TR/Ma=
+thML3/appendixa.html#parsing_unsigned-integer">unsigned-integer</a>}?,
+  <b>attribute</b> <code>leftoverhang</code> {<a href=3D"https://www.w3.org=
+/TR/MathML3/appendixa.html#parsing_length">length</a>}?,
+  <b>attribute</b> <code>rightoverhang</code> {<a href=3D"https://www.w3.or=
+g/TR/MathML3/appendixa.html#parsing_length">length</a>}?,
+  <b>attribute</b> <code>mslinethickness</code> {<a href=3D"https://www.w3.=
+org/TR/MathML3/appendixa.html#parsing_length">length</a> | "thin" | "medium=
+" | "thick"}?
+
+<b id=3D"parsing_none">none</b> =3D <b>element</b> <code>none</code> {<a hr=
+ef=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_none.attributes"=
+>none.attributes</a>,empty}
+<b id=3D"parsing_none.attributes">none.attributes</b> =3D=20
+  <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_CommonAtt=
+">CommonAtt</a>,
+  <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_CommonPre=
+sAtt">CommonPresAtt</a>
+
+<b id=3D"parsing_mprescripts">mprescripts</b> =3D <b>element</b> <code>mpre=
+scripts</code> {<a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#par=
+sing_mprescripts.attributes">mprescripts.attributes</a>,empty}
+<b id=3D"parsing_mprescripts.attributes">mprescripts.attributes</b> =3D=20
+  <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_CommonAtt=
+">CommonAtt</a>,
+  <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_CommonPre=
+sAtt">CommonPresAtt</a>
+
+
+<b id=3D"parsing_CommonPresAtt">CommonPresAtt</b> =3D=20
+  <b>attribute</b> <code>mathcolor</code> {<a href=3D"https://www.w3.org/TR=
+/MathML3/appendixa.html#parsing_color">color</a>}?,
+  <b>attribute</b> <code>mathbackground</code> {<a href=3D"https://www.w3.o=
+rg/TR/MathML3/appendixa.html#parsing_color">color</a> | "transparent"}?
+
+<b id=3D"parsing_TokenAtt">TokenAtt</b> =3D=20
+  <b>attribute</b> <code>mathvariant</code> {"normal" | "bold" | "italic" |=
+ "bold-italic" | "double-struck" | "bold-fraktur" |
+          "script" | "bold-script" | "fraktur" | "sans-serif" | "bold-sans-=
+serif" | "sans-serif-italic" |
+          "sans-serif-bold-italic" | "monospace" | "initial" | "tailed" | "=
+looped" | "stretched"}?,
+  <b>attribute</b> <code>mathsize</code> {"small" | "normal" | "big" | <a h=
+ref=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_length">length<=
+/a>}?,
+  <b>attribute</b> <code>dir</code> {"ltr" | "rtl"}?,
+  <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_Deprecate=
+dTokenAtt">DeprecatedTokenAtt</a>
+
+<b id=3D"parsing_DeprecatedTokenAtt">DeprecatedTokenAtt</b> =3D=20
+  <b>attribute</b> <code>fontfamily</code> {text}?,
+  <b>attribute</b> <code>fontweight</code> {"normal" | "bold"}?,
+  <b>attribute</b> <code>fontstyle</code> {"normal" | "italic"}?,
+  <b>attribute</b> <code>fontsize</code> {<a href=3D"https://www.w3.org/TR/=
+MathML3/appendixa.html#parsing_length">length</a>}?,
+  <b>attribute</b> <code>color</code> {<a href=3D"https://www.w3.org/TR/Mat=
+hML3/appendixa.html#parsing_color">color</a>}?,
+  <b>attribute</b> <code>background</code> {<a href=3D"https://www.w3.org/T=
+R/MathML3/appendixa.html#parsing_color">color</a> | "transparent"}?
+
+<b id=3D"parsing_MalignExpression">MalignExpression</b> =3D <a href=3D"http=
+s://www.w3.org/TR/MathML3/appendixa.html#parsing_maligngroup">maligngroup</=
+a>|<a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_malignma=
+rk">malignmark</a>
+
+<b id=3D"parsing_malignmark">malignmark</b> =3D <b>element</b> <code>malign=
+mark</code> {<a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsin=
+g_malignmark.attributes">malignmark.attributes</a>, empty}
+<b id=3D"parsing_malignmark.attributes">malignmark.attributes</b> =3D=20
+  <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_CommonAtt=
+">CommonAtt</a>, <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#pa=
+rsing_CommonPresAtt">CommonPresAtt</a>,
+  <b>attribute</b> <code>edge</code> {"left" | "right"}?
+
+
+<b id=3D"parsing_maligngroup">maligngroup</b> =3D <b>element</b> <code>mali=
+gngroup</code> {<a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#par=
+sing_maligngroup.attributes">maligngroup.attributes</a>, empty}
+<b id=3D"parsing_maligngroup.attributes">maligngroup.attributes</b> =3D=20
+  <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_CommonAtt=
+">CommonAtt</a>, <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#pa=
+rsing_CommonPresAtt">CommonPresAtt</a>,
+  <b>attribute</b> <code>groupalign</code> {"left" | "center" | "right" | "=
+decimalpoint"}?
+
+
+<b id=3D"parsing_PresentationExpression">PresentationExpression</b> =3D <a =
+href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_TokenExpressio=
+n">TokenExpression</a>|<a href=3D"https://www.w3.org/TR/MathML3/appendixa.h=
+tml#parsing_MalignExpression">MalignExpression</a>|
+                         <a href=3D"https://www.w3.org/TR/MathML3/appendixa=
+.html#parsing_mrow">mrow</a>|<a href=3D"https://www.w3.org/TR/MathML3/appen=
+dixa.html#parsing_mfrac">mfrac</a>|<a href=3D"https://www.w3.org/TR/MathML3=
+/appendixa.html#parsing_msqrt">msqrt</a>|<a href=3D"https://www.w3.org/TR/M=
+athML3/appendixa.html#parsing_mroot">mroot</a>|<a href=3D"https://www.w3.or=
+g/TR/MathML3/appendixa.html#parsing_mstyle">mstyle</a>|<a href=3D"https://w=
+ww.w3.org/TR/MathML3/appendixa.html#parsing_merror">merror</a>|<a href=3D"h=
+ttps://www.w3.org/TR/MathML3/appendixa.html#parsing_mpadded">mpadded</a>|<a=
+ href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_mphantom">mph=
+antom</a>|
+                         <a href=3D"https://www.w3.org/TR/MathML3/appendixa=
+.html#parsing_mfenced">mfenced</a>|<a href=3D"https://www.w3.org/TR/MathML3=
+/appendixa.html#parsing_menclose">menclose</a>|<a href=3D"https://www.w3.or=
+g/TR/MathML3/appendixa.html#parsing_msub">msub</a>|<a href=3D"https://www.w=
+3.org/TR/MathML3/appendixa.html#parsing_msup">msup</a>|<a href=3D"https://w=
+ww.w3.org/TR/MathML3/appendixa.html#parsing_msubsup">msubsup</a>|<a href=3D=
+"https://www.w3.org/TR/MathML3/appendixa.html#parsing_munder">munder</a>|<a=
+ href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_mover">mover<=
+/a>|<a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_mundero=
+ver">munderover</a>|
+                         <a href=3D"https://www.w3.org/TR/MathML3/appendixa=
+.html#parsing_mmultiscripts">mmultiscripts</a>|<a href=3D"https://www.w3.or=
+g/TR/MathML3/appendixa.html#parsing_mtable">mtable</a>|<a href=3D"https://w=
+ww.w3.org/TR/MathML3/appendixa.html#parsing_mstack">mstack</a>|<a href=3D"h=
+ttps://www.w3.org/TR/MathML3/appendixa.html#parsing_mlongdiv">mlongdiv</a>|=
+<a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_maction">ma=
+ction</a>
+
+
+
+<b id=3D"parsing_mrow">mrow</b> =3D <b>element</b> <code>mrow</code> {<a hr=
+ef=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_mrow.attributes"=
+>mrow.attributes</a>, <a href=3D"https://www.w3.org/TR/MathML3/appendixa.ht=
+ml#parsing_MathExpression">MathExpression</a>*}
+<b id=3D"parsing_mrow.attributes">mrow.attributes</b> =3D=20
+  <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_CommonAtt=
+">CommonAtt</a>, <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#pa=
+rsing_CommonPresAtt">CommonPresAtt</a>,
+  <b>attribute</b> <code>dir</code> {"ltr" | "rtl"}?
+
+
+<b id=3D"parsing_mfrac">mfrac</b> =3D <b>element</b> <code>mfrac</code> {<a=
+ href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_mfrac.attribu=
+tes">mfrac.attributes</a>, <a href=3D"https://www.w3.org/TR/MathML3/appendi=
+xa.html#parsing_MathExpression">MathExpression</a>, <a href=3D"https://www.=
+w3.org/TR/MathML3/appendixa.html#parsing_MathExpression">MathExpression</a>=
+}
+<b id=3D"parsing_mfrac.attributes">mfrac.attributes</b> =3D=20
+  <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_CommonAtt=
+">CommonAtt</a>, <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#pa=
+rsing_CommonPresAtt">CommonPresAtt</a>,
+  <b>attribute</b> <code>linethickness</code> {<a href=3D"https://www.w3.or=
+g/TR/MathML3/appendixa.html#parsing_length">length</a> | "thin" | "medium" =
+| "thick"}?,
+  <b>attribute</b> <code>numalign</code> {"left" | "center" | "right"}?,
+  <b>attribute</b> <code>denomalign</code> {"left" | "center" | "right"}?,
+  <b>attribute</b> <code>bevelled</code> {"true" | "false"}?
+
+
+<b id=3D"parsing_msqrt">msqrt</b> =3D <b>element</b> <code>msqrt</code> {<a=
+ href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_msqrt.attribu=
+tes">msqrt.attributes</a>, <a href=3D"https://www.w3.org/TR/MathML3/appendi=
+xa.html#parsing_ImpliedMrow">ImpliedMrow</a>}
+<b id=3D"parsing_msqrt.attributes">msqrt.attributes</b> =3D=20
+  <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_CommonAtt=
+">CommonAtt</a>, <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#pa=
+rsing_CommonPresAtt">CommonPresAtt</a>
+
+
+<b id=3D"parsing_mroot">mroot</b> =3D <b>element</b> <code>mroot</code> {<a=
+ href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_mroot.attribu=
+tes">mroot.attributes</a>, <a href=3D"https://www.w3.org/TR/MathML3/appendi=
+xa.html#parsing_MathExpression">MathExpression</a>, <a href=3D"https://www.=
+w3.org/TR/MathML3/appendixa.html#parsing_MathExpression">MathExpression</a>=
+}
+<b id=3D"parsing_mroot.attributes">mroot.attributes</b> =3D=20
+  <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_CommonAtt=
+">CommonAtt</a>, <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#pa=
+rsing_CommonPresAtt">CommonPresAtt</a>
+
+
+<b id=3D"parsing_mstyle">mstyle</b> =3D <b>element</b> <code>mstyle</code> =
+{<a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_mstyle.att=
+ributes">mstyle.attributes</a>, <a href=3D"https://www.w3.org/TR/MathML3/ap=
+pendixa.html#parsing_ImpliedMrow">ImpliedMrow</a>}
+<b id=3D"parsing_mstyle.attributes">mstyle.attributes</b> =3D=20
+  <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_CommonAtt=
+">CommonAtt</a>, <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#pa=
+rsing_CommonPresAtt">CommonPresAtt</a>,
+  <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_mstyle.sp=
+ecificattributes">mstyle.specificattributes</a>,
+  <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_mstyle.ge=
+neralattributes">mstyle.generalattributes</a>,
+  <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_mstyle.de=
+precatedattributes">mstyle.deprecatedattributes</a>
+
+<b id=3D"parsing_mstyle.specificattributes">mstyle.specificattributes</b> =
+=3D
+  <b>attribute</b> <code>scriptlevel</code> {<a href=3D"https://www.w3.org/=
+TR/MathML3/appendixa.html#parsing_integer">integer</a>}?,
+  <b>attribute</b> <code>displaystyle</code> {"true" | "false"}?,
+  <b>attribute</b> <code>scriptsizemultiplier</code> {<a href=3D"https://ww=
+w.w3.org/TR/MathML3/appendixa.html#parsing_number">number</a>}?,
+  <b>attribute</b> <code>scriptminsize</code> {<a href=3D"https://www.w3.or=
+g/TR/MathML3/appendixa.html#parsing_length">length</a>}?,
+  <b>attribute</b> <code>infixlinebreakstyle</code> {"before" | "after" | "=
+duplicate"}?,
+  <b>attribute</b> <code>decimalpoint</code> {<a href=3D"https://www.w3.org=
+/TR/MathML3/appendixa.html#parsing_character">character</a>}?
+
+<b id=3D"parsing_mstyle.generalattributes">mstyle.generalattributes</b> =3D
+  <b>attribute</b> <code>accent</code> {"true" | "false"}?,
+  <b>attribute</b> <code>accentunder</code> {"true" | "false"}?,
+  <b>attribute</b> <code>align</code> {"left" | "right" | "center"}?,
+  <b>attribute</b> <code>alignmentscope</code> {<a href=3D"https://www.w3.o=
+rg/TR/MathML3/appendixa.html#parsing_list">list</a> {("true" | "false") +}}=
+?,
+  <b>attribute</b> <code>bevelled</code> {"true" | "false"}?,
+  <b>attribute</b> <code>charalign</code> {"left" | "center" | "right"}?,
+  <b>attribute</b> <code>charspacing</code> {<a href=3D"https://www.w3.org/=
+TR/MathML3/appendixa.html#parsing_length">length</a> | "loose" | "medium" |=
+ "tight"}?,
+  <b>attribute</b> <code>close</code> {text}?,
+  <b>attribute</b> <code>columnalign</code> {<a href=3D"https://www.w3.org/=
+TR/MathML3/appendixa.html#parsing_list">list</a> {<a href=3D"https://www.w3=
+.org/TR/MathML3/appendixa.html#parsing_columnalignstyle">columnalignstyle</=
+a>+} }?,
+  <b>attribute</b> <code>columnlines</code> {<a href=3D"https://www.w3.org/=
+TR/MathML3/appendixa.html#parsing_list">list</a> {<a href=3D"https://www.w3=
+.org/TR/MathML3/appendixa.html#parsing_linestyle">linestyle</a> +}}?,
+  <b>attribute</b> <code>columnspacing</code> {<a href=3D"https://www.w3.or=
+g/TR/MathML3/appendixa.html#parsing_list">list</a> {(<a href=3D"https://www=
+.w3.org/TR/MathML3/appendixa.html#parsing_length">length</a>) +}}?,
+  <b>attribute</b> <code>columnspan</code> {<a href=3D"https://www.w3.org/T=
+R/MathML3/appendixa.html#parsing_positive-integer">positive-integer</a>}?,
+  <b>attribute</b> <code>columnwidth</code> {<a href=3D"https://www.w3.org/=
+TR/MathML3/appendixa.html#parsing_list">list</a> {("auto" | <a href=3D"http=
+s://www.w3.org/TR/MathML3/appendixa.html#parsing_length">length</a> | "fit"=
+) +}}?,
+  <b>attribute</b> <code>crossout</code> {<a href=3D"https://www.w3.org/TR/=
+MathML3/appendixa.html#parsing_list">list</a> {("none" | "updiagonalstrike"=
+ | "downdiagonalstrike" | "verticalstrike" | "horizontalstrike")*}}?,
+  <b>attribute</b> <code>denomalign</code> {"left" | "center" | "right"}?,
+  <b>attribute</b> <code>depth</code> {<a href=3D"https://www.w3.org/TR/Mat=
+hML3/appendixa.html#parsing_length">length</a>}?,
+  <b>attribute</b> <code>dir</code> {"ltr" | "rtl"}?,
+  <b>attribute</b> <code>edge</code> {"left" | "right"}?,
+  <b>attribute</b> <code>equalcolumns</code> {"true" | "false"}?,
+  <b>attribute</b> <code>equalrows</code> {"true" | "false"}?,
+  <b>attribute</b> <code>fence</code> {"true" | "false"}?,
+  <b>attribute</b> <code>form</code> {"prefix" | "infix" | "postfix"}?,
+  <b>attribute</b> <code>frame</code> {<a href=3D"https://www.w3.org/TR/Mat=
+hML3/appendixa.html#parsing_linestyle">linestyle</a>}?,
+  <b>attribute</b> <code>framespacing</code> {<a href=3D"https://www.w3.org=
+/TR/MathML3/appendixa.html#parsing_list">list</a> {<a href=3D"https://www.w=
+3.org/TR/MathML3/appendixa.html#parsing_length">length</a>, <a href=3D"http=
+s://www.w3.org/TR/MathML3/appendixa.html#parsing_length">length</a>}}?,
+  <b>attribute</b> <code>groupalign</code> {<a href=3D"https://www.w3.org/T=
+R/MathML3/appendixa.html#parsing_group-alignment-list-list">group-alignment=
+-list-list</a>}?,
+  <b>attribute</b> <code>height</code> {<a href=3D"https://www.w3.org/TR/Ma=
+thML3/appendixa.html#parsing_length">length</a>}?,
+  <b>attribute</b> <code>indentalign</code> {"left" | "center" | "right" | =
+"auto" | "id"}?,
+  <b>attribute</b> <code>indentalignfirst</code> {"left" | "center" | "righ=
+t" | "auto" | "id" | "indentalign"}?,
+  <b>attribute</b> <code>indentalignlast</code> {"left" | "center" | "right=
+" | "auto" | "id" | "indentalign"}?,
+  <b>attribute</b> <code>indentshift</code> {<a href=3D"https://www.w3.org/=
+TR/MathML3/appendixa.html#parsing_length">length</a>}?,
+  <b>attribute</b> <code>indentshiftfirst</code> {<a href=3D"https://www.w3=
+.org/TR/MathML3/appendixa.html#parsing_length">length</a> | "indentshift"}?=
+,
+  <b>attribute</b> <code>indentshiftlast</code> {<a href=3D"https://www.w3.=
+org/TR/MathML3/appendixa.html#parsing_length">length</a> | "indentshift"}?,
+  <b>attribute</b> <code>indenttarget</code> {<a href=3D"https://www.w3.org=
+/TR/MathML3/appendixa.html#parsing_idref">idref</a>}?,
+  <b>attribute</b> <code>largeop</code> {"true" | "false"}?,
+  <b>attribute</b> <code>leftoverhang</code> {<a href=3D"https://www.w3.org=
+/TR/MathML3/appendixa.html#parsing_length">length</a>}?,
+  <b>attribute</b> <code>length</code> {<a href=3D"https://www.w3.org/TR/Ma=
+thML3/appendixa.html#parsing_unsigned-integer">unsigned-integer</a>}?,
+  <b>attribute</b> <code>linebreak</code> {"auto" | "newline" | "nobreak" |=
+ "goodbreak" | "badbreak"}?,
+  <b>attribute</b> <code>linebreakmultchar</code> {text}?,
+  <b>attribute</b> <code>linebreakstyle</code> {"before" | "after" | "dupli=
+cate" | "infixlinebreakstyle"}?,
+  <b>attribute</b> <code>lineleading</code> {<a href=3D"https://www.w3.org/=
+TR/MathML3/appendixa.html#parsing_length">length</a>}?,
+  <b>attribute</b> <code>linethickness</code> {<a href=3D"https://www.w3.or=
+g/TR/MathML3/appendixa.html#parsing_length">length</a> | "thin" | "medium" =
+| "thick"}?,
+  <b>attribute</b> <code>location</code> {"w" | "nw" | "n" | "ne" | "e" | "=
+se" | "s" | "sw"}?,
+  <b>attribute</b> <code>longdivstyle</code> {"lefttop" | "stackedrightrigh=
+t" | "mediumstackedrightright" | "shortstackedrightright" |
+          "righttop" | "left/\right" | "left)(right" | ":right=3Dright" | "=
+stackedleftleft" |
+          "stackedleftlinetop"}?,
+  <b>attribute</b> <code>lquote</code> {text}?,
+  <b>attribute</b> <code>lspace</code> {<a href=3D"https://www.w3.org/TR/Ma=
+thML3/appendixa.html#parsing_length">length</a>}?,
+  <b>attribute</b> <code>mathsize</code> {"small" | "normal" | "big" | <a h=
+ref=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_length">length<=
+/a>}?,
+  <b>attribute</b> <code>mathvariant</code> {"normal" | "bold" | "italic" |=
+ "bold-italic" | "double-struck" | "bold-fraktur" |
+          "script" | "bold-script" | "fraktur" | "sans-serif" | "bold-sans-=
+serif" | "sans-serif-italic" |
+          "sans-serif-bold-italic" | "monospace" | "initial" | "tailed" | "=
+looped" | "stretched"}?,
+  <b>attribute</b> <code>maxsize</code> {<a href=3D"https://www.w3.org/TR/M=
+athML3/appendixa.html#parsing_length">length</a> | "infinity"}?,
+  <b>attribute</b> <code>minlabelspacing</code> {<a href=3D"https://www.w3.=
+org/TR/MathML3/appendixa.html#parsing_length">length</a>}?,
+  <b>attribute</b> <code>minsize</code> {<a href=3D"https://www.w3.org/TR/M=
+athML3/appendixa.html#parsing_length">length</a>}?,
+  <b>attribute</b> <code>movablelimits</code> {"true" | "false"}?,
+  <b>attribute</b> <code>mslinethickness</code> {<a href=3D"https://www.w3.=
+org/TR/MathML3/appendixa.html#parsing_length">length</a> | "thin" | "medium=
+" | "thick"}?,
+  <b>attribute</b> <code>notation</code> {text}?,
+  <b>attribute</b> <code>numalign</code> {"left" | "center" | "right"}?,
+  <b>attribute</b> <code>open</code> {text}?,
+  <b>attribute</b> <code>position</code> {<a href=3D"https://www.w3.org/TR/=
+MathML3/appendixa.html#parsing_integer">integer</a>}?,
+  <b>attribute</b> <code>rightoverhang</code> {<a href=3D"https://www.w3.or=
+g/TR/MathML3/appendixa.html#parsing_length">length</a>}?,
+  <b>attribute</b> <code>rowalign</code> {<a href=3D"https://www.w3.org/TR/=
+MathML3/appendixa.html#parsing_list">list</a> {<a href=3D"https://www.w3.or=
+g/TR/MathML3/appendixa.html#parsing_verticalalign">verticalalign</a>+} }?,
+  <b>attribute</b> <code>rowlines</code> {<a href=3D"https://www.w3.org/TR/=
+MathML3/appendixa.html#parsing_list">list</a> {<a href=3D"https://www.w3.or=
+g/TR/MathML3/appendixa.html#parsing_linestyle">linestyle</a> +}}?,
+  <b>attribute</b> <code>rowspacing</code> {<a href=3D"https://www.w3.org/T=
+R/MathML3/appendixa.html#parsing_list">list</a> {(<a href=3D"https://www.w3=
+.org/TR/MathML3/appendixa.html#parsing_length">length</a>) +}}?,
+  <b>attribute</b> <code>rowspan</code> {<a href=3D"https://www.w3.org/TR/M=
+athML3/appendixa.html#parsing_positive-integer">positive-integer</a>}?,
+  <b>attribute</b> <code>rquote</code> {text}?,
+  <b>attribute</b> <code>rspace</code> {<a href=3D"https://www.w3.org/TR/Ma=
+thML3/appendixa.html#parsing_length">length</a>}?,
+  <b>attribute</b> <code>selection</code> {<a href=3D"https://www.w3.org/TR=
+/MathML3/appendixa.html#parsing_positive-integer">positive-integer</a>}?,
+  <b>attribute</b> <code>separator</code> {"true" | "false"}?,
+  <b>attribute</b> <code>separators</code> {text}?,
+  <b>attribute</b> <code>shift</code> {<a href=3D"https://www.w3.org/TR/Mat=
+hML3/appendixa.html#parsing_integer">integer</a>}?,
+  <b>attribute</b> <code>side</code> {"left" | "right" | "leftoverlap" | "r=
+ightoverlap"}?,
+  <b>attribute</b> <code>stackalign</code> {"left" | "center" | "right" | "=
+decimalpoint"}?,
+  <b>attribute</b> <code>stretchy</code> {"true" | "false"}?,
+  <b>attribute</b> <code>subscriptshift</code> {<a href=3D"https://www.w3.o=
+rg/TR/MathML3/appendixa.html#parsing_length">length</a>}?,
+  <b>attribute</b> <code>superscriptshift</code> {<a href=3D"https://www.w3=
+.org/TR/MathML3/appendixa.html#parsing_length">length</a>}?,
+  <b>attribute</b> <code>symmetric</code> {"true" | "false"}?,
+  <b>attribute</b> <code>valign</code> {<a href=3D"https://www.w3.org/TR/Ma=
+thML3/appendixa.html#parsing_length">length</a>}?,
+  <b>attribute</b> <code>width</code> {<a href=3D"https://www.w3.org/TR/Mat=
+hML3/appendixa.html#parsing_length">length</a>}?
+
+<b id=3D"parsing_mstyle.deprecatedattributes">mstyle.deprecatedattributes</=
+b> =3D
+  <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_Deprecate=
+dTokenAtt">DeprecatedTokenAtt</a>,
+  <b>attribute</b> <code>veryverythinmathspace</code> {<a href=3D"https://w=
+ww.w3.org/TR/MathML3/appendixa.html#parsing_length">length</a>}?,
+  <b>attribute</b> <code>verythinmathspace</code> {<a href=3D"https://www.w=
+3.org/TR/MathML3/appendixa.html#parsing_length">length</a>}?,
+  <b>attribute</b> <code>thinmathspace</code> {<a href=3D"https://www.w3.or=
+g/TR/MathML3/appendixa.html#parsing_length">length</a>}?,
+  <b>attribute</b> <code>mediummathspace</code> {<a href=3D"https://www.w3.=
+org/TR/MathML3/appendixa.html#parsing_length">length</a>}?,
+  <b>attribute</b> <code>thickmathspace</code> {<a href=3D"https://www.w3.o=
+rg/TR/MathML3/appendixa.html#parsing_length">length</a>}?,
+  <b>attribute</b> <code>verythickmathspace</code> {<a href=3D"https://www.=
+w3.org/TR/MathML3/appendixa.html#parsing_length">length</a>}?,
+  <b>attribute</b> <code>veryverythickmathspace</code> {<a href=3D"https://=
+www.w3.org/TR/MathML3/appendixa.html#parsing_length">length</a>}?
+
+<a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_math.attrib=
+utes">math.attributes</a> &amp;=3D <a href=3D"https://www.w3.org/TR/MathML3=
+/appendixa.html#parsing_CommonPresAtt">CommonPresAtt</a>
+<a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_math.attrib=
+utes">math.attributes</a> &amp;=3D <a href=3D"https://www.w3.org/TR/MathML3=
+/appendixa.html#parsing_mstyle.specificattributes">mstyle.specificattribute=
+s</a>
+<a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_math.attrib=
+utes">math.attributes</a> &amp;=3D <a href=3D"https://www.w3.org/TR/MathML3=
+/appendixa.html#parsing_mstyle.generalattributes">mstyle.generalattributes<=
+/a>
+
+
+
+
+<b id=3D"parsing_merror">merror</b> =3D <b>element</b> <code>merror</code> =
+{<a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_merror.att=
+ributes">merror.attributes</a>, <a href=3D"https://www.w3.org/TR/MathML3/ap=
+pendixa.html#parsing_ImpliedMrow">ImpliedMrow</a>}
+<b id=3D"parsing_merror.attributes">merror.attributes</b> =3D=20
+  <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_CommonAtt=
+">CommonAtt</a>, <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#pa=
+rsing_CommonPresAtt">CommonPresAtt</a>
+
+
+<b id=3D"parsing_mpadded">mpadded</b> =3D <b>element</b> <code>mpadded</cod=
+e> {<a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_mpadded=
+.attributes">mpadded.attributes</a>, <a href=3D"https://www.w3.org/TR/MathM=
+L3/appendixa.html#parsing_ImpliedMrow">ImpliedMrow</a>}
+<b id=3D"parsing_mpadded.attributes">mpadded.attributes</b> =3D=20
+  <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_CommonAtt=
+">CommonAtt</a>, <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#pa=
+rsing_CommonPresAtt">CommonPresAtt</a>,
+  <b>attribute</b> <code>height</code> {<a href=3D"https://www.w3.org/TR/Ma=
+thML3/appendixa.html#parsing_mpadded-length">mpadded-length</a>}?,
+  <b>attribute</b> <code>depth</code> {<a href=3D"https://www.w3.org/TR/Mat=
+hML3/appendixa.html#parsing_mpadded-length">mpadded-length</a>}?,
+  <b>attribute</b> <code>width</code> {<a href=3D"https://www.w3.org/TR/Mat=
+hML3/appendixa.html#parsing_mpadded-length">mpadded-length</a>}?,
+  <b>attribute</b> <code>lspace</code> {<a href=3D"https://www.w3.org/TR/Ma=
+thML3/appendixa.html#parsing_mpadded-length">mpadded-length</a>}?,
+  <b>attribute</b> <code>voffset</code> {<a href=3D"https://www.w3.org/TR/M=
+athML3/appendixa.html#parsing_mpadded-length">mpadded-length</a>}?
+
+
+<b id=3D"parsing_mphantom">mphantom</b> =3D <b>element</b> <code>mphantom</=
+code> {<a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_mpha=
+ntom.attributes">mphantom.attributes</a>, <a href=3D"https://www.w3.org/TR/=
+MathML3/appendixa.html#parsing_ImpliedMrow">ImpliedMrow</a>}
+<b id=3D"parsing_mphantom.attributes">mphantom.attributes</b> =3D=20
+  <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_CommonAtt=
+">CommonAtt</a>, <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#pa=
+rsing_CommonPresAtt">CommonPresAtt</a>
+
+
+<b id=3D"parsing_mfenced">mfenced</b> =3D <b>element</b> <code>mfenced</cod=
+e> {<a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_mfenced=
+.attributes">mfenced.attributes</a>, <a href=3D"https://www.w3.org/TR/MathM=
+L3/appendixa.html#parsing_MathExpression">MathExpression</a>*}
+<b id=3D"parsing_mfenced.attributes">mfenced.attributes</b> =3D=20
+  <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_CommonAtt=
+">CommonAtt</a>, <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#pa=
+rsing_CommonPresAtt">CommonPresAtt</a>,
+  <b>attribute</b> <code>open</code> {text}?,
+  <b>attribute</b> <code>close</code> {text}?,
+  <b>attribute</b> <code>separators</code> {text}?
+
+
+<b id=3D"parsing_menclose">menclose</b> =3D <b>element</b> <code>menclose</=
+code> {<a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_menc=
+lose.attributes">menclose.attributes</a>, <a href=3D"https://www.w3.org/TR/=
+MathML3/appendixa.html#parsing_ImpliedMrow">ImpliedMrow</a>}
+<b id=3D"parsing_menclose.attributes">menclose.attributes</b> =3D=20
+  <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_CommonAtt=
+">CommonAtt</a>, <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#pa=
+rsing_CommonPresAtt">CommonPresAtt</a>,
+  <b>attribute</b> <code>notation</code> {text}?
+
+
+<b id=3D"parsing_msub">msub</b> =3D <b>element</b> <code>msub</code> {<a hr=
+ef=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_msub.attributes"=
+>msub.attributes</a>, <a href=3D"https://www.w3.org/TR/MathML3/appendixa.ht=
+ml#parsing_MathExpression">MathExpression</a>, <a href=3D"https://www.w3.or=
+g/TR/MathML3/appendixa.html#parsing_MathExpression">MathExpression</a>}
+<b id=3D"parsing_msub.attributes">msub.attributes</b> =3D=20
+  <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_CommonAtt=
+">CommonAtt</a>, <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#pa=
+rsing_CommonPresAtt">CommonPresAtt</a>,
+  <b>attribute</b> <code>subscriptshift</code> {<a href=3D"https://www.w3.o=
+rg/TR/MathML3/appendixa.html#parsing_length">length</a>}?
+
+
+<b id=3D"parsing_msup">msup</b> =3D <b>element</b> <code>msup</code> {<a hr=
+ef=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_msup.attributes"=
+>msup.attributes</a>, <a href=3D"https://www.w3.org/TR/MathML3/appendixa.ht=
+ml#parsing_MathExpression">MathExpression</a>, <a href=3D"https://www.w3.or=
+g/TR/MathML3/appendixa.html#parsing_MathExpression">MathExpression</a>}
+<b id=3D"parsing_msup.attributes">msup.attributes</b> =3D=20
+  <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_CommonAtt=
+">CommonAtt</a>, <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#pa=
+rsing_CommonPresAtt">CommonPresAtt</a>,
+  <b>attribute</b> <code>superscriptshift</code> {<a href=3D"https://www.w3=
+.org/TR/MathML3/appendixa.html#parsing_length">length</a>}?
+
+
+<b id=3D"parsing_msubsup">msubsup</b> =3D <b>element</b> <code>msubsup</cod=
+e> {<a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_msubsup=
+.attributes">msubsup.attributes</a>, <a href=3D"https://www.w3.org/TR/MathM=
+L3/appendixa.html#parsing_MathExpression">MathExpression</a>, <a href=3D"ht=
+tps://www.w3.org/TR/MathML3/appendixa.html#parsing_MathExpression">MathExpr=
+ession</a>, <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing=
+_MathExpression">MathExpression</a>}
+<b id=3D"parsing_msubsup.attributes">msubsup.attributes</b> =3D=20
+  <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_CommonAtt=
+">CommonAtt</a>, <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#pa=
+rsing_CommonPresAtt">CommonPresAtt</a>,
+  <b>attribute</b> <code>subscriptshift</code> {<a href=3D"https://www.w3.o=
+rg/TR/MathML3/appendixa.html#parsing_length">length</a>}?,
+  <b>attribute</b> <code>superscriptshift</code> {<a href=3D"https://www.w3=
+.org/TR/MathML3/appendixa.html#parsing_length">length</a>}?
+
+
+<b id=3D"parsing_munder">munder</b> =3D <b>element</b> <code>munder</code> =
+{<a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_munder.att=
+ributes">munder.attributes</a>, <a href=3D"https://www.w3.org/TR/MathML3/ap=
+pendixa.html#parsing_MathExpression">MathExpression</a>, <a href=3D"https:/=
+/www.w3.org/TR/MathML3/appendixa.html#parsing_MathExpression">MathExpressio=
+n</a>}
+<b id=3D"parsing_munder.attributes">munder.attributes</b> =3D=20
+  <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_CommonAtt=
+">CommonAtt</a>, <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#pa=
+rsing_CommonPresAtt">CommonPresAtt</a>,
+  <b>attribute</b> <code>accentunder</code> {"true" | "false"}?,
+  <b>attribute</b> <code>align</code> {"left" | "right" | "center"}?
+
+
+<b id=3D"parsing_mover">mover</b> =3D <b>element</b> <code>mover</code> {<a=
+ href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_mover.attribu=
+tes">mover.attributes</a>, <a href=3D"https://www.w3.org/TR/MathML3/appendi=
+xa.html#parsing_MathExpression">MathExpression</a>, <a href=3D"https://www.=
+w3.org/TR/MathML3/appendixa.html#parsing_MathExpression">MathExpression</a>=
+}
+<b id=3D"parsing_mover.attributes">mover.attributes</b> =3D=20
+  <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_CommonAtt=
+">CommonAtt</a>, <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#pa=
+rsing_CommonPresAtt">CommonPresAtt</a>,
+  <b>attribute</b> <code>accent</code> {"true" | "false"}?,
+  <b>attribute</b> <code>align</code> {"left" | "right" | "center"}?
+
+
+<b id=3D"parsing_munderover">munderover</b> =3D <b>element</b> <code>munder=
+over</code> {<a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsin=
+g_munderover.attributes">munderover.attributes</a>, <a href=3D"https://www.=
+w3.org/TR/MathML3/appendixa.html#parsing_MathExpression">MathExpression</a>=
+, <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_MathExpre=
+ssion">MathExpression</a>, <a href=3D"https://www.w3.org/TR/MathML3/appendi=
+xa.html#parsing_MathExpression">MathExpression</a>}
+<b id=3D"parsing_munderover.attributes">munderover.attributes</b> =3D=20
+  <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_CommonAtt=
+">CommonAtt</a>, <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#pa=
+rsing_CommonPresAtt">CommonPresAtt</a>,
+  <b>attribute</b> <code>accent</code> {"true" | "false"}?,
+  <b>attribute</b> <code>accentunder</code> {"true" | "false"}?,
+  <b>attribute</b> <code>align</code> {"left" | "right" | "center"}?
+
+
+<b id=3D"parsing_mmultiscripts">mmultiscripts</b> =3D <b>element</b> <code>=
+mmultiscripts</code> {<a href=3D"https://www.w3.org/TR/MathML3/appendixa.ht=
+ml#parsing_mmultiscripts.attributes">mmultiscripts.attributes</a>, <a href=
+=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_MathExpression">Ma=
+thExpression</a>,<a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#pa=
+rsing_MultiScriptExpression">MultiScriptExpression</a>*,(<a href=3D"https:/=
+/www.w3.org/TR/MathML3/appendixa.html#parsing_mprescripts">mprescripts</a>,=
+<a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_MultiScript=
+Expression">MultiScriptExpression</a>*)?}
+<b id=3D"parsing_mmultiscripts.attributes">mmultiscripts.attributes</b> =3D=
+=20
+  <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_msubsup.a=
+ttributes">msubsup.attributes</a>
+
+
+<b id=3D"parsing_mtable">mtable</b> =3D <b>element</b> <code>mtable</code> =
+{<a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_mtable.att=
+ributes">mtable.attributes</a>, <a href=3D"https://www.w3.org/TR/MathML3/ap=
+pendixa.html#parsing_TableRowExpression">TableRowExpression</a>*}
+<b id=3D"parsing_mtable.attributes">mtable.attributes</b> =3D=20
+  <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_CommonAtt=
+">CommonAtt</a>, <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#pa=
+rsing_CommonPresAtt">CommonPresAtt</a>,
+  <b>attribute</b> <code>align</code> {xsd:string {
+    pattern =3D'\s*(top|bottom|center|baseline|axis)(\s+-?[0-9]+)?\s*'}}?,
+  <b>attribute</b> <code>rowalign</code> {<a href=3D"https://www.w3.org/TR/=
+MathML3/appendixa.html#parsing_list">list</a> {<a href=3D"https://www.w3.or=
+g/TR/MathML3/appendixa.html#parsing_verticalalign">verticalalign</a>+} }?,
+  <b>attribute</b> <code>columnalign</code> {<a href=3D"https://www.w3.org/=
+TR/MathML3/appendixa.html#parsing_list">list</a> {<a href=3D"https://www.w3=
+.org/TR/MathML3/appendixa.html#parsing_columnalignstyle">columnalignstyle</=
+a>+} }?,
+  <b>attribute</b> <code>groupalign</code> {<a href=3D"https://www.w3.org/T=
+R/MathML3/appendixa.html#parsing_group-alignment-list-list">group-alignment=
+-list-list</a>}?,
+  <b>attribute</b> <code>alignmentscope</code> {<a href=3D"https://www.w3.o=
+rg/TR/MathML3/appendixa.html#parsing_list">list</a> {("true" | "false") +}}=
+?,
+  <b>attribute</b> <code>columnwidth</code> {<a href=3D"https://www.w3.org/=
+TR/MathML3/appendixa.html#parsing_list">list</a> {("auto" | <a href=3D"http=
+s://www.w3.org/TR/MathML3/appendixa.html#parsing_length">length</a> | "fit"=
+) +}}?,
+  <b>attribute</b> <code>width</code> {"auto" | <a href=3D"https://www.w3.o=
+rg/TR/MathML3/appendixa.html#parsing_length">length</a>}?,
+  <b>attribute</b> <code>rowspacing</code> {<a href=3D"https://www.w3.org/T=
+R/MathML3/appendixa.html#parsing_list">list</a> {(<a href=3D"https://www.w3=
+.org/TR/MathML3/appendixa.html#parsing_length">length</a>) +}}?,
+  <b>attribute</b> <code>columnspacing</code> {<a href=3D"https://www.w3.or=
+g/TR/MathML3/appendixa.html#parsing_list">list</a> {(<a href=3D"https://www=
+.w3.org/TR/MathML3/appendixa.html#parsing_length">length</a>) +}}?,
+  <b>attribute</b> <code>rowlines</code> {<a href=3D"https://www.w3.org/TR/=
+MathML3/appendixa.html#parsing_list">list</a> {<a href=3D"https://www.w3.or=
+g/TR/MathML3/appendixa.html#parsing_linestyle">linestyle</a> +}}?,
+  <b>attribute</b> <code>columnlines</code> {<a href=3D"https://www.w3.org/=
+TR/MathML3/appendixa.html#parsing_list">list</a> {<a href=3D"https://www.w3=
+.org/TR/MathML3/appendixa.html#parsing_linestyle">linestyle</a> +}}?,
+  <b>attribute</b> <code>frame</code> {<a href=3D"https://www.w3.org/TR/Mat=
+hML3/appendixa.html#parsing_linestyle">linestyle</a>}?,
+  <b>attribute</b> <code>framespacing</code> {<a href=3D"https://www.w3.org=
+/TR/MathML3/appendixa.html#parsing_list">list</a> {<a href=3D"https://www.w=
+3.org/TR/MathML3/appendixa.html#parsing_length">length</a>, <a href=3D"http=
+s://www.w3.org/TR/MathML3/appendixa.html#parsing_length">length</a>}}?,
+  <b>attribute</b> <code>equalrows</code> {"true" | "false"}?,
+  <b>attribute</b> <code>equalcolumns</code> {"true" | "false"}?,
+  <b>attribute</b> <code>displaystyle</code> {"true" | "false"}?,
+  <b>attribute</b> <code>side</code> {"left" | "right" | "leftoverlap" | "r=
+ightoverlap"}?,
+  <b>attribute</b> <code>minlabelspacing</code> {<a href=3D"https://www.w3.=
+org/TR/MathML3/appendixa.html#parsing_length">length</a>}?
+
+
+<b id=3D"parsing_mlabeledtr">mlabeledtr</b> =3D <b>element</b> <code>mlabel=
+edtr</code> {<a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsin=
+g_mlabeledtr.attributes">mlabeledtr.attributes</a>, <a href=3D"https://www.=
+w3.org/TR/MathML3/appendixa.html#parsing_TableCellExpression">TableCellExpr=
+ession</a>+}
+<b id=3D"parsing_mlabeledtr.attributes">mlabeledtr.attributes</b> =3D=20
+  <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_mtr.attri=
+butes">mtr.attributes</a>
+
+
+<b id=3D"parsing_mtr">mtr</b> =3D <b>element</b> <code>mtr</code> {<a href=
+=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_mtr.attributes">mt=
+r.attributes</a>, <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#p=
+arsing_TableCellExpression">TableCellExpression</a>*}
+<b id=3D"parsing_mtr.attributes">mtr.attributes</b> =3D=20
+  <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_CommonAtt=
+">CommonAtt</a>, <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#pa=
+rsing_CommonPresAtt">CommonPresAtt</a>,
+  <b>attribute</b> <code>rowalign</code> {"top" | "bottom" | "center" | "ba=
+seline" | "axis"}?,
+  <b>attribute</b> <code>columnalign</code> {<a href=3D"https://www.w3.org/=
+TR/MathML3/appendixa.html#parsing_list">list</a> {<a href=3D"https://www.w3=
+.org/TR/MathML3/appendixa.html#parsing_columnalignstyle">columnalignstyle</=
+a>+} }?,
+  <b>attribute</b> <code>groupalign</code> {<a href=3D"https://www.w3.org/T=
+R/MathML3/appendixa.html#parsing_group-alignment-list-list">group-alignment=
+-list-list</a>}?
+
+
+<b id=3D"parsing_mtd">mtd</b> =3D <b>element</b> <code>mtd</code> {<a href=
+=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_mtd.attributes">mt=
+d.attributes</a>, <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#p=
+arsing_ImpliedMrow">ImpliedMrow</a>}
+<b id=3D"parsing_mtd.attributes">mtd.attributes</b> =3D=20
+  <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_CommonAtt=
+">CommonAtt</a>, <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#pa=
+rsing_CommonPresAtt">CommonPresAtt</a>,
+  <b>attribute</b> <code>rowspan</code> {<a href=3D"https://www.w3.org/TR/M=
+athML3/appendixa.html#parsing_positive-integer">positive-integer</a>}?,
+  <b>attribute</b> <code>columnspan</code> {<a href=3D"https://www.w3.org/T=
+R/MathML3/appendixa.html#parsing_positive-integer">positive-integer</a>}?,
+  <b>attribute</b> <code>rowalign</code> {"top" | "bottom" | "center" | "ba=
+seline" | "axis"}?,
+  <b>attribute</b> <code>columnalign</code> {<a href=3D"https://www.w3.org/=
+TR/MathML3/appendixa.html#parsing_columnalignstyle">columnalignstyle</a>}?,
+  <b>attribute</b> <code>groupalign</code> {<a href=3D"https://www.w3.org/T=
+R/MathML3/appendixa.html#parsing_group-alignment-list">group-alignment-list=
+</a>}?
+
+
+<b id=3D"parsing_mstack">mstack</b> =3D <b>element</b> <code>mstack</code> =
+{<a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_mstack.att=
+ributes">mstack.attributes</a>, <a href=3D"https://www.w3.org/TR/MathML3/ap=
+pendixa.html#parsing_MstackExpression">MstackExpression</a>*}
+<b id=3D"parsing_mstack.attributes">mstack.attributes</b> =3D=20
+  <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_CommonAtt=
+">CommonAtt</a>, <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#pa=
+rsing_CommonPresAtt">CommonPresAtt</a>,
+  <b>attribute</b> <code>align</code> {xsd:string {
+    pattern =3D'\s*(top|bottom|center|baseline|axis)(\s+-?[0-9]+)?\s*'}}?,
+  <b>attribute</b> <code>stackalign</code> {"left" | "center" | "right" | "=
+decimalpoint"}?,
+  <b>attribute</b> <code>charalign</code> {"left" | "center" | "right"}?,
+  <b>attribute</b> <code>charspacing</code> {<a href=3D"https://www.w3.org/=
+TR/MathML3/appendixa.html#parsing_length">length</a> | "loose" | "medium" |=
+ "tight"}?
+
+
+<b id=3D"parsing_mlongdiv">mlongdiv</b> =3D <b>element</b> <code>mlongdiv</=
+code> {<a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_mlon=
+gdiv.attributes">mlongdiv.attributes</a>, <a href=3D"https://www.w3.org/TR/=
+MathML3/appendixa.html#parsing_MstackExpression">MstackExpression</a>,<a hr=
+ef=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_MstackExpression=
+">MstackExpression</a>,<a href=3D"https://www.w3.org/TR/MathML3/appendixa.h=
+tml#parsing_MstackExpression">MstackExpression</a>+}
+<b id=3D"parsing_mlongdiv.attributes">mlongdiv.attributes</b> =3D=20
+  <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_msgroup.a=
+ttributes">msgroup.attributes</a>,
+  <b>attribute</b> <code>longdivstyle</code> {"lefttop" | "stackedrightrigh=
+t" | "mediumstackedrightright" | "shortstackedrightright" |
+          "righttop" | "left/\right" | "left)(right" | ":right=3Dright" | "=
+stackedleftleft" |
+          "stackedleftlinetop"}?
+
+
+<b id=3D"parsing_msgroup">msgroup</b> =3D <b>element</b> <code>msgroup</cod=
+e> {<a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_msgroup=
+.attributes">msgroup.attributes</a>, <a href=3D"https://www.w3.org/TR/MathM=
+L3/appendixa.html#parsing_MstackExpression">MstackExpression</a>*}
+<b id=3D"parsing_msgroup.attributes">msgroup.attributes</b> =3D=20
+  <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_CommonAtt=
+">CommonAtt</a>, <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#pa=
+rsing_CommonPresAtt">CommonPresAtt</a>,
+  <b>attribute</b> <code>position</code> {<a href=3D"https://www.w3.org/TR/=
+MathML3/appendixa.html#parsing_integer">integer</a>}?,
+  <b>attribute</b> <code>shift</code> {<a href=3D"https://www.w3.org/TR/Mat=
+hML3/appendixa.html#parsing_integer">integer</a>}?
+
+
+<b id=3D"parsing_msrow">msrow</b> =3D <b>element</b> <code>msrow</code> {<a=
+ href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_msrow.attribu=
+tes">msrow.attributes</a>, <a href=3D"https://www.w3.org/TR/MathML3/appendi=
+xa.html#parsing_MsrowExpression">MsrowExpression</a>*}
+<b id=3D"parsing_msrow.attributes">msrow.attributes</b> =3D=20
+  <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_CommonAtt=
+">CommonAtt</a>, <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#pa=
+rsing_CommonPresAtt">CommonPresAtt</a>,
+  <b>attribute</b> <code>position</code> {<a href=3D"https://www.w3.org/TR/=
+MathML3/appendixa.html#parsing_integer">integer</a>}?
+
+
+<b id=3D"parsing_mscarries">mscarries</b> =3D <b>element</b> <code>mscarrie=
+s</code> {<a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_m=
+scarries.attributes">mscarries.attributes</a>, (<a href=3D"https://www.w3.o=
+rg/TR/MathML3/appendixa.html#parsing_MsrowExpression">MsrowExpression</a>|<=
+a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_mscarry">msc=
+arry</a>)*}
+<b id=3D"parsing_mscarries.attributes">mscarries.attributes</b> =3D=20
+  <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_CommonAtt=
+">CommonAtt</a>, <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#pa=
+rsing_CommonPresAtt">CommonPresAtt</a>,
+  <b>attribute</b> <code>position</code> {<a href=3D"https://www.w3.org/TR/=
+MathML3/appendixa.html#parsing_integer">integer</a>}?,
+  <b>attribute</b> <code>location</code> {"w" | "nw" | "n" | "ne" | "e" | "=
+se" | "s" | "sw"}?,
+  <b>attribute</b> <code>crossout</code> {<a href=3D"https://www.w3.org/TR/=
+MathML3/appendixa.html#parsing_list">list</a> {("none" | "updiagonalstrike"=
+ | "downdiagonalstrike" | "verticalstrike" | "horizontalstrike")*}}?,
+  <b>attribute</b> <code>scriptsizemultiplier</code> {<a href=3D"https://ww=
+w.w3.org/TR/MathML3/appendixa.html#parsing_number">number</a>}?
+
+
+<b id=3D"parsing_mscarry">mscarry</b> =3D <b>element</b> <code>mscarry</cod=
+e> {<a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_mscarry=
+.attributes">mscarry.attributes</a>, <a href=3D"https://www.w3.org/TR/MathM=
+L3/appendixa.html#parsing_MsrowExpression">MsrowExpression</a>*}
+<b id=3D"parsing_mscarry.attributes">mscarry.attributes</b> =3D=20
+  <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_CommonAtt=
+">CommonAtt</a>, <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#pa=
+rsing_CommonPresAtt">CommonPresAtt</a>,
+  <b>attribute</b> <code>location</code> {"w" | "nw" | "n" | "ne" | "e" | "=
+se" | "s" | "sw"}?,
+  <b>attribute</b> <code>crossout</code> {<a href=3D"https://www.w3.org/TR/=
+MathML3/appendixa.html#parsing_list">list</a> {("none" | "updiagonalstrike"=
+ | "downdiagonalstrike" | "verticalstrike" | "horizontalstrike")*}}?
+
+
+<b id=3D"parsing_maction">maction</b> =3D <b>element</b> <code>maction</cod=
+e> {<a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_maction=
+.attributes">maction.attributes</a>, <a href=3D"https://www.w3.org/TR/MathM=
+L3/appendixa.html#parsing_MathExpression">MathExpression</a>+}
+<b id=3D"parsing_maction.attributes">maction.attributes</b> =3D=20
+  <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_CommonAtt=
+">CommonAtt</a>, <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#pa=
+rsing_CommonPresAtt">CommonPresAtt</a>,
+  <b>attribute</b> <code>actiontype</code> {text},
+  <b>attribute</b> <code>selection</code> {<a href=3D"https://www.w3.org/TR=
+/MathML3/appendixa.html#parsing_positive-integer">positive-integer</a>}?
+
+</pre></div>
+            <div class=3D"div3">
+              =20
+               <h3><a name=3D"parsing.rnc.strict" id=3D"parsing.rnc.strict"=
+></a>A.2.4 The Grammar for Strict Content MathML3
+               </h3>
+               <p>The grammar for Strict Content MathML3 can be found at <a=
+ href=3D"https://www.w3.org/Math/RelaxNG/mathml3/mathml3-strict-content.rnc=
+">http://www.w3.org/Math/RelaxNG/mathml3/mathml3-strict-content.rnc</a>.
+               </p><pre>#     This is the Mathematical Markup Language (Mat=
+hML) 3.0, an XML
+#     application for describing mathematical notation and capturing
+#     both its structure and content.
+#
+#     Copyright 1998-2014 W3C (MIT, ERCIM, Keio, Beihang)
+#=20
+#     Use and distribution of this code are permitted under the terms
+#     W3C Software Notice and License
+#     http://www.w3.org/Consortium/Legal/2002/copyright-software-20021231
+
+
+<b>default</b> <b>namespace</b> <b>m</b> =3D "http://www.w3.org/1998/Math/M=
+athML"
+
+<b id=3D"parsing_ContExp">ContExp</b> =3D <a href=3D"https://www.w3.org/TR/=
+MathML3/appendixa.html#parsing_semantics-contexp">semantics-contexp</a> | <=
+a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_cn">cn</a> |=
+ <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_ci">ci</a>=
+ | <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_csymbol"=
+>csymbol</a> | <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#pars=
+ing_apply">apply</a> | <a href=3D"https://www.w3.org/TR/MathML3/appendixa.h=
+tml#parsing_bind">bind</a> | <a href=3D"https://www.w3.org/TR/MathML3/appen=
+dixa.html#parsing_share">share</a> | <a href=3D"https://www.w3.org/TR/MathM=
+L3/appendixa.html#parsing_cerror">cerror</a> | <a href=3D"https://www.w3.or=
+g/TR/MathML3/appendixa.html#parsing_cbytes">cbytes</a> | <a href=3D"https:/=
+/www.w3.org/TR/MathML3/appendixa.html#parsing_cs">cs</a>
+
+<b id=3D"parsing_cn">cn</b> =3D <b>element</b> <code>cn</code> {<a href=3D"=
+https://www.w3.org/TR/MathML3/appendixa.html#parsing_cn.attributes">cn.attr=
+ibutes</a>,<a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_=
+cn.content">cn.content</a>}
+<b id=3D"parsing_cn.content">cn.content</b> =3D text
+<b id=3D"parsing_cn.attributes">cn.attributes</b> =3D <a href=3D"https://ww=
+w.w3.org/TR/MathML3/appendixa.html#parsing_CommonAtt">CommonAtt</a>, <b>att=
+ribute</b> <code>type</code> {"integer" | "real" | "double" | "hexdouble"}
+
+<b id=3D"parsing_semantics-ci">semantics-ci</b> =3D <b>element</b> <code>se=
+mantics</code> {<a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#par=
+sing_semantics.attributes">semantics.attributes</a>,(<a href=3D"https://www=
+.w3.org/TR/MathML3/appendixa.html#parsing_ci">ci</a>|<a href=3D"https://www=
+.w3.org/TR/MathML3/appendixa.html#parsing_semantics-ci">semantics-ci</a>),=
+=20
+  (<a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_annotati=
+on">annotation</a>|<a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#=
+parsing_annotation-xml">annotation-xml</a>)*}
+
+<b id=3D"parsing_semantics-contexp">semantics-contexp</b> =3D <b>element</b=
+> <code>semantics</code> {<a href=3D"https://www.w3.org/TR/MathML3/appendix=
+a.html#parsing_semantics.attributes">semantics.attributes</a>,<a href=3D"ht=
+tps://www.w3.org/TR/MathML3/appendixa.html#parsing_ContExp">ContExp</a>,=20
+  (<a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_annotati=
+on">annotation</a>|<a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#=
+parsing_annotation-xml">annotation-xml</a>)*}
+
+<b id=3D"parsing_ci">ci</b> =3D <b>element</b> <code>ci</code> {<a href=3D"=
+https://www.w3.org/TR/MathML3/appendixa.html#parsing_ci.attributes">ci.attr=
+ibutes</a>, <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing=
+_ci.content">ci.content</a>}
+<b id=3D"parsing_ci.attributes">ci.attributes</b> =3D <a href=3D"https://ww=
+w.w3.org/TR/MathML3/appendixa.html#parsing_CommonAtt">CommonAtt</a>, <a hre=
+f=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_ci.type">ci.type<=
+/a>?
+<b id=3D"parsing_ci.type">ci.type</b> =3D <b>attribute</b> <code>type</code=
+> {"integer" | "rational" | "real" | "complex" | "complex-polar" | "complex=
+-cartesian" |
+          "constant" | "function" | "vector" | "list" | "set" | "matrix"}
+<b id=3D"parsing_ci.content">ci.content</b> =3D text
+
+
+<b id=3D"parsing_csymbol">csymbol</b> =3D <b>element</b> <code>csymbol</cod=
+e> {<a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_csymbol=
+.attributes">csymbol.attributes</a>,<a href=3D"https://www.w3.org/TR/MathML=
+3/appendixa.html#parsing_csymbol.content">csymbol.content</a>}
+
+<b id=3D"parsing_SymbolName">SymbolName</b> =3D xsd:NCName
+<b id=3D"parsing_csymbol.attributes">csymbol.attributes</b> =3D <a href=3D"=
+https://www.w3.org/TR/MathML3/appendixa.html#parsing_CommonAtt">CommonAtt</=
+a>, <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_cd">cd<=
+/a>
+<b id=3D"parsing_csymbol.content">csymbol.content</b> =3D <a href=3D"https:=
+//www.w3.org/TR/MathML3/appendixa.html#parsing_SymbolName">SymbolName</a>
+
+<b id=3D"parsing_BvarQ">BvarQ</b> =3D <a href=3D"https://www.w3.org/TR/Math=
+ML3/appendixa.html#parsing_bvar">bvar</a>*
+<b id=3D"parsing_bvar">bvar</b> =3D <b>element</b> <code>bvar</code> {<a hr=
+ef=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_CommonAtt">Commo=
+nAtt</a>, (<a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_=
+ci">ci</a> | <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsin=
+g_semantics-ci">semantics-ci</a>)}
+
+<b id=3D"parsing_apply">apply</b> =3D <b>element</b> <code>apply</code> {<a=
+ href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_CommonAtt">Co=
+mmonAtt</a>,<a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing=
+_apply.content">apply.content</a>}
+<b id=3D"parsing_apply.content">apply.content</b> =3D <a href=3D"https://ww=
+w.w3.org/TR/MathML3/appendixa.html#parsing_ContExp">ContExp</a>+
+
+
+<b id=3D"parsing_bind">bind</b> =3D <b>element</b> <code>bind</code> {<a hr=
+ef=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_CommonAtt">Commo=
+nAtt</a>,<a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_bi=
+nd.content">bind.content</a>}
+<b id=3D"parsing_bind.content">bind.content</b> =3D <a href=3D"https://www.=
+w3.org/TR/MathML3/appendixa.html#parsing_ContExp">ContExp</a>,<a href=3D"ht=
+tps://www.w3.org/TR/MathML3/appendixa.html#parsing_bvar">bvar</a>*,<a href=
+=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_ContExp">ContExp</=
+a>
+
+<b id=3D"parsing_share">share</b> =3D <b>element</b> <code>share</code> {<a=
+ href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_CommonAtt">Co=
+mmonAtt</a>, <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsin=
+g_src">src</a>, empty}
+
+<b id=3D"parsing_cerror">cerror</b> =3D <b>element</b> <code>cerror</code> =
+{<a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_cerror.att=
+ributes">cerror.attributes</a>, <a href=3D"https://www.w3.org/TR/MathML3/ap=
+pendixa.html#parsing_csymbol">csymbol</a>, <a href=3D"https://www.w3.org/TR=
+/MathML3/appendixa.html#parsing_ContExp">ContExp</a>*}
+<b id=3D"parsing_cerror.attributes">cerror.attributes</b> =3D <a href=3D"ht=
+tps://www.w3.org/TR/MathML3/appendixa.html#parsing_CommonAtt">CommonAtt</a>
+
+<b id=3D"parsing_cbytes">cbytes</b> =3D <b>element</b> <code>cbytes</code> =
+{<a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_cbytes.att=
+ributes">cbytes.attributes</a>, <a href=3D"https://www.w3.org/TR/MathML3/ap=
+pendixa.html#parsing_base64">base64</a>}
+<b id=3D"parsing_cbytes.attributes">cbytes.attributes</b> =3D <a href=3D"ht=
+tps://www.w3.org/TR/MathML3/appendixa.html#parsing_CommonAtt">CommonAtt</a>
+<b id=3D"parsing_base64">base64</b> =3D xsd:base64Binary
+
+<b id=3D"parsing_cs">cs</b> =3D <b>element</b> <code>cs</code> {<a href=3D"=
+https://www.w3.org/TR/MathML3/appendixa.html#parsing_cs.attributes">cs.attr=
+ibutes</a>, text}
+<b id=3D"parsing_cs.attributes">cs.attributes</b> =3D <a href=3D"https://ww=
+w.w3.org/TR/MathML3/appendixa.html#parsing_CommonAtt">CommonAtt</a>
+
+<a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_MathExpress=
+ion">MathExpression</a> |=3D <a href=3D"https://www.w3.org/TR/MathML3/appen=
+dixa.html#parsing_ContExp">ContExp</a>
+
+</pre></div>
+            <div class=3D"div3">
+              =20
+               <h3><a name=3D"parsing.rnc.content" id=3D"parsing.rnc.conten=
+t"></a>A.2.5 The Grammar for Content MathML
+               </h3>
+               <p>The grammar for Content MathML3 builds on the grammar for=
+ the Strict Content MathML subset, and can be found at <a href=3D"https://w=
+ww.w3.org/Math/RelaxNG/mathml3/mathml3-content.rnc">http://www.w3.org/Math/=
+RelaxNG/mathml3/mathml3-content.rnc</a>.
+               </p><pre>#     This is the Mathematical Markup Language (Mat=
+hML) 3.0, an XML
+#     application for describing mathematical notation and capturing
+#     both its structure and content.
+#
+#     Copyright 1998-2014 W3C (MIT, ERCIM, Keio, Beihang)
+#=20
+#     Use and distribution of this code are permitted under the terms
+#     W3C Software Notice and License
+#     http://www.w3.org/Consortium/Legal/2002/copyright-software-20021231
+
+<b>include</b> "mathml3-strict-content.rnc"{
+  <b>cn.content</b> =3D (text | <a href=3D"https://www.w3.org/TR/MathML3/ap=
+pendixa.html#parsing_mglyph">mglyph</a> | <a href=3D"https://www.w3.org/TR/=
+MathML3/appendixa.html#parsing_sep">sep</a> | <a href=3D"https://www.w3.org=
+/TR/MathML3/appendixa.html#parsing_PresentationExpression">PresentationExpr=
+ession</a>)*=20
+  <b>cn.attributes</b> =3D <a href=3D"https://www.w3.org/TR/MathML3/appendi=
+xa.html#parsing_CommonAtt">CommonAtt</a>, <a href=3D"https://www.w3.org/TR/=
+MathML3/appendixa.html#parsing_DefEncAtt">DefEncAtt</a>, <b>attribute</b> <=
+code>type</code> {text}?, <a href=3D"https://www.w3.org/TR/MathML3/appendix=
+a.html#parsing_base">base</a>?
+
+  <b>ci.attributes</b> =3D <a href=3D"https://www.w3.org/TR/MathML3/appendi=
+xa.html#parsing_CommonAtt">CommonAtt</a>, <a href=3D"https://www.w3.org/TR/=
+MathML3/appendixa.html#parsing_DefEncAtt">DefEncAtt</a>, <a href=3D"https:/=
+/www.w3.org/TR/MathML3/appendixa.html#parsing_ci.type">ci.type</a>?
+  <b>ci.type</b> =3D <b>attribute</b> <code>type</code> {text}
+  <b>ci.content</b> =3D (text | <a href=3D"https://www.w3.org/TR/MathML3/ap=
+pendixa.html#parsing_mglyph">mglyph</a> | <a href=3D"https://www.w3.org/TR/=
+MathML3/appendixa.html#parsing_PresentationExpression">PresentationExpressi=
+on</a>)*=20
+
+  <b>csymbol.attributes</b> =3D <a href=3D"https://www.w3.org/TR/MathML3/ap=
+pendixa.html#parsing_CommonAtt">CommonAtt</a>, <a href=3D"https://www.w3.or=
+g/TR/MathML3/appendixa.html#parsing_DefEncAtt">DefEncAtt</a>, <b>attribute<=
+/b> <code>type</code> {text}?,<a href=3D"https://www.w3.org/TR/MathML3/appe=
+ndixa.html#parsing_cd">cd</a>?
+  <b>csymbol.content</b> =3D (text | <a href=3D"https://www.w3.org/TR/MathM=
+L3/appendixa.html#parsing_mglyph">mglyph</a> | <a href=3D"https://www.w3.or=
+g/TR/MathML3/appendixa.html#parsing_PresentationExpression">PresentationExp=
+ression</a>)*=20
+
+  <b>bvar</b> =3D <b>element</b> <code>bvar</code> {<a href=3D"https://www.=
+w3.org/TR/MathML3/appendixa.html#parsing_CommonAtt">CommonAtt</a>, ((<a hre=
+f=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_ci">ci</a> | <a h=
+ref=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_semantics-ci">s=
+emantics-ci</a>) &amp; <a href=3D"https://www.w3.org/TR/MathML3/appendixa.h=
+tml#parsing_degree">degree</a>?)}
+
+  <b>cbytes.attributes</b> =3D <a href=3D"https://www.w3.org/TR/MathML3/app=
+endixa.html#parsing_CommonAtt">CommonAtt</a>, <a href=3D"https://www.w3.org=
+/TR/MathML3/appendixa.html#parsing_DefEncAtt">DefEncAtt</a>
+
+  <b>cs.attributes</b> =3D <a href=3D"https://www.w3.org/TR/MathML3/appendi=
+xa.html#parsing_CommonAtt">CommonAtt</a>, <a href=3D"https://www.w3.org/TR/=
+MathML3/appendixa.html#parsing_DefEncAtt">DefEncAtt</a>
+
+  <b>apply.content</b> =3D <a href=3D"https://www.w3.org/TR/MathML3/appendi=
+xa.html#parsing_ContExp">ContExp</a>+ | (<a href=3D"https://www.w3.org/TR/M=
+athML3/appendixa.html#parsing_ContExp">ContExp</a>, <a href=3D"https://www.=
+w3.org/TR/MathML3/appendixa.html#parsing_BvarQ">BvarQ</a>, <a href=3D"https=
+://www.w3.org/TR/MathML3/appendixa.html#parsing_Qualifier">Qualifier</a>*, =
+<a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_ContExp">Co=
+ntExp</a>*)
+
+  <b>bind.content</b> =3D <a href=3D"https://www.w3.org/TR/MathML3/appendix=
+a.html#parsing_apply.content">apply.content</a>
+}
+
+<b id=3D"parsing_base">base</b> =3D <b>attribute</b> <code>base</code> {tex=
+t}
+
+
+<b id=3D"parsing_sep">sep</b> =3D <b>element</b> <code>sep</code> {empty}
+<a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_Presentatio=
+nExpression">PresentationExpression</a> |=3D notAllowed
+
+
+<b id=3D"parsing_DomainQ">DomainQ</b> =3D (<a href=3D"https://www.w3.org/TR=
+/MathML3/appendixa.html#parsing_domainofapplication">domainofapplication</a=
+>|<a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_condition=
+">condition</a>|<a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#par=
+sing_interval">interval</a>|(<a href=3D"https://www.w3.org/TR/MathML3/appen=
+dixa.html#parsing_lowlimit">lowlimit</a>,<a href=3D"https://www.w3.org/TR/M=
+athML3/appendixa.html#parsing_uplimit">uplimit</a>?))*
+<b id=3D"parsing_domainofapplication">domainofapplication</b> =3D <b>elemen=
+t</b> <code>domainofapplication</code> {<a href=3D"https://www.w3.org/TR/Ma=
+thML3/appendixa.html#parsing_ContExp">ContExp</a>}
+<b id=3D"parsing_condition">condition</b> =3D <b>element</b> <code>conditio=
+n</code> {<a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_C=
+ontExp">ContExp</a>}
+<b id=3D"parsing_uplimit">uplimit</b> =3D <b>element</b> <code>uplimit</cod=
+e> {<a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_ContExp=
+">ContExp</a>}
+<b id=3D"parsing_lowlimit">lowlimit</b> =3D <b>element</b> <code>lowlimit</=
+code> {<a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_Cont=
+Exp">ContExp</a>}
+
+<b id=3D"parsing_Qualifier">Qualifier</b> =3D <a href=3D"https://www.w3.org=
+/TR/MathML3/appendixa.html#parsing_DomainQ">DomainQ</a>|<a href=3D"https://=
+www.w3.org/TR/MathML3/appendixa.html#parsing_degree">degree</a>|<a href=3D"=
+https://www.w3.org/TR/MathML3/appendixa.html#parsing_momentabout">momentabo=
+ut</a>|<a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_logb=
+ase">logbase</a>
+<b id=3D"parsing_degree">degree</b> =3D <b>element</b> <code>degree</code> =
+{<a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_ContExp">C=
+ontExp</a>}
+<b id=3D"parsing_momentabout">momentabout</b> =3D <b>element</b> <code>mome=
+ntabout</code> {<a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#par=
+sing_ContExp">ContExp</a>}
+<b id=3D"parsing_logbase">logbase</b> =3D <b>element</b> <code>logbase</cod=
+e> {<a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_ContExp=
+">ContExp</a>}
+
+<b id=3D"parsing_type">type</b> =3D <b>attribute</b> <code>type</code> {tex=
+t}
+<b id=3D"parsing_order">order</b> =3D <b>attribute</b> <code>order</code> {=
+"numeric" | "lexicographic"}
+<b id=3D"parsing_closure">closure</b> =3D <b>attribute</b> <code>closure</c=
+ode> {text}
+
+
+<a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_ContExp">Co=
+ntExp</a> |=3D <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#pars=
+ing_piecewise">piecewise</a>
+
+
+<b id=3D"parsing_piecewise">piecewise</b> =3D <b>element</b> <code>piecewis=
+e</code> {<a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_C=
+ommonAtt">CommonAtt</a>, <a href=3D"https://www.w3.org/TR/MathML3/appendixa=
+.html#parsing_DefEncAtt">DefEncAtt</a>,(<a href=3D"https://www.w3.org/TR/Ma=
+thML3/appendixa.html#parsing_piece">piece</a>* &amp; <a href=3D"https://www=
+.w3.org/TR/MathML3/appendixa.html#parsing_otherwise">otherwise</a>?)}
+
+<b id=3D"parsing_piece">piece</b> =3D <b>element</b> <code>piece</code> {<a=
+ href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_CommonAtt">Co=
+mmonAtt</a>, <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsin=
+g_DefEncAtt">DefEncAtt</a>, <a href=3D"https://www.w3.org/TR/MathML3/append=
+ixa.html#parsing_ContExp">ContExp</a>, <a href=3D"https://www.w3.org/TR/Mat=
+hML3/appendixa.html#parsing_ContExp">ContExp</a>}
+
+<b id=3D"parsing_otherwise">otherwise</b> =3D <b>element</b> <code>otherwis=
+e</code> {<a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_C=
+ommonAtt">CommonAtt</a>, <a href=3D"https://www.w3.org/TR/MathML3/appendixa=
+.html#parsing_DefEncAtt">DefEncAtt</a>, <a href=3D"https://www.w3.org/TR/Ma=
+thML3/appendixa.html#parsing_ContExp">ContExp</a>}
+
+
+<b id=3D"parsing_DeprecatedContExp">DeprecatedContExp</b> =3D <a href=3D"ht=
+tps://www.w3.org/TR/MathML3/appendixa.html#parsing_reln">reln</a> | <a href=
+=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_fn">fn</a> | <a hr=
+ef=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_declare">declare=
+</a>
+<a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_ContExp">Co=
+ntExp</a> |=3D <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#pars=
+ing_DeprecatedContExp">DeprecatedContExp</a>
+
+<b id=3D"parsing_reln">reln</b> =3D <b>element</b> <code>reln</code> {<a hr=
+ef=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_ContExp">ContExp=
+</a>*}
+<b id=3D"parsing_fn">fn</b> =3D <b>element</b> <code>fn</code> {<a href=3D"=
+https://www.w3.org/TR/MathML3/appendixa.html#parsing_ContExp">ContExp</a>}
+<b id=3D"parsing_declare">declare</b> =3D <b>element</b> <code>declare</cod=
+e> {<b>attribute</b> <code>type</code> {xsd:string}?,
+                           <b>attribute</b> <code>scope</code> {xsd:string}=
+?,
+                           <b>attribute</b> <code>nargs</code> {xsd:nonNega=
+tiveInteger}?,
+                           <b>attribute</b> <code>occurrence</code> {"prefi=
+x"|"infix"|"function-model"}?,
+                           <a href=3D"https://www.w3.org/TR/MathML3/appendi=
+xa.html#parsing_DefEncAtt">DefEncAtt</a>,=20
+                           <a href=3D"https://www.w3.org/TR/MathML3/appendi=
+xa.html#parsing_ContExp">ContExp</a>+}
+
+
+<b id=3D"parsing_interval.class">interval.class</b> =3D <a href=3D"https://=
+www.w3.org/TR/MathML3/appendixa.html#parsing_interval">interval</a>
+<a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_ContExp">Co=
+ntExp</a> |=3D <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#pars=
+ing_interval.class">interval.class</a>
+
+
+<b id=3D"parsing_interval">interval</b> =3D <b>element</b> <code>interval</=
+code> { <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_Com=
+monAtt">CommonAtt</a>, <a href=3D"https://www.w3.org/TR/MathML3/appendixa.h=
+tml#parsing_DefEncAtt">DefEncAtt</a>,<a href=3D"https://www.w3.org/TR/MathM=
+L3/appendixa.html#parsing_closure">closure</a>?, <a href=3D"https://www.w3.=
+org/TR/MathML3/appendixa.html#parsing_ContExp">ContExp</a>,<a href=3D"https=
+://www.w3.org/TR/MathML3/appendixa.html#parsing_ContExp">ContExp</a>}
+
+<b id=3D"parsing_unary-functional.class">unary-functional.class</b> =3D <a =
+href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_inverse">inver=
+se</a> | <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_id=
+ent">ident</a> | <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#pa=
+rsing_domain">domain</a> | <a href=3D"https://www.w3.org/TR/MathML3/appendi=
+xa.html#parsing_codomain">codomain</a> | <a href=3D"https://www.w3.org/TR/M=
+athML3/appendixa.html#parsing_image">image</a> | <a href=3D"https://www.w3.=
+org/TR/MathML3/appendixa.html#parsing_ln">ln</a> | <a href=3D"https://www.w=
+3.org/TR/MathML3/appendixa.html#parsing_log">log</a> | <a href=3D"https://w=
+ww.w3.org/TR/MathML3/appendixa.html#parsing_moment">moment</a>
+<a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_ContExp">Co=
+ntExp</a> |=3D <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#pars=
+ing_unary-functional.class">unary-functional.class</a>
+
+
+<b id=3D"parsing_inverse">inverse</b> =3D <b>element</b> <code>inverse</cod=
+e> { <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_Common=
+Att">CommonAtt</a>, <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html=
+#parsing_DefEncAtt">DefEncAtt</a>, empty}
+<b id=3D"parsing_ident">ident</b> =3D <b>element</b> <code>ident</code> { <=
+a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_CommonAtt">C=
+ommonAtt</a>, <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsi=
+ng_DefEncAtt">DefEncAtt</a>, empty}
+<b id=3D"parsing_domain">domain</b> =3D <b>element</b> <code>domain</code> =
+{ <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_CommonAtt=
+">CommonAtt</a>, <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#pa=
+rsing_DefEncAtt">DefEncAtt</a>, empty}
+<b id=3D"parsing_codomain">codomain</b> =3D <b>element</b> <code>codomain</=
+code> { <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_Com=
+monAtt">CommonAtt</a>, <a href=3D"https://www.w3.org/TR/MathML3/appendixa.h=
+tml#parsing_DefEncAtt">DefEncAtt</a>, empty}
+<b id=3D"parsing_image">image</b> =3D <b>element</b> <code>image</code> { <=
+a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_CommonAtt">C=
+ommonAtt</a>, <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsi=
+ng_DefEncAtt">DefEncAtt</a>, empty}
+<b id=3D"parsing_ln">ln</b> =3D <b>element</b> <code>ln</code> { <a href=3D=
+"https://www.w3.org/TR/MathML3/appendixa.html#parsing_CommonAtt">CommonAtt<=
+/a>, <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_DefEnc=
+Att">DefEncAtt</a>, empty}
+<b id=3D"parsing_log">log</b> =3D <b>element</b> <code>log</code> { <a href=
+=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_CommonAtt">CommonA=
+tt</a>, <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_Def=
+EncAtt">DefEncAtt</a>, empty}
+<b id=3D"parsing_moment">moment</b> =3D <b>element</b> <code>moment</code> =
+{ <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_CommonAtt=
+">CommonAtt</a>, <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#pa=
+rsing_DefEncAtt">DefEncAtt</a>, empty}
+
+<b id=3D"parsing_lambda.class">lambda.class</b> =3D <a href=3D"https://www.=
+w3.org/TR/MathML3/appendixa.html#parsing_lambda">lambda</a>
+<a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_ContExp">Co=
+ntExp</a> |=3D <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#pars=
+ing_lambda.class">lambda.class</a>
+
+
+<b id=3D"parsing_lambda">lambda</b> =3D <b>element</b> <code>lambda</code> =
+{ <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_CommonAtt=
+">CommonAtt</a>, <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#pa=
+rsing_DefEncAtt">DefEncAtt</a>, <a href=3D"https://www.w3.org/TR/MathML3/ap=
+pendixa.html#parsing_BvarQ">BvarQ</a>, <a href=3D"https://www.w3.org/TR/Mat=
+hML3/appendixa.html#parsing_DomainQ">DomainQ</a>, <a href=3D"https://www.w3=
+.org/TR/MathML3/appendixa.html#parsing_ContExp">ContExp</a>}
+
+<b id=3D"parsing_nary-functional.class">nary-functional.class</b> =3D <a hr=
+ef=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_compose">compose=
+</a>
+<a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_ContExp">Co=
+ntExp</a> |=3D <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#pars=
+ing_nary-functional.class">nary-functional.class</a>
+
+
+<b id=3D"parsing_compose">compose</b> =3D <b>element</b> <code>compose</cod=
+e> { <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_Common=
+Att">CommonAtt</a>, <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html=
+#parsing_DefEncAtt">DefEncAtt</a>, empty}
+
+<b id=3D"parsing_binary-arith.class">binary-arith.class</b> =3D <a href=3D"=
+https://www.w3.org/TR/MathML3/appendixa.html#parsing_quotient">quotient</a>=
+ | <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_divide">=
+divide</a> | <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsin=
+g_minus">minus</a> | <a href=3D"https://www.w3.org/TR/MathML3/appendixa.htm=
+l#parsing_power">power</a> | <a href=3D"https://www.w3.org/TR/MathML3/appen=
+dixa.html#parsing_rem">rem</a> | <a href=3D"https://www.w3.org/TR/MathML3/a=
+ppendixa.html#parsing_root">root</a>
+<a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_ContExp">Co=
+ntExp</a> |=3D <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#pars=
+ing_binary-arith.class">binary-arith.class</a>
+
+
+<b id=3D"parsing_quotient">quotient</b> =3D <b>element</b> <code>quotient</=
+code> { <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_Com=
+monAtt">CommonAtt</a>, <a href=3D"https://www.w3.org/TR/MathML3/appendixa.h=
+tml#parsing_DefEncAtt">DefEncAtt</a>, empty}
+<b id=3D"parsing_divide">divide</b> =3D <b>element</b> <code>divide</code> =
+{ <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_CommonAtt=
+">CommonAtt</a>, <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#pa=
+rsing_DefEncAtt">DefEncAtt</a>, empty}
+<b id=3D"parsing_minus">minus</b> =3D <b>element</b> <code>minus</code> { <=
+a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_CommonAtt">C=
+ommonAtt</a>, <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsi=
+ng_DefEncAtt">DefEncAtt</a>, empty}
+<b id=3D"parsing_power">power</b> =3D <b>element</b> <code>power</code> { <=
+a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_CommonAtt">C=
+ommonAtt</a>, <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsi=
+ng_DefEncAtt">DefEncAtt</a>, empty}
+<b id=3D"parsing_rem">rem</b> =3D <b>element</b> <code>rem</code> { <a href=
+=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_CommonAtt">CommonA=
+tt</a>, <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_Def=
+EncAtt">DefEncAtt</a>, empty}
+<b id=3D"parsing_root">root</b> =3D <b>element</b> <code>root</code> { <a h=
+ref=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_CommonAtt">Comm=
+onAtt</a>, <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_=
+DefEncAtt">DefEncAtt</a>, empty}
+
+<b id=3D"parsing_unary-arith.class">unary-arith.class</b> =3D <a href=3D"ht=
+tps://www.w3.org/TR/MathML3/appendixa.html#parsing_factorial">factorial</a>=
+ | <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_minus">m=
+inus</a> | <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_=
+root">root</a> | <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#pa=
+rsing_abs">abs</a> | <a href=3D"https://www.w3.org/TR/MathML3/appendixa.htm=
+l#parsing_conjugate">conjugate</a> | <a href=3D"https://www.w3.org/TR/MathM=
+L3/appendixa.html#parsing_arg">arg</a> | <a href=3D"https://www.w3.org/TR/M=
+athML3/appendixa.html#parsing_real">real</a> | <a href=3D"https://www.w3.or=
+g/TR/MathML3/appendixa.html#parsing_imaginary">imaginary</a> | <a href=3D"h=
+ttps://www.w3.org/TR/MathML3/appendixa.html#parsing_floor">floor</a> | <a h=
+ref=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_ceiling">ceilin=
+g</a> | <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_exp=
+">exp</a>
+<a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_ContExp">Co=
+ntExp</a> |=3D <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#pars=
+ing_unary-arith.class">unary-arith.class</a>
+
+
+<b id=3D"parsing_factorial">factorial</b> =3D <b>element</b> <code>factoria=
+l</code> { <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_=
+CommonAtt">CommonAtt</a>, <a href=3D"https://www.w3.org/TR/MathML3/appendix=
+a.html#parsing_DefEncAtt">DefEncAtt</a>, empty}
+<b id=3D"parsing_abs">abs</b> =3D <b>element</b> <code>abs</code> { <a href=
+=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_CommonAtt">CommonA=
+tt</a>, <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_Def=
+EncAtt">DefEncAtt</a>, empty}
+<b id=3D"parsing_conjugate">conjugate</b> =3D <b>element</b> <code>conjugat=
+e</code> { <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_=
+CommonAtt">CommonAtt</a>, <a href=3D"https://www.w3.org/TR/MathML3/appendix=
+a.html#parsing_DefEncAtt">DefEncAtt</a>, empty}
+<b id=3D"parsing_arg">arg</b> =3D <b>element</b> <code>arg</code> { <a href=
+=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_CommonAtt">CommonA=
+tt</a>, <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_Def=
+EncAtt">DefEncAtt</a>, empty}
+<b id=3D"parsing_real">real</b> =3D <b>element</b> <code>real</code> { <a h=
+ref=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_CommonAtt">Comm=
+onAtt</a>, <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_=
+DefEncAtt">DefEncAtt</a>, empty}
+<b id=3D"parsing_imaginary">imaginary</b> =3D <b>element</b> <code>imaginar=
+y</code> { <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_=
+CommonAtt">CommonAtt</a>, <a href=3D"https://www.w3.org/TR/MathML3/appendix=
+a.html#parsing_DefEncAtt">DefEncAtt</a>, empty}
+<b id=3D"parsing_floor">floor</b> =3D <b>element</b> <code>floor</code> { <=
+a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_CommonAtt">C=
+ommonAtt</a>, <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsi=
+ng_DefEncAtt">DefEncAtt</a>, empty}
+<b id=3D"parsing_ceiling">ceiling</b> =3D <b>element</b> <code>ceiling</cod=
+e> { <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_Common=
+Att">CommonAtt</a>, <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html=
+#parsing_DefEncAtt">DefEncAtt</a>, empty}
+<b id=3D"parsing_exp">exp</b> =3D <b>element</b> <code>exp</code> { <a href=
+=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_CommonAtt">CommonA=
+tt</a>, <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_Def=
+EncAtt">DefEncAtt</a>, empty}
+
+<b id=3D"parsing_nary-minmax.class">nary-minmax.class</b> =3D <a href=3D"ht=
+tps://www.w3.org/TR/MathML3/appendixa.html#parsing_max">max</a> | <a href=
+=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_min">min</a>
+<a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_ContExp">Co=
+ntExp</a> |=3D <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#pars=
+ing_nary-minmax.class">nary-minmax.class</a>
+
+
+<b id=3D"parsing_max">max</b> =3D <b>element</b> <code>max</code> { <a href=
+=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_CommonAtt">CommonA=
+tt</a>, <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_Def=
+EncAtt">DefEncAtt</a>, empty}
+<b id=3D"parsing_min">min</b> =3D <b>element</b> <code>min</code> { <a href=
+=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_CommonAtt">CommonA=
+tt</a>, <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_Def=
+EncAtt">DefEncAtt</a>, empty}
+
+<b id=3D"parsing_nary-arith.class">nary-arith.class</b> =3D <a href=3D"http=
+s://www.w3.org/TR/MathML3/appendixa.html#parsing_plus">plus</a> | <a href=
+=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_times">times</a> |=
+ <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_gcd">gcd</=
+a> | <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_lcm">l=
+cm</a>
+<a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_ContExp">Co=
+ntExp</a> |=3D <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#pars=
+ing_nary-arith.class">nary-arith.class</a>
+
+
+<b id=3D"parsing_plus">plus</b> =3D <b>element</b> <code>plus</code> { <a h=
+ref=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_CommonAtt">Comm=
+onAtt</a>, <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_=
+DefEncAtt">DefEncAtt</a>, empty}
+<b id=3D"parsing_times">times</b> =3D <b>element</b> <code>times</code> { <=
+a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_CommonAtt">C=
+ommonAtt</a>, <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsi=
+ng_DefEncAtt">DefEncAtt</a>, empty}
+<b id=3D"parsing_gcd">gcd</b> =3D <b>element</b> <code>gcd</code> { <a href=
+=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_CommonAtt">CommonA=
+tt</a>, <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_Def=
+EncAtt">DefEncAtt</a>, empty}
+<b id=3D"parsing_lcm">lcm</b> =3D <b>element</b> <code>lcm</code> { <a href=
+=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_CommonAtt">CommonA=
+tt</a>, <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_Def=
+EncAtt">DefEncAtt</a>, empty}
+
+<b id=3D"parsing_nary-logical.class">nary-logical.class</b> =3D <a href=3D"=
+https://www.w3.org/TR/MathML3/appendixa.html#parsing_and">and</a> | <a href=
+=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_or">or</a> | <a hr=
+ef=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_xor">xor</a>
+<a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_ContExp">Co=
+ntExp</a> |=3D <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#pars=
+ing_nary-logical.class">nary-logical.class</a>
+
+
+<b id=3D"parsing_and">and</b> =3D <b>element</b> <code>and</code> { <a href=
+=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_CommonAtt">CommonA=
+tt</a>, <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_Def=
+EncAtt">DefEncAtt</a>, empty}
+<b id=3D"parsing_or">or</b> =3D <b>element</b> <code>or</code> { <a href=3D=
+"https://www.w3.org/TR/MathML3/appendixa.html#parsing_CommonAtt">CommonAtt<=
+/a>, <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_DefEnc=
+Att">DefEncAtt</a>, empty}
+<b id=3D"parsing_xor">xor</b> =3D <b>element</b> <code>xor</code> { <a href=
+=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_CommonAtt">CommonA=
+tt</a>, <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_Def=
+EncAtt">DefEncAtt</a>, empty}
+
+<b id=3D"parsing_unary-logical.class">unary-logical.class</b> =3D <a href=
+=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_not">not</a>
+<a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_ContExp">Co=
+ntExp</a> |=3D <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#pars=
+ing_unary-logical.class">unary-logical.class</a>
+
+
+<b id=3D"parsing_not">not</b> =3D <b>element</b> <code>not</code> { <a href=
+=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_CommonAtt">CommonA=
+tt</a>, <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_Def=
+EncAtt">DefEncAtt</a>, empty}
+
+<b id=3D"parsing_binary-logical.class">binary-logical.class</b> =3D <a href=
+=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_implies">implies</=
+a> | <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_equiva=
+lent">equivalent</a>
+<a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_ContExp">Co=
+ntExp</a> |=3D <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#pars=
+ing_binary-logical.class">binary-logical.class</a>
+
+
+<b id=3D"parsing_implies">implies</b> =3D <b>element</b> <code>implies</cod=
+e> { <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_Common=
+Att">CommonAtt</a>, <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html=
+#parsing_DefEncAtt">DefEncAtt</a>, empty}
+<b id=3D"parsing_equivalent">equivalent</b> =3D <b>element</b> <code>equiva=
+lent</code> { <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsi=
+ng_CommonAtt">CommonAtt</a>, <a href=3D"https://www.w3.org/TR/MathML3/appen=
+dixa.html#parsing_DefEncAtt">DefEncAtt</a>, empty}
+
+<b id=3D"parsing_quantifier.class">quantifier.class</b> =3D <a href=3D"http=
+s://www.w3.org/TR/MathML3/appendixa.html#parsing_forall">forall</a> | <a hr=
+ef=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_exists">exists</=
+a>
+<a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_ContExp">Co=
+ntExp</a> |=3D <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#pars=
+ing_quantifier.class">quantifier.class</a>
+
+
+<b id=3D"parsing_forall">forall</b> =3D <b>element</b> <code>forall</code> =
+{ <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_CommonAtt=
+">CommonAtt</a>, <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#pa=
+rsing_DefEncAtt">DefEncAtt</a>, empty}
+<b id=3D"parsing_exists">exists</b> =3D <b>element</b> <code>exists</code> =
+{ <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_CommonAtt=
+">CommonAtt</a>, <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#pa=
+rsing_DefEncAtt">DefEncAtt</a>, empty}
+
+<b id=3D"parsing_nary-reln.class">nary-reln.class</b> =3D <a href=3D"https:=
+//www.w3.org/TR/MathML3/appendixa.html#parsing_eq">eq</a> | <a href=3D"http=
+s://www.w3.org/TR/MathML3/appendixa.html#parsing_gt">gt</a> | <a href=3D"ht=
+tps://www.w3.org/TR/MathML3/appendixa.html#parsing_lt">lt</a> | <a href=3D"=
+https://www.w3.org/TR/MathML3/appendixa.html#parsing_geq">geq</a> | <a href=
+=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_leq">leq</a>
+<a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_ContExp">Co=
+ntExp</a> |=3D <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#pars=
+ing_nary-reln.class">nary-reln.class</a>
+
+
+<b id=3D"parsing_eq">eq</b> =3D <b>element</b> <code>eq</code> { <a href=3D=
+"https://www.w3.org/TR/MathML3/appendixa.html#parsing_CommonAtt">CommonAtt<=
+/a>, <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_DefEnc=
+Att">DefEncAtt</a>, empty}
+<b id=3D"parsing_gt">gt</b> =3D <b>element</b> <code>gt</code> { <a href=3D=
+"https://www.w3.org/TR/MathML3/appendixa.html#parsing_CommonAtt">CommonAtt<=
+/a>, <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_DefEnc=
+Att">DefEncAtt</a>, empty}
+<b id=3D"parsing_lt">lt</b> =3D <b>element</b> <code>lt</code> { <a href=3D=
+"https://www.w3.org/TR/MathML3/appendixa.html#parsing_CommonAtt">CommonAtt<=
+/a>, <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_DefEnc=
+Att">DefEncAtt</a>, empty}
+<b id=3D"parsing_geq">geq</b> =3D <b>element</b> <code>geq</code> { <a href=
+=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_CommonAtt">CommonA=
+tt</a>, <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_Def=
+EncAtt">DefEncAtt</a>, empty}
+<b id=3D"parsing_leq">leq</b> =3D <b>element</b> <code>leq</code> { <a href=
+=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_CommonAtt">CommonA=
+tt</a>, <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_Def=
+EncAtt">DefEncAtt</a>, empty}
+
+<b id=3D"parsing_binary-reln.class">binary-reln.class</b> =3D <a href=3D"ht=
+tps://www.w3.org/TR/MathML3/appendixa.html#parsing_neq">neq</a> | <a href=
+=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_approx">approx</a>=
+ | <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_factorof=
+">factorof</a> | <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#pa=
+rsing_tendsto">tendsto</a>
+<a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_ContExp">Co=
+ntExp</a> |=3D <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#pars=
+ing_binary-reln.class">binary-reln.class</a>
+
+
+<b id=3D"parsing_neq">neq</b> =3D <b>element</b> <code>neq</code> { <a href=
+=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_CommonAtt">CommonA=
+tt</a>, <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_Def=
+EncAtt">DefEncAtt</a>, empty}
+<b id=3D"parsing_approx">approx</b> =3D <b>element</b> <code>approx</code> =
+{ <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_CommonAtt=
+">CommonAtt</a>, <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#pa=
+rsing_DefEncAtt">DefEncAtt</a>, empty}
+<b id=3D"parsing_factorof">factorof</b> =3D <b>element</b> <code>factorof</=
+code> { <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_Com=
+monAtt">CommonAtt</a>, <a href=3D"https://www.w3.org/TR/MathML3/appendixa.h=
+tml#parsing_DefEncAtt">DefEncAtt</a>, empty}
+<b id=3D"parsing_tendsto">tendsto</b> =3D <b>element</b> <code>tendsto</cod=
+e> { <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_Common=
+Att">CommonAtt</a>, <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html=
+#parsing_DefEncAtt">DefEncAtt</a>, <a href=3D"https://www.w3.org/TR/MathML3=
+/appendixa.html#parsing_type">type</a>?, empty}
+
+<b id=3D"parsing_int.class">int.class</b> =3D <a href=3D"https://www.w3.org=
+/TR/MathML3/appendixa.html#parsing_int">int</a>
+<a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_ContExp">Co=
+ntExp</a> |=3D <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#pars=
+ing_int.class">int.class</a>
+
+
+<b id=3D"parsing_int">int</b> =3D <b>element</b> <code>int</code> { <a href=
+=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_CommonAtt">CommonA=
+tt</a>, <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_Def=
+EncAtt">DefEncAtt</a>, empty}
+
+<b id=3D"parsing_Differential-Operator.class">Differential-Operator.class</=
+b> =3D <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_diff=
+">diff</a>
+<a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_ContExp">Co=
+ntExp</a> |=3D <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#pars=
+ing_Differential-Operator.class">Differential-Operator.class</a>
+
+
+<b id=3D"parsing_diff">diff</b> =3D <b>element</b> <code>diff</code> { <a h=
+ref=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_CommonAtt">Comm=
+onAtt</a>, <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_=
+DefEncAtt">DefEncAtt</a>, empty}
+
+<b id=3D"parsing_partialdiff.class">partialdiff.class</b> =3D <a href=3D"ht=
+tps://www.w3.org/TR/MathML3/appendixa.html#parsing_partialdiff">partialdiff=
+</a>
+<a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_ContExp">Co=
+ntExp</a> |=3D <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#pars=
+ing_partialdiff.class">partialdiff.class</a>
+
+
+<b id=3D"parsing_partialdiff">partialdiff</b> =3D <b>element</b> <code>part=
+ialdiff</code> { <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#pa=
+rsing_CommonAtt">CommonAtt</a>, <a href=3D"https://www.w3.org/TR/MathML3/ap=
+pendixa.html#parsing_DefEncAtt">DefEncAtt</a>, empty}
+
+<b id=3D"parsing_unary-veccalc.class">unary-veccalc.class</b> =3D <a href=
+=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_divergence">diverg=
+ence</a> | <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_=
+grad">grad</a> | <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#pa=
+rsing_curl">curl</a> | <a href=3D"https://www.w3.org/TR/MathML3/appendixa.h=
+tml#parsing_laplacian">laplacian</a>
+<a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_ContExp">Co=
+ntExp</a> |=3D <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#pars=
+ing_unary-veccalc.class">unary-veccalc.class</a>
+
+
+<b id=3D"parsing_divergence">divergence</b> =3D <b>element</b> <code>diverg=
+ence</code> { <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsi=
+ng_CommonAtt">CommonAtt</a>, <a href=3D"https://www.w3.org/TR/MathML3/appen=
+dixa.html#parsing_DefEncAtt">DefEncAtt</a>, empty}
+<b id=3D"parsing_grad">grad</b> =3D <b>element</b> <code>grad</code> { <a h=
+ref=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_CommonAtt">Comm=
+onAtt</a>, <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_=
+DefEncAtt">DefEncAtt</a>, empty}
+<b id=3D"parsing_curl">curl</b> =3D <b>element</b> <code>curl</code> { <a h=
+ref=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_CommonAtt">Comm=
+onAtt</a>, <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_=
+DefEncAtt">DefEncAtt</a>, empty}
+<b id=3D"parsing_laplacian">laplacian</b> =3D <b>element</b> <code>laplacia=
+n</code> { <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_=
+CommonAtt">CommonAtt</a>, <a href=3D"https://www.w3.org/TR/MathML3/appendix=
+a.html#parsing_DefEncAtt">DefEncAtt</a>, empty}
+
+<b id=3D"parsing_nary-setlist-constructor.class">nary-setlist-constructor.c=
+lass</b> =3D <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsin=
+g_set">set</a> | \<a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#p=
+arsing_list">list</a>
+<a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_ContExp">Co=
+ntExp</a> |=3D <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#pars=
+ing_nary-setlist-constructor.class">nary-setlist-constructor.class</a>
+
+
+<b id=3D"parsing_set">set</b> =3D <b>element</b> <code>set</code> { <a href=
+=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_CommonAtt">CommonA=
+tt</a>, <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_Def=
+EncAtt">DefEncAtt</a>, <a href=3D"https://www.w3.org/TR/MathML3/appendixa.h=
+tml#parsing_type">type</a>?, <a href=3D"https://www.w3.org/TR/MathML3/appen=
+dixa.html#parsing_BvarQ">BvarQ</a>*, <a href=3D"https://www.w3.org/TR/MathM=
+L3/appendixa.html#parsing_DomainQ">DomainQ</a>*, <a href=3D"https://www.w3.=
+org/TR/MathML3/appendixa.html#parsing_ContExp">ContExp</a>*}
+\<b id=3D"parsing_list">list</b> =3D <b>element</b> <code>\list</code> { <a=
+ href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_CommonAtt">Co=
+mmonAtt</a>, <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsin=
+g_DefEncAtt">DefEncAtt</a>, <a href=3D"https://www.w3.org/TR/MathML3/append=
+ixa.html#parsing_order">order</a>?, <a href=3D"https://www.w3.org/TR/MathML=
+3/appendixa.html#parsing_BvarQ">BvarQ</a>*, <a href=3D"https://www.w3.org/T=
+R/MathML3/appendixa.html#parsing_DomainQ">DomainQ</a>*, <a href=3D"https://=
+www.w3.org/TR/MathML3/appendixa.html#parsing_ContExp">ContExp</a>*}
+
+<b id=3D"parsing_nary-set.class">nary-set.class</b> =3D <a href=3D"https://=
+www.w3.org/TR/MathML3/appendixa.html#parsing_union">union</a> | <a href=3D"=
+https://www.w3.org/TR/MathML3/appendixa.html#parsing_intersect">intersect</=
+a> | <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_cartes=
+ianproduct">cartesianproduct</a>
+<a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_ContExp">Co=
+ntExp</a> |=3D <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#pars=
+ing_nary-set.class">nary-set.class</a>
+
+
+<b id=3D"parsing_union">union</b> =3D <b>element</b> <code>union</code> { <=
+a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_CommonAtt">C=
+ommonAtt</a>, <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsi=
+ng_DefEncAtt">DefEncAtt</a>, empty}
+<b id=3D"parsing_intersect">intersect</b> =3D <b>element</b> <code>intersec=
+t</code> { <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_=
+CommonAtt">CommonAtt</a>, <a href=3D"https://www.w3.org/TR/MathML3/appendix=
+a.html#parsing_DefEncAtt">DefEncAtt</a>, empty}
+<b id=3D"parsing_cartesianproduct">cartesianproduct</b> =3D <b>element</b> =
+<code>cartesianproduct</code> { <a href=3D"https://www.w3.org/TR/MathML3/ap=
+pendixa.html#parsing_CommonAtt">CommonAtt</a>, <a href=3D"https://www.w3.or=
+g/TR/MathML3/appendixa.html#parsing_DefEncAtt">DefEncAtt</a>, empty}
+
+<b id=3D"parsing_binary-set.class">binary-set.class</b> =3D <a href=3D"http=
+s://www.w3.org/TR/MathML3/appendixa.html#parsing_in">in</a> | <a href=3D"ht=
+tps://www.w3.org/TR/MathML3/appendixa.html#parsing_notin">notin</a> | <a hr=
+ef=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_notsubset">notsu=
+bset</a> | <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_=
+notprsubset">notprsubset</a> | <a href=3D"https://www.w3.org/TR/MathML3/app=
+endixa.html#parsing_setdiff">setdiff</a>
+<a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_ContExp">Co=
+ntExp</a> |=3D <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#pars=
+ing_binary-set.class">binary-set.class</a>
+
+
+<b id=3D"parsing_in">in</b> =3D <b>element</b> <code>in</code> { <a href=3D=
+"https://www.w3.org/TR/MathML3/appendixa.html#parsing_CommonAtt">CommonAtt<=
+/a>, <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_DefEnc=
+Att">DefEncAtt</a>, empty}
+<b id=3D"parsing_notin">notin</b> =3D <b>element</b> <code>notin</code> { <=
+a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_CommonAtt">C=
+ommonAtt</a>, <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsi=
+ng_DefEncAtt">DefEncAtt</a>, empty}
+<b id=3D"parsing_notsubset">notsubset</b> =3D <b>element</b> <code>notsubse=
+t</code> { <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_=
+CommonAtt">CommonAtt</a>, <a href=3D"https://www.w3.org/TR/MathML3/appendix=
+a.html#parsing_DefEncAtt">DefEncAtt</a>, empty}
+<b id=3D"parsing_notprsubset">notprsubset</b> =3D <b>element</b> <code>notp=
+rsubset</code> { <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#pa=
+rsing_CommonAtt">CommonAtt</a>, <a href=3D"https://www.w3.org/TR/MathML3/ap=
+pendixa.html#parsing_DefEncAtt">DefEncAtt</a>, empty}
+<b id=3D"parsing_setdiff">setdiff</b> =3D <b>element</b> <code>setdiff</cod=
+e> { <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_Common=
+Att">CommonAtt</a>, <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html=
+#parsing_DefEncAtt">DefEncAtt</a>, empty}
+
+<b id=3D"parsing_nary-set-reln.class">nary-set-reln.class</b> =3D <a href=
+=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_subset">subset</a>=
+ | <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_prsubset=
+">prsubset</a>
+<a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_ContExp">Co=
+ntExp</a> |=3D <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#pars=
+ing_nary-set-reln.class">nary-set-reln.class</a>
+
+
+<b id=3D"parsing_subset">subset</b> =3D <b>element</b> <code>subset</code> =
+{ <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_CommonAtt=
+">CommonAtt</a>, <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#pa=
+rsing_DefEncAtt">DefEncAtt</a>, empty}
+<b id=3D"parsing_prsubset">prsubset</b> =3D <b>element</b> <code>prsubset</=
+code> { <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_Com=
+monAtt">CommonAtt</a>, <a href=3D"https://www.w3.org/TR/MathML3/appendixa.h=
+tml#parsing_DefEncAtt">DefEncAtt</a>, empty}
+
+<b id=3D"parsing_unary-set.class">unary-set.class</b> =3D <a href=3D"https:=
+//www.w3.org/TR/MathML3/appendixa.html#parsing_card">card</a>
+<a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_ContExp">Co=
+ntExp</a> |=3D <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#pars=
+ing_unary-set.class">unary-set.class</a>
+
+
+<b id=3D"parsing_card">card</b> =3D <b>element</b> <code>card</code> { <a h=
+ref=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_CommonAtt">Comm=
+onAtt</a>, <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_=
+DefEncAtt">DefEncAtt</a>, empty}
+
+<b id=3D"parsing_sum.class">sum.class</b> =3D <a href=3D"https://www.w3.org=
+/TR/MathML3/appendixa.html#parsing_sum">sum</a>
+<a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_ContExp">Co=
+ntExp</a> |=3D <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#pars=
+ing_sum.class">sum.class</a>
+
+
+<b id=3D"parsing_sum">sum</b> =3D <b>element</b> <code>sum</code> { <a href=
+=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_CommonAtt">CommonA=
+tt</a>, <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_Def=
+EncAtt">DefEncAtt</a>, empty}
+
+<b id=3D"parsing_product.class">product.class</b> =3D <a href=3D"https://ww=
+w.w3.org/TR/MathML3/appendixa.html#parsing_product">product</a>
+<a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_ContExp">Co=
+ntExp</a> |=3D <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#pars=
+ing_product.class">product.class</a>
+
+
+<b id=3D"parsing_product">product</b> =3D <b>element</b> <code>product</cod=
+e> { <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_Common=
+Att">CommonAtt</a>, <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html=
+#parsing_DefEncAtt">DefEncAtt</a>, empty}
+
+<b id=3D"parsing_limit.class">limit.class</b> =3D <a href=3D"https://www.w3=
+.org/TR/MathML3/appendixa.html#parsing_limit">limit</a>
+<a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_ContExp">Co=
+ntExp</a> |=3D <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#pars=
+ing_limit.class">limit.class</a>
+
+
+<b id=3D"parsing_limit">limit</b> =3D <b>element</b> <code>limit</code> { <=
+a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_CommonAtt">C=
+ommonAtt</a>, <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsi=
+ng_DefEncAtt">DefEncAtt</a>, empty}
+
+<b id=3D"parsing_unary-elementary.class">unary-elementary.class</b> =3D <a =
+href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_sin">sin</a> |=
+ <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_cos">cos</=
+a> | <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_tan">t=
+an</a> | <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_se=
+c">sec</a> | <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsin=
+g_csc">csc</a> | <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#pa=
+rsing_cot">cot</a> | <a href=3D"https://www.w3.org/TR/MathML3/appendixa.htm=
+l#parsing_sinh">sinh</a> | <a href=3D"https://www.w3.org/TR/MathML3/appendi=
+xa.html#parsing_cosh">cosh</a> | <a href=3D"https://www.w3.org/TR/MathML3/a=
+ppendixa.html#parsing_tanh">tanh</a> | <a href=3D"https://www.w3.org/TR/Mat=
+hML3/appendixa.html#parsing_sech">sech</a> | <a href=3D"https://www.w3.org/=
+TR/MathML3/appendixa.html#parsing_csch">csch</a> | <a href=3D"https://www.w=
+3.org/TR/MathML3/appendixa.html#parsing_coth">coth</a> | <a href=3D"https:/=
+/www.w3.org/TR/MathML3/appendixa.html#parsing_arcsin">arcsin</a> | <a href=
+=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_arccos">arccos</a>=
+ | <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_arctan">=
+arctan</a> | <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsin=
+g_arccosh">arccosh</a> | <a href=3D"https://www.w3.org/TR/MathML3/appendixa=
+.html#parsing_arccot">arccot</a> | <a href=3D"https://www.w3.org/TR/MathML3=
+/appendixa.html#parsing_arccoth">arccoth</a> | <a href=3D"https://www.w3.or=
+g/TR/MathML3/appendixa.html#parsing_arccsc">arccsc</a> | <a href=3D"https:/=
+/www.w3.org/TR/MathML3/appendixa.html#parsing_arccsch">arccsch</a> | <a hre=
+f=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_arcsec">arcsec</a=
+> | <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_arcsech=
+">arcsech</a> | <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#par=
+sing_arcsinh">arcsinh</a> | <a href=3D"https://www.w3.org/TR/MathML3/append=
+ixa.html#parsing_arctanh">arctanh</a>
+<a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_ContExp">Co=
+ntExp</a> |=3D <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#pars=
+ing_unary-elementary.class">unary-elementary.class</a>
+
+
+<b id=3D"parsing_sin">sin</b> =3D <b>element</b> <code>sin</code> { <a href=
+=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_CommonAtt">CommonA=
+tt</a>, <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_Def=
+EncAtt">DefEncAtt</a>, empty}
+<b id=3D"parsing_cos">cos</b> =3D <b>element</b> <code>cos</code> { <a href=
+=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_CommonAtt">CommonA=
+tt</a>, <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_Def=
+EncAtt">DefEncAtt</a>, empty}
+<b id=3D"parsing_tan">tan</b> =3D <b>element</b> <code>tan</code> { <a href=
+=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_CommonAtt">CommonA=
+tt</a>, <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_Def=
+EncAtt">DefEncAtt</a>, empty}
+<b id=3D"parsing_sec">sec</b> =3D <b>element</b> <code>sec</code> { <a href=
+=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_CommonAtt">CommonA=
+tt</a>, <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_Def=
+EncAtt">DefEncAtt</a>, empty}
+<b id=3D"parsing_csc">csc</b> =3D <b>element</b> <code>csc</code> { <a href=
+=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_CommonAtt">CommonA=
+tt</a>, <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_Def=
+EncAtt">DefEncAtt</a>, empty}
+<b id=3D"parsing_cot">cot</b> =3D <b>element</b> <code>cot</code> { <a href=
+=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_CommonAtt">CommonA=
+tt</a>, <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_Def=
+EncAtt">DefEncAtt</a>, empty}
+<b id=3D"parsing_sinh">sinh</b> =3D <b>element</b> <code>sinh</code> { <a h=
+ref=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_CommonAtt">Comm=
+onAtt</a>, <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_=
+DefEncAtt">DefEncAtt</a>, empty}
+<b id=3D"parsing_cosh">cosh</b> =3D <b>element</b> <code>cosh</code> { <a h=
+ref=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_CommonAtt">Comm=
+onAtt</a>, <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_=
+DefEncAtt">DefEncAtt</a>, empty}
+<b id=3D"parsing_tanh">tanh</b> =3D <b>element</b> <code>tanh</code> { <a h=
+ref=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_CommonAtt">Comm=
+onAtt</a>, <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_=
+DefEncAtt">DefEncAtt</a>, empty}
+<b id=3D"parsing_sech">sech</b> =3D <b>element</b> <code>sech</code> { <a h=
+ref=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_CommonAtt">Comm=
+onAtt</a>, <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_=
+DefEncAtt">DefEncAtt</a>, empty}
+<b id=3D"parsing_csch">csch</b> =3D <b>element</b> <code>csch</code> { <a h=
+ref=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_CommonAtt">Comm=
+onAtt</a>, <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_=
+DefEncAtt">DefEncAtt</a>, empty}
+<b id=3D"parsing_coth">coth</b> =3D <b>element</b> <code>coth</code> { <a h=
+ref=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_CommonAtt">Comm=
+onAtt</a>, <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_=
+DefEncAtt">DefEncAtt</a>, empty}
+<b id=3D"parsing_arcsin">arcsin</b> =3D <b>element</b> <code>arcsin</code> =
+{ <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_CommonAtt=
+">CommonAtt</a>, <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#pa=
+rsing_DefEncAtt">DefEncAtt</a>, empty}
+<b id=3D"parsing_arccos">arccos</b> =3D <b>element</b> <code>arccos</code> =
+{ <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_CommonAtt=
+">CommonAtt</a>, <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#pa=
+rsing_DefEncAtt">DefEncAtt</a>, empty}
+<b id=3D"parsing_arctan">arctan</b> =3D <b>element</b> <code>arctan</code> =
+{ <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_CommonAtt=
+">CommonAtt</a>, <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#pa=
+rsing_DefEncAtt">DefEncAtt</a>, empty}
+<b id=3D"parsing_arccosh">arccosh</b> =3D <b>element</b> <code>arccosh</cod=
+e> { <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_Common=
+Att">CommonAtt</a>, <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html=
+#parsing_DefEncAtt">DefEncAtt</a>, empty}
+<b id=3D"parsing_arccot">arccot</b> =3D <b>element</b> <code>arccot</code> =
+{ <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_CommonAtt=
+">CommonAtt</a>, <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#pa=
+rsing_DefEncAtt">DefEncAtt</a>, empty}
+<b id=3D"parsing_arccoth">arccoth</b> =3D <b>element</b> <code>arccoth</cod=
+e> { <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_Common=
+Att">CommonAtt</a>, <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html=
+#parsing_DefEncAtt">DefEncAtt</a>, empty}
+<b id=3D"parsing_arccsc">arccsc</b> =3D <b>element</b> <code>arccsc</code> =
+{ <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_CommonAtt=
+">CommonAtt</a>, <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#pa=
+rsing_DefEncAtt">DefEncAtt</a>, empty}
+<b id=3D"parsing_arccsch">arccsch</b> =3D <b>element</b> <code>arccsch</cod=
+e> { <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_Common=
+Att">CommonAtt</a>, <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html=
+#parsing_DefEncAtt">DefEncAtt</a>, empty}
+<b id=3D"parsing_arcsec">arcsec</b> =3D <b>element</b> <code>arcsec</code> =
+{ <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_CommonAtt=
+">CommonAtt</a>, <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#pa=
+rsing_DefEncAtt">DefEncAtt</a>, empty}
+<b id=3D"parsing_arcsech">arcsech</b> =3D <b>element</b> <code>arcsech</cod=
+e> { <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_Common=
+Att">CommonAtt</a>, <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html=
+#parsing_DefEncAtt">DefEncAtt</a>, empty}
+<b id=3D"parsing_arcsinh">arcsinh</b> =3D <b>element</b> <code>arcsinh</cod=
+e> { <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_Common=
+Att">CommonAtt</a>, <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html=
+#parsing_DefEncAtt">DefEncAtt</a>, empty}
+<b id=3D"parsing_arctanh">arctanh</b> =3D <b>element</b> <code>arctanh</cod=
+e> { <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_Common=
+Att">CommonAtt</a>, <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html=
+#parsing_DefEncAtt">DefEncAtt</a>, empty}
+
+<b id=3D"parsing_nary-stats.class">nary-stats.class</b> =3D <a href=3D"http=
+s://www.w3.org/TR/MathML3/appendixa.html#parsing_mean">mean</a> | <a href=
+=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_sdev">sdev</a> | <=
+a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_variance">va=
+riance</a> | <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsin=
+g_median">median</a> | <a href=3D"https://www.w3.org/TR/MathML3/appendixa.h=
+tml#parsing_mode">mode</a>
+<a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_ContExp">Co=
+ntExp</a> |=3D <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#pars=
+ing_nary-stats.class">nary-stats.class</a>
+
+
+<b id=3D"parsing_mean">mean</b> =3D <b>element</b> <code>mean</code> { <a h=
+ref=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_CommonAtt">Comm=
+onAtt</a>, <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_=
+DefEncAtt">DefEncAtt</a>, empty}
+<b id=3D"parsing_sdev">sdev</b> =3D <b>element</b> <code>sdev</code> { <a h=
+ref=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_CommonAtt">Comm=
+onAtt</a>, <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_=
+DefEncAtt">DefEncAtt</a>, empty}
+<b id=3D"parsing_variance">variance</b> =3D <b>element</b> <code>variance</=
+code> { <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_Com=
+monAtt">CommonAtt</a>, <a href=3D"https://www.w3.org/TR/MathML3/appendixa.h=
+tml#parsing_DefEncAtt">DefEncAtt</a>, empty}
+<b id=3D"parsing_median">median</b> =3D <b>element</b> <code>median</code> =
+{ <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_CommonAtt=
+">CommonAtt</a>, <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#pa=
+rsing_DefEncAtt">DefEncAtt</a>, empty}
+<b id=3D"parsing_mode">mode</b> =3D <b>element</b> <code>mode</code> { <a h=
+ref=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_CommonAtt">Comm=
+onAtt</a>, <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_=
+DefEncAtt">DefEncAtt</a>, empty}
+
+<b id=3D"parsing_nary-constructor.class">nary-constructor.class</b> =3D <a =
+href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_vector">vector=
+</a> | <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_matr=
+ix">matrix</a> | <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#pa=
+rsing_matrixrow">matrixrow</a>
+<a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_ContExp">Co=
+ntExp</a> |=3D <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#pars=
+ing_nary-constructor.class">nary-constructor.class</a>
+
+
+<b id=3D"parsing_vector">vector</b> =3D <b>element</b> <code>vector</code> =
+{ <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_CommonAtt=
+">CommonAtt</a>, <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#pa=
+rsing_DefEncAtt">DefEncAtt</a>, <a href=3D"https://www.w3.org/TR/MathML3/ap=
+pendixa.html#parsing_BvarQ">BvarQ</a>, <a href=3D"https://www.w3.org/TR/Mat=
+hML3/appendixa.html#parsing_DomainQ">DomainQ</a>, <a href=3D"https://www.w3=
+.org/TR/MathML3/appendixa.html#parsing_ContExp">ContExp</a>*}
+<b id=3D"parsing_matrix">matrix</b> =3D <b>element</b> <code>matrix</code> =
+{ <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_CommonAtt=
+">CommonAtt</a>, <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#pa=
+rsing_DefEncAtt">DefEncAtt</a>, <a href=3D"https://www.w3.org/TR/MathML3/ap=
+pendixa.html#parsing_BvarQ">BvarQ</a>, <a href=3D"https://www.w3.org/TR/Mat=
+hML3/appendixa.html#parsing_DomainQ">DomainQ</a>, <a href=3D"https://www.w3=
+.org/TR/MathML3/appendixa.html#parsing_ContExp">ContExp</a>*}
+<b id=3D"parsing_matrixrow">matrixrow</b> =3D <b>element</b> <code>matrixro=
+w</code> { <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_=
+CommonAtt">CommonAtt</a>, <a href=3D"https://www.w3.org/TR/MathML3/appendix=
+a.html#parsing_DefEncAtt">DefEncAtt</a>, <a href=3D"https://www.w3.org/TR/M=
+athML3/appendixa.html#parsing_BvarQ">BvarQ</a>, <a href=3D"https://www.w3.o=
+rg/TR/MathML3/appendixa.html#parsing_DomainQ">DomainQ</a>, <a href=3D"https=
+://www.w3.org/TR/MathML3/appendixa.html#parsing_ContExp">ContExp</a>*}
+
+<b id=3D"parsing_unary-linalg.class">unary-linalg.class</b> =3D <a href=3D"=
+https://www.w3.org/TR/MathML3/appendixa.html#parsing_determinant">determina=
+nt</a> | <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_tr=
+anspose">transpose</a>
+<a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_ContExp">Co=
+ntExp</a> |=3D <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#pars=
+ing_unary-linalg.class">unary-linalg.class</a>
+
+
+<b id=3D"parsing_determinant">determinant</b> =3D <b>element</b> <code>dete=
+rminant</code> { <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#pa=
+rsing_CommonAtt">CommonAtt</a>, <a href=3D"https://www.w3.org/TR/MathML3/ap=
+pendixa.html#parsing_DefEncAtt">DefEncAtt</a>, empty}
+<b id=3D"parsing_transpose">transpose</b> =3D <b>element</b> <code>transpos=
+e</code> { <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_=
+CommonAtt">CommonAtt</a>, <a href=3D"https://www.w3.org/TR/MathML3/appendix=
+a.html#parsing_DefEncAtt">DefEncAtt</a>, empty}
+
+<b id=3D"parsing_nary-linalg.class">nary-linalg.class</b> =3D <a href=3D"ht=
+tps://www.w3.org/TR/MathML3/appendixa.html#parsing_selector">selector</a>
+<a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_ContExp">Co=
+ntExp</a> |=3D <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#pars=
+ing_nary-linalg.class">nary-linalg.class</a>
+
+
+<b id=3D"parsing_selector">selector</b> =3D <b>element</b> <code>selector</=
+code> { <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_Com=
+monAtt">CommonAtt</a>, <a href=3D"https://www.w3.org/TR/MathML3/appendixa.h=
+tml#parsing_DefEncAtt">DefEncAtt</a>, empty}
+
+<b id=3D"parsing_binary-linalg.class">binary-linalg.class</b> =3D <a href=
+=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_vectorproduct">vec=
+torproduct</a> | <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#pa=
+rsing_scalarproduct">scalarproduct</a> | <a href=3D"https://www.w3.org/TR/M=
+athML3/appendixa.html#parsing_outerproduct">outerproduct</a>
+<a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_ContExp">Co=
+ntExp</a> |=3D <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#pars=
+ing_binary-linalg.class">binary-linalg.class</a>
+
+
+<b id=3D"parsing_vectorproduct">vectorproduct</b> =3D <b>element</b> <code>=
+vectorproduct</code> { <a href=3D"https://www.w3.org/TR/MathML3/appendixa.h=
+tml#parsing_CommonAtt">CommonAtt</a>, <a href=3D"https://www.w3.org/TR/Math=
+ML3/appendixa.html#parsing_DefEncAtt">DefEncAtt</a>, empty}
+<b id=3D"parsing_scalarproduct">scalarproduct</b> =3D <b>element</b> <code>=
+scalarproduct</code> { <a href=3D"https://www.w3.org/TR/MathML3/appendixa.h=
+tml#parsing_CommonAtt">CommonAtt</a>, <a href=3D"https://www.w3.org/TR/Math=
+ML3/appendixa.html#parsing_DefEncAtt">DefEncAtt</a>, empty}
+<b id=3D"parsing_outerproduct">outerproduct</b> =3D <b>element</b> <code>ou=
+terproduct</code> { <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html=
+#parsing_CommonAtt">CommonAtt</a>, <a href=3D"https://www.w3.org/TR/MathML3=
+/appendixa.html#parsing_DefEncAtt">DefEncAtt</a>, empty}
+
+<b id=3D"parsing_constant-set.class">constant-set.class</b> =3D <a href=3D"=
+https://www.w3.org/TR/MathML3/appendixa.html#parsing_integers">integers</a>=
+ | <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_reals">r=
+eals</a> | <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_=
+rationals">rationals</a> | <a href=3D"https://www.w3.org/TR/MathML3/appendi=
+xa.html#parsing_naturalnumbers">naturalnumbers</a> | <a href=3D"https://www=
+.w3.org/TR/MathML3/appendixa.html#parsing_complexes">complexes</a> | <a hre=
+f=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_primes">primes</a=
+> | <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_emptyse=
+t">emptyset</a>
+<a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_ContExp">Co=
+ntExp</a> |=3D <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#pars=
+ing_constant-set.class">constant-set.class</a>
+
+
+<b id=3D"parsing_integers">integers</b> =3D <b>element</b> <code>integers</=
+code> { <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_Com=
+monAtt">CommonAtt</a>, <a href=3D"https://www.w3.org/TR/MathML3/appendixa.h=
+tml#parsing_DefEncAtt">DefEncAtt</a>, empty}
+<b id=3D"parsing_reals">reals</b> =3D <b>element</b> <code>reals</code> { <=
+a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_CommonAtt">C=
+ommonAtt</a>, <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsi=
+ng_DefEncAtt">DefEncAtt</a>, empty}
+<b id=3D"parsing_rationals">rationals</b> =3D <b>element</b> <code>rational=
+s</code> { <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_=
+CommonAtt">CommonAtt</a>, <a href=3D"https://www.w3.org/TR/MathML3/appendix=
+a.html#parsing_DefEncAtt">DefEncAtt</a>, empty}
+<b id=3D"parsing_naturalnumbers">naturalnumbers</b> =3D <b>element</b> <cod=
+e>naturalnumbers</code> { <a href=3D"https://www.w3.org/TR/MathML3/appendix=
+a.html#parsing_CommonAtt">CommonAtt</a>, <a href=3D"https://www.w3.org/TR/M=
+athML3/appendixa.html#parsing_DefEncAtt">DefEncAtt</a>, empty}
+<b id=3D"parsing_complexes">complexes</b> =3D <b>element</b> <code>complexe=
+s</code> { <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_=
+CommonAtt">CommonAtt</a>, <a href=3D"https://www.w3.org/TR/MathML3/appendix=
+a.html#parsing_DefEncAtt">DefEncAtt</a>, empty}
+<b id=3D"parsing_primes">primes</b> =3D <b>element</b> <code>primes</code> =
+{ <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_CommonAtt=
+">CommonAtt</a>, <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#pa=
+rsing_DefEncAtt">DefEncAtt</a>, empty}
+<b id=3D"parsing_emptyset">emptyset</b> =3D <b>element</b> <code>emptyset</=
+code> { <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_Com=
+monAtt">CommonAtt</a>, <a href=3D"https://www.w3.org/TR/MathML3/appendixa.h=
+tml#parsing_DefEncAtt">DefEncAtt</a>, empty}
+
+<b id=3D"parsing_constant-arith.class">constant-arith.class</b> =3D <a href=
+=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_exponentiale">expo=
+nentiale</a> | <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#pars=
+ing_imaginaryi">imaginaryi</a> | <a href=3D"https://www.w3.org/TR/MathML3/a=
+ppendixa.html#parsing_notanumber">notanumber</a> | <a href=3D"https://www.w=
+3.org/TR/MathML3/appendixa.html#parsing_true">true</a> | <a href=3D"https:/=
+/www.w3.org/TR/MathML3/appendixa.html#parsing_false">false</a> | <a href=3D=
+"https://www.w3.org/TR/MathML3/appendixa.html#parsing_pi">pi</a> | <a href=
+=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_eulergamma">eulerg=
+amma</a> | <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_=
+infinity">infinity</a>
+<a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_ContExp">Co=
+ntExp</a> |=3D <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#pars=
+ing_constant-arith.class">constant-arith.class</a>
+
+
+<b id=3D"parsing_exponentiale">exponentiale</b> =3D <b>element</b> <code>ex=
+ponentiale</code> { <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html=
+#parsing_CommonAtt">CommonAtt</a>, <a href=3D"https://www.w3.org/TR/MathML3=
+/appendixa.html#parsing_DefEncAtt">DefEncAtt</a>, empty}
+<b id=3D"parsing_imaginaryi">imaginaryi</b> =3D <b>element</b> <code>imagin=
+aryi</code> { <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsi=
+ng_CommonAtt">CommonAtt</a>, <a href=3D"https://www.w3.org/TR/MathML3/appen=
+dixa.html#parsing_DefEncAtt">DefEncAtt</a>, empty}
+<b id=3D"parsing_notanumber">notanumber</b> =3D <b>element</b> <code>notanu=
+mber</code> { <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsi=
+ng_CommonAtt">CommonAtt</a>, <a href=3D"https://www.w3.org/TR/MathML3/appen=
+dixa.html#parsing_DefEncAtt">DefEncAtt</a>, empty}
+<b id=3D"parsing_true">true</b> =3D <b>element</b> <code>true</code> { <a h=
+ref=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_CommonAtt">Comm=
+onAtt</a>, <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_=
+DefEncAtt">DefEncAtt</a>, empty}
+<b id=3D"parsing_false">false</b> =3D <b>element</b> <code>false</code> { <=
+a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_CommonAtt">C=
+ommonAtt</a>, <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsi=
+ng_DefEncAtt">DefEncAtt</a>, empty}
+<b id=3D"parsing_pi">pi</b> =3D <b>element</b> <code>pi</code> { <a href=3D=
+"https://www.w3.org/TR/MathML3/appendixa.html#parsing_CommonAtt">CommonAtt<=
+/a>, <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_DefEnc=
+Att">DefEncAtt</a>, empty}
+<b id=3D"parsing_eulergamma">eulergamma</b> =3D <b>element</b> <code>eulerg=
+amma</code> { <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsi=
+ng_CommonAtt">CommonAtt</a>, <a href=3D"https://www.w3.org/TR/MathML3/appen=
+dixa.html#parsing_DefEncAtt">DefEncAtt</a>, empty}
+<b id=3D"parsing_infinity">infinity</b> =3D <b>element</b> <code>infinity</=
+code> { <a href=3D"https://www.w3.org/TR/MathML3/appendixa.html#parsing_Com=
+monAtt">CommonAtt</a>, <a href=3D"https://www.w3.org/TR/MathML3/appendixa.h=
+tml#parsing_DefEncAtt">DefEncAtt</a>, empty}
+</pre></div>
+            <div class=3D"div3">
+              =20
+               <h3><a name=3D"parsing.rnc.module" id=3D"parsing.rnc.module"=
+></a>A.2.6 MathML as a module in a RelaxNG Schema
+               </h3>
+               <p>Normally, a MathML expression does not constitute an enti=
+re XML document. MathML is
+                  designed to be used as the mathematics fragment of larger=
+ markup languages. In
+                  particular it is designed to be used as a <em>module</em>=
+ in documents marked up
+                  with the XHTML family of markup languages. As RelaxNG dir=
+ectly supports modular
+                  development, this is usually very easy: an XHTML+MathML s=
+chema can be specified as simply as
+                 =20
+               </p><pre># A RelaxNG Schema for  XHTML+MathML
+include "xhtml.rnc"
+math =3D external "mathml3.rnc"
+Inline.class |=3D math
+Block.class |=3D math</pre><p>
+                 =20
+                  assuming that we have access to a modular RelaxNG schema =
+for XHTML that uses
+                  <code>Inline.class</code> and <code>Block.class</code> to=
+ collect the the content models
+                  for inline and block-level elements.
+               </p>
+               <p>Customizing the MathML3 schema so that we can restrict th=
+e content of
+                  <code>annotation-xml</code> elements is similarly simple,=
+ for example:
+                 =20
+                 =20
+               </p><pre># A RelaxNG Schema for MathML with OpenMath3 annota=
+tions
+omobj =3D external "openmath3.rnc"=20
+include "mathml3.rnc" {anotation-xml.model =3D omobj}</pre><p>
+                  The MathML3 schema is organized so that subsetting to one=
+ of the sublanguages specified here is easy.
+                  To include strict content MathML3 in a schema just includ=
+e
+                 =20
+               </p><pre>include "mathml3-common.rnc"
+include "mathml3-strict-content.rnc"</pre><p>
+                  instead of <code>include mathml3.rnc</code>.
+                 =20
+               </p>
+               <p>For details about RelaxNG grammars and modularization see=
+ <a href=3D"https://www.w3.org/TR/MathML3/appendixg.html#RELAX-NG">[RELAX-N=
+G]</a> or <a href=3D"https://www.w3.org/TR/MathML3/appendixh.html#RelaxNGBo=
+ok">[RelaxNGBook]</a>.
+               </p>
+            </div>
+         </div>
+         <div class=3D"div2">
+           =20
+            <h2><a name=3D"parsing.usingdtd" id=3D"parsing.usingdtd"></a>A.=
+3 Using the MathML DTD
+            </h2>
+            <div class=3D"div3">
+              =20
+               <h3><a name=3D"interf.validation" id=3D"interf.validation"><=
+/a>A.3.1 Document Validation Issues
+               </h3>
+               <p>The use of namespace prefixes creates an issue for DTD va=
+lidation
+                  of documents embedding MathML.  DTD validation requires k=
+nowing the
+                  literal (possibly prefixed) element names used in the doc=
+ument.
+                  However, the Namespaces in XML Recommendation <a href=3D"=
+https://www.w3.org/TR/MathML3/appendixg.html#Namespaces">[Namespaces]</a> a=
+llows the prefix to be changed at arbitrary points
+                  in the document, since namespace prefixes may be declared=
+ on any
+                  element.
+               </p>
+               <p>The MathML DTD uses the strategy outlined in <a href=3D"h=
+ttps://www.w3.org/TR/MathML3/appendixh.html#Modularization">[Modularization=
+]</a>
+                  of making every element
+                  name in the DTD be accessed by an entity reference. This =
+means that by
+                  declaring a couple of entities to specify the prefix befo=
+re the DTD is
+                  loaded, the prefix can be chosen by a document author, an=
+d compound
+                  DTDs that include several modules can, without changing t=
+he module
+                  DTDs, specify unique prefixes for each module to avoid cl=
+ashes.
+               </p>
+            </div>
+            <div class=3D"div3">
+              =20
+               <h3><a name=3D"id.A.3.2" id=3D"id.A.3.2"></a>A.3.2 Attribute=
+ values in the MathML DTD
+               </h3>
+               <p>Note that the DTD is far more permissive than the Relax N=
+G schema, many constraints on attribute values may not be enforced
+                  using DTD syntax.
+                  For example, many attributes expect numerical values or s=
+pecific micro-syntax, but are declared as CDATA (arbitrary string)
+                  in the DTD.
+                  However, lack of enforcement of a requirement in the DTD
+                  does <em>not</em> imply that the requirement is not part =
+of the MathML
+                  language itself, or that it will not be enforced by a par=
+ticular MathML
+                  renderer. (See <a href=3D"https://www.w3.org/TR/MathML3/c=
+hapter2.html#interf.error">Section&nbsp;2.3.2 Handling of Errors</a> for a =
+description of how
+                  MathML renderers should respond to MathML errors.)
+               </p>
+               <p>Furthermore, the MathML DTD is provided for convenience; =
+although it is
+                  intended to be fully compatible with the text of the spec=
+ification, the
+                  text should be taken as definitive if there is a contradi=
+ction.  (Any
+                  contradictions which may exist between various chapters o=
+f the text should
+                  be resolved by favoring <a href=3D"https://www.w3.org/TR/=
+MathML3/chapter7.html">Chapter&nbsp;7 Characters, Entities and Fonts</a> fi=
+rst, then <a href=3D"https://www.w3.org/TR/MathML3/chapter3.html">Chapter&n=
+bsp;3 Presentation Markup</a>, <a href=3D"https://www.w3.org/TR/MathML3/cha=
+pter4.html">Chapter&nbsp;4 Content Markup</a>, then <a href=3D"https://www.=
+w3.org/TR/MathML3/chapter2.html#fund.syntax">Section&nbsp;2.1 MathML Syntax=
+ and Grammar</a>,
+                  and then other parts of the text.)
+               </p>
+            </div>
+            <div class=3D"div3">
+              =20
+               <h3><a name=3D"parsing.doctype" id=3D"parsing.doctype"></a>A=
+.3.3 DOCTYPE declaration for MathML
+               </h3>
+               <p>MathML documents should be validated using the XML DTD fo=
+r
+                  MathML,
+                  <a href=3D"https://www.w3.org/Math/DTD/mathml3/mathml3.dt=
+d">http://www.w3.org/Math/DTD/mathml3/mathml3.dtd</a>.
+                 =20
+               </p>
+               <p>Documents using this DTD should contain a DOCTYPE declara=
+tion
+                  of the form:
+                 =20
+               </p><pre>&lt;!DOCTYPE math=20
+    PUBLIC "-//W3C//DTD MathML 3.0//EN"
+           "http://www.w3.org/Math/DTD/mathml3/mathml3.dtd"&gt;</pre><p>
+                  The URI may be changed to that of a local copy
+                  of the DTD if required.
+               </p>
+            </div>
+         </div>
+         <div class=3D"div2">
+           =20
+            <h2><a name=3D"parsing.usingxsd" id=3D"parsing.usingxsd"></a>A.=
+4 Using the MathML XML Schema
+            </h2>
+            <p>MathML fragments can be validated using the XML Schema for M=
+athML,
+               located at <a href=3D"https://www.w3.org/Math/XMLSchema/math=
+ml3/mathml3.xsd">http://www.w3.org/Math/XMLSchema/mathml3/mathml3.xsd</a>. =
+The
+               provided schema  has been mechanically generated from the Re=
+lax NG schema, it omits some constraints that can not be enforced
+               using XSD syntax.
+            </p>
+            <div class=3D"div3">
+              =20
+               <h3><a name=3D"parsing.schemalocation" id=3D"parsing.schemal=
+ocation"></a>A.4.1 Associating the MathML schema with MathML fragments
+               </h3>
+               <p>Similarly to the DOCTYPE declaration used in documents, i=
+t is possible to link a MathML fragment to the XML Schema, as shown
+                  below.
+               </p><pre class=3D"mathml-fragment">&lt;mml:math xmlns:mml=3D=
+"http://www.w3.org/1998/Math/MathML"
+          xmlns:xsi=3D"http://www.w3.org/2001/XMLSchema-instance"
+          xsi:schemaLocation=3D"http://www.w3.org/1998/Math/MathML
+            http://www.w3.org/Math/XMLSchema/mathml3/mathml3.xsd"&gt;
+...
+&lt;/mml:math&gt;</pre><p>The <code>xsi:schemaLocation</code> attribute bel=
+ongs to the XML Schema
+                  instance namespace, defined in <a href=3D"https://www.w3.=
+org/TR/MathML3/appendixh.html#XMLSchemas">[XMLSchemas]</a>.  The value
+                  of the attribute is a pair of URIs: the first is the Math=
+ML namespace
+                  URI and the second is the location of the schema for that
+                  namespace. The second URI may be changed to that of a loc=
+al copy if
+                  required.
+               </p>
+               <p>As the XML Schema specification indicates, the use of the
+                  <code>schemaLocation</code> attribute is only a hint for =
+schema
+                  processors: validation by a MathML-aware processor can be=
+ performed
+                  without requiring that the <code>schemaLocation</code> at=
+tribute be
+                  declared in the instance. Moreover, a processor can even =
+ignore or
+                  override the specified schema URI, if it is directed to.
+               </p>
+            </div>
+         </div>
+         <div class=3D"div2">
+           =20
+            <h2><a name=3D"parsing.mml.xhtml" id=3D"parsing.mml.xhtml"></a>=
+A.5 Parsing MathML in XHTML
+            </h2>
+            <p>As noted in <a href=3D"https://www.w3.org/TR/MathML3/chapter=
+6.html#interf.xhtml">Section&nbsp;6.4.1 Mixing MathML and XHTML</a> The sch=
+ema used for
+               XHTML+MathML documents extends the content model of <code>mt=
+ext</code> to
+               allow inline (phrasing) html elements. The extension used by=
+ the W3C
+               validator uses the RelaxNG schema, however DTD and XSD versi=
+ons of the
+               grammar may be similarly extended.
+            </p>
+         </div>
+         <div class=3D"div2">
+           =20
+            <h2><a name=3D"parsing.mml.html" id=3D"parsing.mml.html"></a>A.=
+6 Parsing MathML in HTML
+            </h2>
+            <p>See <a href=3D"https://www.w3.org/TR/MathML3/chapter6.html#i=
+nterf.html">Section&nbsp;6.4.3 Mixing MathML and HTML</a> for more details =
+of the parsing of MathML in HTML.
+            </p>
+         </div>
+      </div>
+      <div class=3D"minitoc">
+        =20
+         Overview: <a href=3D"https://www.w3.org/TR/MathML3/Overview.html">=
+Mathematical Markup Language (MathML) Version 3.0 2nd Edition</a><br>
+         Previous:     7 <a href=3D"https://www.w3.org/TR/MathML3/chapter7.=
+html">Characters, Entities and Fonts</a><br>
+         Next:     B <a href=3D"https://www.w3.org/TR/MathML3/appendixb.htm=
+l">Media Types Registrations</a></div>
+  =20
+</body></html>
+------MultipartBoundary--n038juJ73MYFDBrhOwEUevaaLZ1Nx6ARAyDWo8kCx8----
+Content-Type: text/css
+Content-Transfer-Encoding: quoted-printable
+Content-Location: cid:css-e2fac15c-2f8e-4efc-b3a0-2c4b8f0e944d@mhtml.blink
+
+@charset "utf-8";
+
+.egmeta { color: rgb(85, 85, 170); font-style: italic; font-family: serif; =
+font-weight: bold; }
+
+table.syntax { font-size: 75%; background-color: rgb(221, 221, 221); border=
+: thin solid; }
+
+table.syntax td { border: thin solid; }
+
+table.syntax th { text-align: left; }
+
+table.attributes td { padding-left: 0.5em; padding-right: 0.5em; border: th=
+in solid; }
+
+table.attributes td.attname { white-space: nowrap; vertical-align: top; }
+
+table.attributes td.attdesc { background-color: rgb(240, 240, 255); padding=
+-left: 2em; padding-right: 2em; }
+
+th.uname { font-size: 50%; text-align: left; }
+
+code { font-family: monospace; }
+
+div.constraint, div.issue, div.note, div.notice { margin-left: 2em; }
+
+li p { margin-top: 0.3em; margin-bottom: 0.3em; }
+
+div.exampleInner pre { margin-left: 1em; margin-top: 0em; margin-bottom: 0e=
+m; }
+
+div.exampleOuter { border: 4px double gray; margin: 0em; padding: 0em; }
+
+div.exampleInner { background-color: rgb(213, 222, 227); border-top: 4px do=
+uble rgb(211, 211, 211); border-bottom: 4px double rgb(211, 211, 211); padd=
+ing: 4px; margin: 0em; }
+
+div.exampleWrapper { margin: 4px; }
+
+div.exampleHeader { font-weight: bold; margin: 4px; }
+
+a.mainindex { font-weight: bold; }
+
+li.sitem { list-style-type: none; }
+
+.error { color: red; }
+
+div.mathml-example { border: thin solid black; padding: 0.5em; margin: 0.5e=
+m 0px; }
+
+div.strict-mathml-example { border: thin solid black; padding: 0.5em; margi=
+n: 0.5em 0px; }
+
+div.strict-mathml-example h5 { margin-top: -0.3em; margin-bottom: -0.5em; }
+
+var.meta { background-color: green; }
+
+var.transmeta { background-color: red; }
+
+pre.mathml { padding: 0.5em; background-color: rgb(255, 255, 221); }
+
+pre.mathml-fragment { padding: 0.5em; background-color: rgb(255, 255, 221);=
+ }
+
+pre.strict-mathml { padding: 0.5em; background-color: rgb(255, 255, 221); }
+
+span.uname { color: rgb(153, 153, 0); font-size: 75%; font-family: sans-ser=
+if; }
+
+.minitoc { border-style: solid; border-color: rgb(0, 80, 178); border-width=
+: 1px; padding: 0.3em; }
+
+.attention { border-style: solid; border-width: 1px; color: rgb(93, 0, 145)=
+; background: rgb(249, 245, 222); border-color: red; margin: 0.25em 1em; }
+
+.attribute-Name { background: rgb(249, 245, 192); }
+
+.method-Name { background: rgb(192, 192, 249); }
+
+.IDL-definition { border-style: solid; border-width: 1px; color: rgb(0, 16,=
+ 0); background: rgb(224, 255, 224); border-color: rgb(32, 96, 32); margin:=
+ 0.25em 1em; }
+
+.baseline { vertical-align: baseline; }
+
+#eqnoc1 { width: 10%; }
+
+#eqnoc2 { width: 80%; text-align: center; }
+
+#eqnoc3 { width: 10%; text-align: right; }
+
+div.div1 { margin-bottom: 1em; }
+
+.h3style { text-align: left; font-family: sans-serif; font-weight: normal; =
+color: rgb(0, 80, 178); font-size: 125%; }
+
+h4 { text-align: left; font-family: sans-serif; font-weight: normal; color:=
+ rgb(0, 80, 178); }
+
+h5 { text-align: left; font-family: sans-serif; font-weight: bold; color: r=
+gb(0, 80, 178); }
+
+th { background: rgb(224, 255, 224); }
+
+p, blockquote, h4 { font-family: sans-serif; }
+
+dt, dd, dl, ul, li { font-family: sans-serif; }
+
+pre, code { font-family: monospace; }
+
+a.termref { text-decoration: none; color: black; }
+
+.mathml-render { font-family: serif; font-size: 130%; border: 4px solid gre=
+en; padding-left: 1em; padding-right: 1em; }
+------MultipartBoundary--n038juJ73MYFDBrhOwEUevaaLZ1Nx6ARAyDWo8kCx8----
+Content-Type: text/css
+Content-Transfer-Encoding: quoted-printable
+Content-Location: https://www.w3.org/StyleSheets/TR/W3C-REC.css
+
+@charset "utf-8";
+
+body { padding: 2em 1em 2em 70px; margin: 0px; font-family: sans-serif; col=
+or: black; background: left top no-repeat fixed white; }
+
+:link { color: rgb(0, 0, 204); background: transparent; }
+
+:visited { color: rgb(102, 0, 153); background: transparent; }
+
+a:active { color: rgb(204, 0, 0); background: transparent; }
+
+a:link img, a:visited img { border-style: none; }
+
+a img { color: white; }
+
+@media all {
+  a img { color: inherit; }
+}
+
+th, td { font-family: sans-serif; }
+
+h1, h2, h3, h4, h5, h6 { text-align: left; }
+
+h1, h2, h3 { color: rgb(0, 90, 156); background: white; }
+
+h1 { font: 170% sans-serif; }
+
+h2 { font: 140% sans-serif; }
+
+h3 { font: 120% sans-serif; }
+
+h4 { font: bold 100% sans-serif; }
+
+h5 { font: italic 100% sans-serif; }
+
+h6 { font: small-caps 100% sans-serif; }
+
+.hide { display: none; }
+
+div.head { margin-bottom: 1em; }
+
+div.head h1 { margin-top: 2em; clear: both; }
+
+div.head table { margin-left: 2em; margin-top: 2em; }
+
+p.copyright { font-size: small; }
+
+p.copyright small { font-size: small; }
+
+.outdated-warning a { color: white; background: transparent; }
+
+.outdated-spec { background-color: rgba(0, 0, 0, 0.5); }
+
+.outdated-warning { position: fixed; bottom: 50%; left: 0px; right: 0px; ma=
+rgin: 0px auto; width: 50%; background: maroon; color: white; border-radius=
+: 1em; box-shadow: red 0px 0px 1em; padding: 2em; text-align: center; z-ind=
+ex: 2; }
+
+.edited-rec-warning { background: darkorange; box-shadow: 0px 0px 1em; }
+
+.outdated-warning button { position: absolute; top: 0px; right: 0px; margin=
+: 0px; border: 0px; padding: 0.25em 0.5em; background: transparent; color: =
+white; font: 1em sans-serif; text-align: center; }
+
+.outdated-warning span { display: block; }
+
+.outdated-collapsed { bottom: 0px; border-radius: 0px; width: 100%; padding=
+: 0px; }
+
+@media screen {
+  a[href]:hover { background: rgb(255, 255, 170); }
+}
+
+pre { margin-left: 2em; }
+
+dt, dd { margin-top: 0px; margin-bottom: 0px; }
+
+dt { font-weight: bold; }
+
+ul.toc, ol.toc { list-style: none; }
+
+@media speech {
+  h1, h2, h3 { }
+  .hide { speak: none; }
+  p.copyright { }
+  dt { }
+}
+
+@media print {
+  .outdated-warning { position: absolute; border-style: solid; border-color=
+: red; }
+  .outdated-warning input { display: none; }
+}
+
+body { background-image: url("//www.w3.org/StyleSheets/TR/logo-REC"); }
+------MultipartBoundary--n038juJ73MYFDBrhOwEUevaaLZ1Nx6ARAyDWo8kCx8----
+Content-Type: image/png
+Content-Transfer-Encoding: base64
+Content-Location: https://www.w3.org/StyleSheets/TR/logo-REC
+
+iVBORw0KGgoAAAANSUhEUgAAABoAAAF9CAMAAAAtEoiqAAAABGdBTUEAAK/INwWK6QAAABl0RVh0
+U29mdHdhcmUAQWRvYmUgSW1hZ2VSZWFkeXHJZTwAAAA5UExURQBanA9koh9uqC94rj+DtE+Nul+X
+wW+ix3+szY+205/B2a/L4L/V5sDW58/g7N/q8u/0+PD1+f///ycSllAAAAOoSURBVGje7ZjJrvM2
+DIWpwTItMxJ73v9hu3CcRBYZ3PujXbSwVgE+KOZwONhE3nnQjW50o/8fijnnnPOMlo7jTCgCEBER
+mdCKPTjPWpE9MyLYRQ0bMzPzhDLgWZjkPL+LRqxNZbVQUgBACzPqaEsuis2wsAciStAJ8dPlhuAh
+QbyiBXLESy0z9hxKR/2V8ZR2Refwc9lwDZHPMyIge0nZdvfWR/i5GDFkIqKg6iESpBGFvKLmnHPB
+FN76MnDWRkUXERE2AlX5i2wOFw2/QmFmZpmzTO20w8iybq0zazVks1HRQJuaKGilff7DhB4Ox2cz
+KoRCA8pPBSDDGRCGMyBm5orGzMwdRnM4U/mlUmgO1LO+mlUOfc2sYLccxEzlJlLLb7vo4gp7d3vU
+AvU6G6N4zypYXDN683pv6k9ly2+6aMjnsQdHopOM4RVAqBqRDx1dhSI6WZ1NhKhbAlhIhKg9B8gg
+m41EKNlDam2yqFHmxIfDGq1UCtC38EsBJFcA1Q1vBsQVAP+BAIIvAMquAEJ3LSxoiyMA9s1IWF0L
+m3p/+C9Mc3LVW9R9FqDOsxg7ubuNG42o7i0q2D3ZtH+4byw+IumebL4k5Qv6npTEXIKFwg4AWsgs
+on1rOKM8lnkiIjZGQHmuQt2fKTK3lC+3IlCIQrVaygY0UcBqlQwAfTGjEV76vPYojkSUZTMk2omI
+Avwx+mWr7Na+0cOR0blgFa1kVmurXL5slXETkdXpojHZ2gibQkisVaQBEMrm4GhRhEhhlsMxONIc
+qJVEKBgbUYJmkdispeLZzDVZWVYAkmyXUw5Ei1cpYfOKKPdrUmIVqYHCDug6oKAA0GIDJI5mbFDe
+FPqurhdqWIiWt0/DOvdc6slFZCF3CfyC8nD+a6/SOYfX2/SIlnO/f3aPD1TPoiKq52h5nMvr8u6z
+akR+/G2i7KNB8/r5LFwslPceO1qYcVpfpra8AbKEsAheE/MxrUP73BwWAYBW7ObwivFPkxJW5khx
+mxvR8QLACgB9XAIFkAZAt00vLgMr0Q7kOVDA0YmO32lE4XyxjZdbH1nmS2dLOb4iL6NsSnBdhtbo
+oA5Aih2oZQegWzTDG/lyddyWh6uX0bYCsL5UpKqff/l+bS/tYsjjnCY6mf9uKaPlA2rXYD0+za7J
+LPPD48+rj8njGu2PaWx/WLi68LlvyOjCg1yf3xKdfH65fM3x+wU83h8/b3SjG93oRje60Y1udKMb
+3ehGN7qRgx7e+etvdyJSfbV7i+MAAAAASUVORK5CYII=
+
+------MultipartBoundary--n038juJ73MYFDBrhOwEUevaaLZ1Nx6ARAyDWo8kCx8------

@@ -1,0 +1,1322 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		00044A9C2BE4D5C300D59A79 /* MMLpText.h in Headers */ = {isa = PBXBuildFile; fileRef = 00044A9A2BE4D5C300D59A79 /* MMLpText.h */; };
+		00044A9D2BE4D5C300D59A79 /* MMLpText.m in Sources */ = {isa = PBXBuildFile; fileRef = 00044A9B2BE4D5C300D59A79 /* MMLpText.m */; };
+		00044AA02BE4D5F400D59A79 /* MMLpSpace.h in Headers */ = {isa = PBXBuildFile; fileRef = 00044A9E2BE4D5F400D59A79 /* MMLpSpace.h */; };
+		00044AA12BE4D5F400D59A79 /* MMLpSpace.m in Sources */ = {isa = PBXBuildFile; fileRef = 00044A9F2BE4D5F400D59A79 /* MMLpSpace.m */; };
+		00044AA42BE4D6CF00D59A79 /* MMLpString.h in Headers */ = {isa = PBXBuildFile; fileRef = 00044AA22BE4D6CF00D59A79 /* MMLpString.h */; };
+		00044AA52BE4D6CF00D59A79 /* MMLpString.m in Sources */ = {isa = PBXBuildFile; fileRef = 00044AA32BE4D6CF00D59A79 /* MMLpString.m */; };
+		00044AA82BE4D73600D59A79 /* MMLpGlyph.h in Headers */ = {isa = PBXBuildFile; fileRef = 00044AA62BE4D73600D59A79 /* MMLpGlyph.h */; };
+		00044AA92BE4D73600D59A79 /* MMLpGlyph.m in Sources */ = {isa = PBXBuildFile; fileRef = 00044AA72BE4D73600D59A79 /* MMLpGlyph.m */; };
+		0022C58E2BE57E2D00E8A315 /* MMLpAlignMark.h in Headers */ = {isa = PBXBuildFile; fileRef = 0022C58C2BE57E2D00E8A315 /* MMLpAlignMark.h */; };
+		0022C58F2BE57E2D00E8A315 /* MMLpAlignMark.m in Sources */ = {isa = PBXBuildFile; fileRef = 0022C58D2BE57E2D00E8A315 /* MMLpAlignMark.m */; };
+		0022C5922BE58AE100E8A315 /* MMLpAlignGroup.h in Headers */ = {isa = PBXBuildFile; fileRef = 0022C5902BE58AE100E8A315 /* MMLpAlignGroup.h */; };
+		0022C5932BE58AE100E8A315 /* MMLpAlignGroup.m in Sources */ = {isa = PBXBuildFile; fileRef = 0022C5912BE58AE100E8A315 /* MMLpAlignGroup.m */; };
+		0022C5962BE58C4900E8A315 /* MMLpRow.h in Headers */ = {isa = PBXBuildFile; fileRef = 0022C5942BE58C4900E8A315 /* MMLpRow.h */; };
+		0022C5972BE58C4900E8A315 /* MMLpRow.m in Sources */ = {isa = PBXBuildFile; fileRef = 0022C5952BE58C4900E8A315 /* MMLpRow.m */; };
+		002E5E382BFC142A0066131D /* MMLpOver.h in Headers */ = {isa = PBXBuildFile; fileRef = 002E5E362BFC142A0066131D /* MMLpOver.h */; };
+		002E5E392BFC142A0066131D /* MMLpOver.m in Sources */ = {isa = PBXBuildFile; fileRef = 002E5E372BFC142A0066131D /* MMLpOver.m */; };
+		002E5E3C2BFC77B90066131D /* MMLpUnderOver.h in Headers */ = {isa = PBXBuildFile; fileRef = 002E5E3A2BFC77B90066131D /* MMLpUnderOver.h */; };
+		002E5E3D2BFC77B90066131D /* MMLpUnderOver.m in Sources */ = {isa = PBXBuildFile; fileRef = 002E5E3B2BFC77B90066131D /* MMLpUnderOver.m */; };
+		002E5E402BFC79330066131D /* MMLpMultiscripts.h in Headers */ = {isa = PBXBuildFile; fileRef = 002E5E3E2BFC79330066131D /* MMLpMultiscripts.h */; };
+		002E5E412BFC79330066131D /* MMLpMultiscripts.m in Sources */ = {isa = PBXBuildFile; fileRef = 002E5E3F2BFC79330066131D /* MMLpMultiscripts.m */; };
+		002E5E442BFC83550066131D /* MMLpTable.h in Headers */ = {isa = PBXBuildFile; fileRef = 002E5E422BFC83550066131D /* MMLpTable.h */; };
+		002E5E452BFC83550066131D /* MMLpTable.m in Sources */ = {isa = PBXBuildFile; fileRef = 002E5E432BFC83550066131D /* MMLpTable.m */; };
+		004114FE2BF34196008048CC /* MMLpRoot.h in Headers */ = {isa = PBXBuildFile; fileRef = 004114F82BF34196008048CC /* MMLpRoot.h */; };
+		004114FF2BF34196008048CC /* MMLpSqrt.m in Sources */ = {isa = PBXBuildFile; fileRef = 004114F92BF34196008048CC /* MMLpSqrt.m */; };
+		004115002BF34196008048CC /* MMLpStyle.h in Headers */ = {isa = PBXBuildFile; fileRef = 004114FA2BF34196008048CC /* MMLpStyle.h */; };
+		004115012BF34196008048CC /* MMLpSqrt.h in Headers */ = {isa = PBXBuildFile; fileRef = 004114FB2BF34196008048CC /* MMLpSqrt.h */; };
+		004115022BF34196008048CC /* MMLpStyle.m in Sources */ = {isa = PBXBuildFile; fileRef = 004114FC2BF34196008048CC /* MMLpStyle.m */; };
+		004115032BF34196008048CC /* MMLpRoot.m in Sources */ = {isa = PBXBuildFile; fileRef = 004114FD2BF34196008048CC /* MMLpRoot.m */; };
+		0041150E2BF347D8008048CC /* MMLcSymbol.m in Sources */ = {isa = PBXBuildFile; fileRef = 004115062BF347D8008048CC /* MMLcSymbol.m */; };
+		0041150F2BF347D8008048CC /* MMLcSymbol.h in Headers */ = {isa = PBXBuildFile; fileRef = 004115072BF347D8008048CC /* MMLcSymbol.h */; };
+		004115102BF347D8008048CC /* MMLcList.m in Sources */ = {isa = PBXBuildFile; fileRef = 004115082BF347D8008048CC /* MMLcList.m */; };
+		004115122BF347D8008048CC /* MMLcList.h in Headers */ = {isa = PBXBuildFile; fileRef = 0041150A2BF347D8008048CC /* MMLcList.h */; };
+		004115162BF34874008048CC /* MMLpError.h in Headers */ = {isa = PBXBuildFile; fileRef = 004115142BF34874008048CC /* MMLpError.h */; };
+		004115172BF34874008048CC /* MMLpError.m in Sources */ = {isa = PBXBuildFile; fileRef = 004115152BF34874008048CC /* MMLpError.m */; };
+		0041151A2BF348F9008048CC /* MMLpPadded.h in Headers */ = {isa = PBXBuildFile; fileRef = 004115182BF348F9008048CC /* MMLpPadded.h */; };
+		0041151B2BF348F9008048CC /* MMLpPadded.m in Sources */ = {isa = PBXBuildFile; fileRef = 004115192BF348F9008048CC /* MMLpPadded.m */; };
+		0044A0FD2B53AF30002DC587 /* MMLcBind.h in Headers */ = {isa = PBXBuildFile; fileRef = 0044A0FB2B53AF30002DC587 /* MMLcBind.h */; };
+		0044A0FE2B53AF30002DC587 /* MMLcBind.m in Sources */ = {isa = PBXBuildFile; fileRef = 0044A0FC2B53AF30002DC587 /* MMLcBind.m */; };
+		0044A1012B53AF48002DC587 /* MMLcBindVar.h in Headers */ = {isa = PBXBuildFile; fileRef = 0044A0FF2B53AF48002DC587 /* MMLcBindVar.h */; };
+		0044A1022B53AF48002DC587 /* MMLcBindVar.m in Sources */ = {isa = PBXBuildFile; fileRef = 0044A1002B53AF48002DC587 /* MMLcBindVar.m */; };
+		0044A1052B53B7A9002DC587 /* MMLcShare.h in Headers */ = {isa = PBXBuildFile; fileRef = 0044A1032B53B7A9002DC587 /* MMLcShare.h */; };
+		0044A1062B53B7A9002DC587 /* MMLcShare.m in Sources */ = {isa = PBXBuildFile; fileRef = 0044A1042B53B7A9002DC587 /* MMLcShare.m */; };
+		004FE52F2B2F0C7500AC6395 /* MMLcBytes.h in Headers */ = {isa = PBXBuildFile; fileRef = 004FE52D2B2F0C7500AC6395 /* MMLcBytes.h */; };
+		004FE5302B2F0C7500AC6395 /* MMLcBytes.m in Sources */ = {isa = PBXBuildFile; fileRef = 004FE52E2B2F0C7500AC6395 /* MMLcBytes.m */; };
+		004FE5392B2F0EBE00AC6395 /* MMLcApply.h in Headers */ = {isa = PBXBuildFile; fileRef = 004FE5372B2F0EBE00AC6395 /* MMLcApply.h */; };
+		004FE53A2B2F0EBE00AC6395 /* MMLcApply.m in Sources */ = {isa = PBXBuildFile; fileRef = 004FE5382B2F0EBE00AC6395 /* MMLcApply.m */; };
+		0059B32B2B2AC960005BC52F /* MML3Parser.m in Sources */ = {isa = PBXBuildFile; fileRef = 0059B3222B2AC960005BC52F /* MML3Parser.m */; };
+		0059B32C2B2AC960005BC52F /* MML3NodeNamesCommon.h in Headers */ = {isa = PBXBuildFile; fileRef = 0059B3232B2AC960005BC52F /* MML3NodeNamesCommon.h */; };
+		0059B32D2B2AC960005BC52F /* MML3NodeNamesContent.h in Headers */ = {isa = PBXBuildFile; fileRef = 0059B3242B2AC960005BC52F /* MML3NodeNamesContent.h */; };
+		0059B32E2B2AC960005BC52F /* MML3NodeNamesPresentation.h in Headers */ = {isa = PBXBuildFile; fileRef = 0059B3252B2AC960005BC52F /* MML3NodeNamesPresentation.h */; };
+		0059B3302B2AC960005BC52F /* MML3Parser.h in Headers */ = {isa = PBXBuildFile; fileRef = 0059B3282B2AC960005BC52F /* MML3Parser.h */; };
+		0059B3312B2AC960005BC52F /* MML3ContentBrailleTranslator.h in Headers */ = {isa = PBXBuildFile; fileRef = 0059B3292B2AC960005BC52F /* MML3ContentBrailleTranslator.h */; };
+		0059B3322B2AC960005BC52F /* MML3NodeNamesContentStrict.h in Headers */ = {isa = PBXBuildFile; fileRef = 0059B32A2B2AC960005BC52F /* MML3NodeNamesContentStrict.h */; };
+		0066BB012BFC01E900BB58AD /* MMLpSub.h in Headers */ = {isa = PBXBuildFile; fileRef = 0066BAFF2BFC01E900BB58AD /* MMLpSub.h */; };
+		0066BB022BFC01E900BB58AD /* MMLpSub.m in Sources */ = {isa = PBXBuildFile; fileRef = 0066BB002BFC01E900BB58AD /* MMLpSub.m */; };
+		0066BB052BFC02CE00BB58AD /* MMLpSup.h in Headers */ = {isa = PBXBuildFile; fileRef = 0066BB032BFC02CE00BB58AD /* MMLpSup.h */; };
+		0066BB062BFC02CE00BB58AD /* MMLpSup.m in Sources */ = {isa = PBXBuildFile; fileRef = 0066BB042BFC02CE00BB58AD /* MMLpSup.m */; };
+		0066BB092BFC0F4200BB58AD /* MMLpSubSup.h in Headers */ = {isa = PBXBuildFile; fileRef = 0066BB072BFC0F4200BB58AD /* MMLpSubSup.h */; };
+		0066BB0A2BFC0F4200BB58AD /* MMLpSubSup.m in Sources */ = {isa = PBXBuildFile; fileRef = 0066BB082BFC0F4200BB58AD /* MMLpSubSup.m */; };
+		0066BB0D2BFC102700BB58AD /* MMLpUnder.h in Headers */ = {isa = PBXBuildFile; fileRef = 0066BB0B2BFC102700BB58AD /* MMLpUnder.h */; };
+		0066BB0E2BFC102700BB58AD /* MMLpUnder.m in Sources */ = {isa = PBXBuildFile; fileRef = 0066BB0C2BFC102700BB58AD /* MMLpUnder.m */; };
+		006C782F2B2F02E900456085 /* MMLcNumber.h in Headers */ = {isa = PBXBuildFile; fileRef = 006C782D2B2F02E900456085 /* MMLcNumber.h */; };
+		006C78302B2F02E900456085 /* MMLcNumber.m in Sources */ = {isa = PBXBuildFile; fileRef = 006C782E2B2F02E900456085 /* MMLcNumber.m */; };
+		006C78342B2F04AD00456085 /* MMLcIdentifier.h in Headers */ = {isa = PBXBuildFile; fileRef = 006C78322B2F04AD00456085 /* MMLcIdentifier.h */; };
+		006C78352B2F04AD00456085 /* MMLcIdentifier.m in Sources */ = {isa = PBXBuildFile; fileRef = 006C78332B2F04AD00456085 /* MMLcIdentifier.m */; };
+		006C78382B2F055500456085 /* MMLNode.h in Headers */ = {isa = PBXBuildFile; fileRef = 006C78362B2F055500456085 /* MMLNode.h */; };
+		006C78392B2F055500456085 /* MMLNode.m in Sources */ = {isa = PBXBuildFile; fileRef = 006C78372B2F055500456085 /* MMLNode.m */; };
+		006C783C2B2F08E400456085 /* MMLcError.h in Headers */ = {isa = PBXBuildFile; fileRef = 006C783A2B2F08E400456085 /* MMLcError.h */; };
+		006C783D2B2F08E400456085 /* MMLcError.m in Sources */ = {isa = PBXBuildFile; fileRef = 006C783B2B2F08E400456085 /* MMLcError.m */; };
+		0094E7A02BFDDC2F00581900 /* MMLContentNode.h in Headers */ = {isa = PBXBuildFile; fileRef = 0094E79E2BFDDC2F00581900 /* MMLContentNode.h */; };
+		0094E7A12BFDDC2F00581900 /* MMLContentNode.m in Sources */ = {isa = PBXBuildFile; fileRef = 0094E79F2BFDDC2F00581900 /* MMLContentNode.m */; };
+		00950CA12BE58DF3009ACCC2 /* MMLpFrac.h in Headers */ = {isa = PBXBuildFile; fileRef = 00950C9F2BE58DF3009ACCC2 /* MMLpFrac.h */; };
+		00950CA22BE58DF3009ACCC2 /* MMLpFrac.m in Sources */ = {isa = PBXBuildFile; fileRef = 00950CA02BE58DF3009ACCC2 /* MMLpFrac.m */; };
+		00A55AEF2BE577E800D6E935 /* MMLpSLine.h in Headers */ = {isa = PBXBuildFile; fileRef = 00A55AED2BE577E800D6E935 /* MMLpSLine.h */; };
+		00A55AF02BE577E800D6E935 /* MMLpSLine.m in Sources */ = {isa = PBXBuildFile; fileRef = 00A55AEE2BE577E800D6E935 /* MMLpSLine.m */; };
+		00A55AF32BE57BF500D6E935 /* MMLpNone.h in Headers */ = {isa = PBXBuildFile; fileRef = 00A55AF12BE57BF500D6E935 /* MMLpNone.h */; };
+		00A55AF42BE57BF500D6E935 /* MMLpNone.m in Sources */ = {isa = PBXBuildFile; fileRef = 00A55AF22BE57BF500D6E935 /* MMLpNone.m */; };
+		00A55AF72BE57C1900D6E935 /* MMLpPrescripts.h in Headers */ = {isa = PBXBuildFile; fileRef = 00A55AF52BE57C1900D6E935 /* MMLpPrescripts.h */; };
+		00A55AF82BE57C1900D6E935 /* MMLpPrescripts.m in Sources */ = {isa = PBXBuildFile; fileRef = 00A55AF62BE57C1900D6E935 /* MMLpPrescripts.m */; };
+		00A55AFB2BE57C6400D6E935 /* MMLPresentationNode.h in Headers */ = {isa = PBXBuildFile; fileRef = 00A55AF92BE57C6400D6E935 /* MMLPresentationNode.h */; };
+		00A55AFC2BE57C6400D6E935 /* MMLPresentationNode.m in Sources */ = {isa = PBXBuildFile; fileRef = 00A55AFA2BE57C6400D6E935 /* MMLPresentationNode.m */; };
+		00AAD2582BD79EEE00F3D12F /* MMLSemantics.h in Headers */ = {isa = PBXBuildFile; fileRef = 00AAD2562BD79EEE00F3D12F /* MMLSemantics.h */; };
+		00AAD2592BD79EEE00F3D12F /* MMLSemantics.m in Sources */ = {isa = PBXBuildFile; fileRef = 00AAD2572BD79EEE00F3D12F /* MMLSemantics.m */; };
+		00AAD25C2BD79F7000F3D12F /* MMLAnnotationXML.h in Headers */ = {isa = PBXBuildFile; fileRef = 00AAD25A2BD79F7000F3D12F /* MMLAnnotationXML.h */; };
+		00AAD25D2BD79F7000F3D12F /* MMLAnnotationXML.m in Sources */ = {isa = PBXBuildFile; fileRef = 00AAD25B2BD79F7000F3D12F /* MMLAnnotationXML.m */; };
+		00AAD2602BD7A18700F3D12F /* MMLAnnotation.h in Headers */ = {isa = PBXBuildFile; fileRef = 00AAD25E2BD7A18700F3D12F /* MMLAnnotation.h */; };
+		00AAD2612BD7A18700F3D12F /* MMLAnnotation.m in Sources */ = {isa = PBXBuildFile; fileRef = 00AAD25F2BD7A18700F3D12F /* MMLAnnotation.m */; };
+		00AAD2682BD7A9A400F3D12F /* NSValue+MML3Common.h in Headers */ = {isa = PBXBuildFile; fileRef = 00AAD2662BD7A9A400F3D12F /* NSValue+MML3Common.h */; };
+		00AAD2692BD7A9A400F3D12F /* NSValue+MML3Common.m in Sources */ = {isa = PBXBuildFile; fileRef = 00AAD2672BD7A9A400F3D12F /* NSValue+MML3Common.m */; };
+		00AB3FE52BE374650071EBEC /* MMLpToken.h in Headers */ = {isa = PBXBuildFile; fileRef = 00AB3FE32BE374650071EBEC /* MMLpToken.h */; };
+		00AB3FE62BE374650071EBEC /* MMLpToken.m in Sources */ = {isa = PBXBuildFile; fileRef = 00AB3FE42BE374650071EBEC /* MMLpToken.m */; };
+		00AB3FEA2BE377830071EBEC /* NSValue+MML3Presentation.h in Headers */ = {isa = PBXBuildFile; fileRef = 00AB3FE82BE377830071EBEC /* NSValue+MML3Presentation.h */; };
+		00AB3FEB2BE377830071EBEC /* NSValue+MML3Presentation.m in Sources */ = {isa = PBXBuildFile; fileRef = 00AB3FE92BE377830071EBEC /* NSValue+MML3Presentation.m */; };
+		00AB3FEE2BE393140071EBEC /* MMLpIdentifier.h in Headers */ = {isa = PBXBuildFile; fileRef = 00AB3FEC2BE393140071EBEC /* MMLpIdentifier.h */; };
+		00AB3FEF2BE393140071EBEC /* MMLpIdentifier.m in Sources */ = {isa = PBXBuildFile; fileRef = 00AB3FED2BE393140071EBEC /* MMLpIdentifier.m */; };
+		00AB3FF22BE393570071EBEC /* MMLpNumber.h in Headers */ = {isa = PBXBuildFile; fileRef = 00AB3FF02BE393570071EBEC /* MMLpNumber.h */; };
+		00AB3FF32BE393570071EBEC /* MMLpNumber.m in Sources */ = {isa = PBXBuildFile; fileRef = 00AB3FF12BE393570071EBEC /* MMLpNumber.m */; };
+		00AB3FF62BE3937D0071EBEC /* MMLpOperator.h in Headers */ = {isa = PBXBuildFile; fileRef = 00AB3FF42BE3937D0071EBEC /* MMLpOperator.h */; };
+		00AB3FF72BE3937D0071EBEC /* MMLpOperator.m in Sources */ = {isa = PBXBuildFile; fileRef = 00AB3FF52BE3937D0071EBEC /* MMLpOperator.m */; };
+		00AFCD6C2BFD50E900EA0038 /* MMLpLabeledTableRow.h in Headers */ = {isa = PBXBuildFile; fileRef = 00AFCD6A2BFD50E900EA0038 /* MMLpLabeledTableRow.h */; };
+		00AFCD6D2BFD50E900EA0038 /* MMLpLabeledTableRow.m in Sources */ = {isa = PBXBuildFile; fileRef = 00AFCD6B2BFD50E900EA0038 /* MMLpLabeledTableRow.m */; };
+		00AFCD702BFD510700EA0038 /* MMLpTableRow.h in Headers */ = {isa = PBXBuildFile; fileRef = 00AFCD6E2BFD510700EA0038 /* MMLpTableRow.h */; };
+		00AFCD712BFD510700EA0038 /* MMLpTableRow.m in Sources */ = {isa = PBXBuildFile; fileRef = 00AFCD6F2BFD510700EA0038 /* MMLpTableRow.m */; };
+		00AFCD742BFD555A00EA0038 /* MMLpTableData.h in Headers */ = {isa = PBXBuildFile; fileRef = 00AFCD722BFD555A00EA0038 /* MMLpTableData.h */; };
+		00AFCD752BFD555A00EA0038 /* MMLpTableData.m in Sources */ = {isa = PBXBuildFile; fileRef = 00AFCD732BFD555A00EA0038 /* MMLpTableData.m */; };
+		00AFCD782BFD5B4600EA0038 /* MMLpStack.h in Headers */ = {isa = PBXBuildFile; fileRef = 00AFCD762BFD5B4600EA0038 /* MMLpStack.h */; };
+		00AFCD792BFD5B4600EA0038 /* MMLpStack.m in Sources */ = {isa = PBXBuildFile; fileRef = 00AFCD772BFD5B4600EA0038 /* MMLpStack.m */; };
+		00AFCD7C2BFDC3C300EA0038 /* MMLpLongDiv.h in Headers */ = {isa = PBXBuildFile; fileRef = 00AFCD7A2BFDC3C300EA0038 /* MMLpLongDiv.h */; };
+		00AFCD7D2BFDC3C300EA0038 /* MMLpLongDiv.m in Sources */ = {isa = PBXBuildFile; fileRef = 00AFCD7B2BFDC3C300EA0038 /* MMLpLongDiv.m */; };
+		00AFCD802BFDC6B100EA0038 /* MMLpStackGroup.h in Headers */ = {isa = PBXBuildFile; fileRef = 00AFCD7E2BFDC6B100EA0038 /* MMLpStackGroup.h */; };
+		00AFCD812BFDC6B100EA0038 /* MMLpStackGroup.m in Sources */ = {isa = PBXBuildFile; fileRef = 00AFCD7F2BFDC6B100EA0038 /* MMLpStackGroup.m */; };
+		00AFCD842BFDC7C500EA0038 /* MMLpStackRow.h in Headers */ = {isa = PBXBuildFile; fileRef = 00AFCD822BFDC7C500EA0038 /* MMLpStackRow.h */; };
+		00AFCD852BFDC7C500EA0038 /* MMLpStackRow.m in Sources */ = {isa = PBXBuildFile; fileRef = 00AFCD832BFDC7C500EA0038 /* MMLpStackRow.m */; };
+		00AFCD882BFDC80C00EA0038 /* MMLpStackCarries.h in Headers */ = {isa = PBXBuildFile; fileRef = 00AFCD862BFDC80C00EA0038 /* MMLpStackCarries.h */; };
+		00AFCD892BFDC80C00EA0038 /* MMLpStackCarries.m in Sources */ = {isa = PBXBuildFile; fileRef = 00AFCD872BFDC80C00EA0038 /* MMLpStackCarries.m */; };
+		00AFCD8C2BFDC81D00EA0038 /* MMLpStackCarry.h in Headers */ = {isa = PBXBuildFile; fileRef = 00AFCD8A2BFDC81D00EA0038 /* MMLpStackCarry.h */; };
+		00AFCD8D2BFDC81D00EA0038 /* MMLpStackCarry.m in Sources */ = {isa = PBXBuildFile; fileRef = 00AFCD8B2BFDC81D00EA0038 /* MMLpStackCarry.m */; };
+		00AFCD902BFDC82500EA0038 /* MMLpAction.h in Headers */ = {isa = PBXBuildFile; fileRef = 00AFCD8E2BFDC82500EA0038 /* MMLpAction.h */; };
+		00AFCD912BFDC82500EA0038 /* MMLpAction.m in Sources */ = {isa = PBXBuildFile; fileRef = 00AFCD8F2BFDC82500EA0038 /* MMLpAction.m */; };
+		00BF4B692BE0530F00E3742B /* MMLHelper.h in Headers */ = {isa = PBXBuildFile; fileRef = 00BF4B672BE0530F00E3742B /* MMLHelper.h */; };
+		00BF4B6A2BE0530F00E3742B /* MMLHelper.m in Sources */ = {isa = PBXBuildFile; fileRef = 00BF4B682BE0530F00E3742B /* MMLHelper.m */; };
+		00BF4B6C2BE0C73600E3742B /* MMLNodeCommonMethods.h in Headers */ = {isa = PBXBuildFile; fileRef = 00BF4B6B2BE0C73600E3742B /* MMLNodeCommonMethods.h */; };
+		00C6886D2C06754900DCCAB7 /* MMLcSetListConstructor.h in Headers */ = {isa = PBXBuildFile; fileRef = 00C6886B2C06754900DCCAB7 /* MMLcSetListConstructor.h */; };
+		00C6886E2C06754A00DCCAB7 /* MMLcSetListConstructor.m in Sources */ = {isa = PBXBuildFile; fileRef = 00C6886C2C06754900DCCAB7 /* MMLcSetListConstructor.m */; };
+		00C688712C06755D00DCCAB7 /* MMLcSet.h in Headers */ = {isa = PBXBuildFile; fileRef = 00C6886F2C06755D00DCCAB7 /* MMLcSet.h */; };
+		00C688722C06755D00DCCAB7 /* MMLcSet.m in Sources */ = {isa = PBXBuildFile; fileRef = 00C688702C06755D00DCCAB7 /* MMLcSet.m */; };
+		00C688752C06778E00DCCAB7 /* MMLcNarySet.h in Headers */ = {isa = PBXBuildFile; fileRef = 00C688732C06778E00DCCAB7 /* MMLcNarySet.h */; };
+		00C688762C06778E00DCCAB7 /* MMLcNarySet.m in Sources */ = {isa = PBXBuildFile; fileRef = 00C688742C06778E00DCCAB7 /* MMLcNarySet.m */; };
+		00C688792C0677DF00DCCAB7 /* MMLcBinarySet.h in Headers */ = {isa = PBXBuildFile; fileRef = 00C688772C0677DF00DCCAB7 /* MMLcBinarySet.h */; };
+		00C6887A2C0677DF00DCCAB7 /* MMLcBinarySet.m in Sources */ = {isa = PBXBuildFile; fileRef = 00C688782C0677DF00DCCAB7 /* MMLcBinarySet.m */; };
+		00C6887D2C067DFD00DCCAB7 /* MMLcNarySetRelation.h in Headers */ = {isa = PBXBuildFile; fileRef = 00C6887B2C067DFD00DCCAB7 /* MMLcNarySetRelation.h */; };
+		00C6887E2C067DFD00DCCAB7 /* MMLcNarySetRelation.m in Sources */ = {isa = PBXBuildFile; fileRef = 00C6887C2C067DFD00DCCAB7 /* MMLcNarySetRelation.m */; };
+		00C688812C067E5500DCCAB7 /* MMLcCard.h in Headers */ = {isa = PBXBuildFile; fileRef = 00C6887F2C067E5500DCCAB7 /* MMLcCard.h */; };
+		00C688822C067E5500DCCAB7 /* MMLcCard.m in Sources */ = {isa = PBXBuildFile; fileRef = 00C688802C067E5500DCCAB7 /* MMLcCard.m */; };
+		00C688852C067E5F00DCCAB7 /* MMLcSum.h in Headers */ = {isa = PBXBuildFile; fileRef = 00C688832C067E5E00DCCAB7 /* MMLcSum.h */; };
+		00C688862C067E5F00DCCAB7 /* MMLcSum.m in Sources */ = {isa = PBXBuildFile; fileRef = 00C688842C067E5E00DCCAB7 /* MMLcSum.m */; };
+		00C688892C067E6600DCCAB7 /* MMLcProduct.h in Headers */ = {isa = PBXBuildFile; fileRef = 00C688872C067E6600DCCAB7 /* MMLcProduct.h */; };
+		00C6888A2C067E6600DCCAB7 /* MMLcProduct.m in Sources */ = {isa = PBXBuildFile; fileRef = 00C688882C067E6600DCCAB7 /* MMLcProduct.m */; };
+		00C6888D2C067E7000DCCAB7 /* MMLcLimit.h in Headers */ = {isa = PBXBuildFile; fileRef = 00C6888B2C067E7000DCCAB7 /* MMLcLimit.h */; };
+		00C6888E2C067E7000DCCAB7 /* MMLcLimit.m in Sources */ = {isa = PBXBuildFile; fileRef = 00C6888C2C067E7000DCCAB7 /* MMLcLimit.m */; };
+		00C688912C067E8900DCCAB7 /* MMLcUnaryElementary.h in Headers */ = {isa = PBXBuildFile; fileRef = 00C6888F2C067E8900DCCAB7 /* MMLcUnaryElementary.h */; };
+		00C688922C067E8900DCCAB7 /* MMLcUnaryElementary.m in Sources */ = {isa = PBXBuildFile; fileRef = 00C688902C067E8900DCCAB7 /* MMLcUnaryElementary.m */; };
+		00C688952C067F4900DCCAB7 /* MMLcNaryStats.h in Headers */ = {isa = PBXBuildFile; fileRef = 00C688932C067F4900DCCAB7 /* MMLcNaryStats.h */; };
+		00C688962C067F4900DCCAB7 /* MMLcNaryStats.m in Sources */ = {isa = PBXBuildFile; fileRef = 00C688942C067F4900DCCAB7 /* MMLcNaryStats.m */; };
+		00C688992C067FF600DCCAB7 /* MMLcNaryConstructor.h in Headers */ = {isa = PBXBuildFile; fileRef = 00C688972C067FF600DCCAB7 /* MMLcNaryConstructor.h */; };
+		00C6889A2C067FF600DCCAB7 /* MMLcNaryConstructor.m in Sources */ = {isa = PBXBuildFile; fileRef = 00C688982C067FF600DCCAB7 /* MMLcNaryConstructor.m */; };
+		00C6889D2C0680E000DCCAB7 /* MMLcUnaryLinearAlgebra.h in Headers */ = {isa = PBXBuildFile; fileRef = 00C6889B2C0680E000DCCAB7 /* MMLcUnaryLinearAlgebra.h */; };
+		00C6889E2C0680E000DCCAB7 /* MMLcUnaryLinearAlgebra.m in Sources */ = {isa = PBXBuildFile; fileRef = 00C6889C2C0680E000DCCAB7 /* MMLcUnaryLinearAlgebra.m */; };
+		00C688A12C06814400DCCAB7 /* MMLcSelector.h in Headers */ = {isa = PBXBuildFile; fileRef = 00C6889F2C06814400DCCAB7 /* MMLcSelector.h */; };
+		00C688A22C06814400DCCAB7 /* MMLcSelector.m in Sources */ = {isa = PBXBuildFile; fileRef = 00C688A02C06814400DCCAB7 /* MMLcSelector.m */; };
+		00C688A52C06815F00DCCAB7 /* MMLcBinaryLinearAlgebra.h in Headers */ = {isa = PBXBuildFile; fileRef = 00C688A32C06815F00DCCAB7 /* MMLcBinaryLinearAlgebra.h */; };
+		00C688A62C06815F00DCCAB7 /* MMLcBinaryLinearAlgebra.m in Sources */ = {isa = PBXBuildFile; fileRef = 00C688A42C06815F00DCCAB7 /* MMLcBinaryLinearAlgebra.m */; };
+		00C688A92C0681B100DCCAB7 /* MMLcConstantSet.h in Headers */ = {isa = PBXBuildFile; fileRef = 00C688A72C0681B100DCCAB7 /* MMLcConstantSet.h */; };
+		00C688AA2C0681B100DCCAB7 /* MMLcConstantSet.m in Sources */ = {isa = PBXBuildFile; fileRef = 00C688A82C0681B100DCCAB7 /* MMLcConstantSet.m */; };
+		00C688AD2C06823300DCCAB7 /* MMLcConstantArith.h in Headers */ = {isa = PBXBuildFile; fileRef = 00C688AB2C06823300DCCAB7 /* MMLcConstantArith.h */; };
+		00C688AE2C06823300DCCAB7 /* MMLcConstantArith.m in Sources */ = {isa = PBXBuildFile; fileRef = 00C688AC2C06823300DCCAB7 /* MMLcConstantArith.m */; };
+		00E01E552BD747FE00015E0C /* MMLMathNode.h in Headers */ = {isa = PBXBuildFile; fileRef = 00E01E532BD747FE00015E0C /* MMLMathNode.h */; };
+		00E01E562BD747FE00015E0C /* MMLMathNode.m in Sources */ = {isa = PBXBuildFile; fileRef = 00E01E542BD747FE00015E0C /* MMLMathNode.m */; };
+		00E8F35C2C007FF0007455B1 /* MMLAnnotationNode.h in Headers */ = {isa = PBXBuildFile; fileRef = 00E8F35A2C007FF0007455B1 /* MMLAnnotationNode.h */; };
+		00E8F35D2C007FF0007455B1 /* MMLAnnotationNode.m in Sources */ = {isa = PBXBuildFile; fileRef = 00E8F35B2C007FF0007455B1 /* MMLAnnotationNode.m */; };
+		00F17DCB2C0435B100CAC195 /* MMLcDegree.h in Headers */ = {isa = PBXBuildFile; fileRef = 00F17DC92C0435B100CAC195 /* MMLcDegree.h */; };
+		00F17DCC2C0435B100CAC195 /* MMLcDegree.m in Sources */ = {isa = PBXBuildFile; fileRef = 00F17DCA2C0435B100CAC195 /* MMLcDegree.m */; };
+		00F17DCF2C0468AE00CAC195 /* MMLcString.h in Headers */ = {isa = PBXBuildFile; fileRef = 00F17DCD2C0468AE00CAC195 /* MMLcString.h */; };
+		00F17DD02C0468AE00CAC195 /* MMLcString.m in Sources */ = {isa = PBXBuildFile; fileRef = 00F17DCE2C0468AE00CAC195 /* MMLcString.m */; };
+		00F633CD2BFAD6A700A4F7B3 /* MMLpPhantom.h in Headers */ = {isa = PBXBuildFile; fileRef = 00F633CB2BFAD6A700A4F7B3 /* MMLpPhantom.h */; };
+		00F633CE2BFAD6A700A4F7B3 /* MMLpPhantom.m in Sources */ = {isa = PBXBuildFile; fileRef = 00F633CC2BFAD6A700A4F7B3 /* MMLpPhantom.m */; };
+		00F633D12BFAD6FE00A4F7B3 /* MMLpFenced.h in Headers */ = {isa = PBXBuildFile; fileRef = 00F633CF2BFAD6FE00A4F7B3 /* MMLpFenced.h */; };
+		00F633D22BFAD6FE00A4F7B3 /* MMLpFenced.m in Sources */ = {isa = PBXBuildFile; fileRef = 00F633D02BFAD6FE00A4F7B3 /* MMLpFenced.m */; };
+		00F633DA2BFB351100A4F7B3 /* MMLpEnclose.h in Headers */ = {isa = PBXBuildFile; fileRef = 00F633D82BFB351100A4F7B3 /* MMLpEnclose.h */; };
+		00F633DB2BFB351100A4F7B3 /* MMLpEnclose.m in Sources */ = {isa = PBXBuildFile; fileRef = 00F633D92BFB351100A4F7B3 /* MMLpEnclose.m */; };
+		00FD5E202C0513220045163A /* MMLcDomApp.h in Headers */ = {isa = PBXBuildFile; fileRef = 00FD5E1E2C0513220045163A /* MMLcDomApp.h */; };
+		00FD5E212C0513220045163A /* MMLcDomApp.m in Sources */ = {isa = PBXBuildFile; fileRef = 00FD5E1F2C0513220045163A /* MMLcDomApp.m */; };
+		00FD5E242C0513690045163A /* MMLcCondition.h in Headers */ = {isa = PBXBuildFile; fileRef = 00FD5E222C0513690045163A /* MMLcCondition.h */; };
+		00FD5E252C0513690045163A /* MMLcCondition.m in Sources */ = {isa = PBXBuildFile; fileRef = 00FD5E232C0513690045163A /* MMLcCondition.m */; };
+		00FD5E282C0513760045163A /* MMLcUpLimit.h in Headers */ = {isa = PBXBuildFile; fileRef = 00FD5E262C0513760045163A /* MMLcUpLimit.h */; };
+		00FD5E292C0513760045163A /* MMLcUpLimit.m in Sources */ = {isa = PBXBuildFile; fileRef = 00FD5E272C0513760045163A /* MMLcUpLimit.m */; };
+		00FD5E2C2C0513820045163A /* MMLcLowLimit.h in Headers */ = {isa = PBXBuildFile; fileRef = 00FD5E2A2C0513820045163A /* MMLcLowLimit.h */; };
+		00FD5E2D2C0513820045163A /* MMLcLowLimit.m in Sources */ = {isa = PBXBuildFile; fileRef = 00FD5E2B2C0513820045163A /* MMLcLowLimit.m */; };
+		00FD5E302C053D300045163A /* MMLcMomentAbout.h in Headers */ = {isa = PBXBuildFile; fileRef = 00FD5E2E2C053D300045163A /* MMLcMomentAbout.h */; };
+		00FD5E312C053D300045163A /* MMLcMomentAbout.m in Sources */ = {isa = PBXBuildFile; fileRef = 00FD5E2F2C053D300045163A /* MMLcMomentAbout.m */; };
+		00FD5E342C053D510045163A /* MMLcLogBase.h in Headers */ = {isa = PBXBuildFile; fileRef = 00FD5E322C053D510045163A /* MMLcLogBase.h */; };
+		00FD5E352C053D510045163A /* MMLcLogBase.m in Sources */ = {isa = PBXBuildFile; fileRef = 00FD5E332C053D510045163A /* MMLcLogBase.m */; };
+		00FD5E382C053D7C0045163A /* MMLcPiecewise.h in Headers */ = {isa = PBXBuildFile; fileRef = 00FD5E362C053D7C0045163A /* MMLcPiecewise.h */; };
+		00FD5E392C053D7C0045163A /* MMLcPiecewise.m in Sources */ = {isa = PBXBuildFile; fileRef = 00FD5E372C053D7C0045163A /* MMLcPiecewise.m */; };
+		00FD5E3C2C053D9B0045163A /* MMLcPiece.h in Headers */ = {isa = PBXBuildFile; fileRef = 00FD5E3A2C053D9B0045163A /* MMLcPiece.h */; };
+		00FD5E3D2C053D9B0045163A /* MMLcPiece.m in Sources */ = {isa = PBXBuildFile; fileRef = 00FD5E3B2C053D9B0045163A /* MMLcPiece.m */; };
+		00FD5E402C053E0A0045163A /* MMLcOtherwise.h in Headers */ = {isa = PBXBuildFile; fileRef = 00FD5E3E2C053E0A0045163A /* MMLcOtherwise.h */; };
+		00FD5E412C053E0A0045163A /* MMLcOtherwise.m in Sources */ = {isa = PBXBuildFile; fileRef = 00FD5E3F2C053E0A0045163A /* MMLcOtherwise.m */; };
+		00FD5E442C0542840045163A /* MMLcDeclare.h in Headers */ = {isa = PBXBuildFile; fileRef = 00FD5E422C0542840045163A /* MMLcDeclare.h */; };
+		00FD5E452C0542840045163A /* MMLcDeclare.m in Sources */ = {isa = PBXBuildFile; fileRef = 00FD5E432C0542840045163A /* MMLcDeclare.m */; };
+		00FD5E482C0544F70045163A /* MMLcInterval.h in Headers */ = {isa = PBXBuildFile; fileRef = 00FD5E462C0544F70045163A /* MMLcInterval.h */; };
+		00FD5E492C0544F70045163A /* MMLcInterval.m in Sources */ = {isa = PBXBuildFile; fileRef = 00FD5E472C0544F70045163A /* MMLcInterval.m */; };
+		00FD5E4C2C054A1E0045163A /* MMLcUnaryFunctional.h in Headers */ = {isa = PBXBuildFile; fileRef = 00FD5E4A2C054A1E0045163A /* MMLcUnaryFunctional.h */; };
+		00FD5E4D2C054A1E0045163A /* MMLcUnaryFunctional.m in Sources */ = {isa = PBXBuildFile; fileRef = 00FD5E4B2C054A1E0045163A /* MMLcUnaryFunctional.m */; };
+		00FD5E702C054BB00045163A /* MMLcLambda.h in Headers */ = {isa = PBXBuildFile; fileRef = 00FD5E6E2C054BB00045163A /* MMLcLambda.h */; };
+		00FD5E712C054BB00045163A /* MMLcLambda.m in Sources */ = {isa = PBXBuildFile; fileRef = 00FD5E6F2C054BB00045163A /* MMLcLambda.m */; };
+		00FD5E742C05533D0045163A /* MMLcCompose.h in Headers */ = {isa = PBXBuildFile; fileRef = 00FD5E722C05533D0045163A /* MMLcCompose.h */; };
+		00FD5E752C05533D0045163A /* MMLcCompose.m in Sources */ = {isa = PBXBuildFile; fileRef = 00FD5E732C05533D0045163A /* MMLcCompose.m */; };
+		00FD5E782C05A3570045163A /* MMLcBinaryArith.h in Headers */ = {isa = PBXBuildFile; fileRef = 00FD5E762C05A3570045163A /* MMLcBinaryArith.h */; };
+		00FD5E792C05A3570045163A /* MMLcBinaryArith.m in Sources */ = {isa = PBXBuildFile; fileRef = 00FD5E772C05A3570045163A /* MMLcBinaryArith.m */; };
+		00FD5E842C05A6F80045163A /* MMLcUnaryArith.h in Headers */ = {isa = PBXBuildFile; fileRef = 00FD5E822C05A6F80045163A /* MMLcUnaryArith.h */; };
+		00FD5E852C05A6F80045163A /* MMLcUnaryArith.m in Sources */ = {isa = PBXBuildFile; fileRef = 00FD5E832C05A6F80045163A /* MMLcUnaryArith.m */; };
+		00FD5E882C05A82E0045163A /* MMLcNaryMinMax.h in Headers */ = {isa = PBXBuildFile; fileRef = 00FD5E862C05A82E0045163A /* MMLcNaryMinMax.h */; };
+		00FD5E892C05A82E0045163A /* MMLcNaryMinMax.m in Sources */ = {isa = PBXBuildFile; fileRef = 00FD5E872C05A82E0045163A /* MMLcNaryMinMax.m */; };
+		00FD5E8C2C05A9440045163A /* MMLcNaryArith.h in Headers */ = {isa = PBXBuildFile; fileRef = 00FD5E8A2C05A9440045163A /* MMLcNaryArith.h */; };
+		00FD5E8D2C05A9440045163A /* MMLcNaryArith.m in Sources */ = {isa = PBXBuildFile; fileRef = 00FD5E8B2C05A9440045163A /* MMLcNaryArith.m */; };
+		00FD5E902C05A9C90045163A /* MMLcNaryLogical.h in Headers */ = {isa = PBXBuildFile; fileRef = 00FD5E8E2C05A9C90045163A /* MMLcNaryLogical.h */; };
+		00FD5E912C05A9C90045163A /* MMLcNaryLogical.m in Sources */ = {isa = PBXBuildFile; fileRef = 00FD5E8F2C05A9C90045163A /* MMLcNaryLogical.m */; };
+		00FD5E942C05AB820045163A /* MMLcNot.h in Headers */ = {isa = PBXBuildFile; fileRef = 00FD5E922C05AB820045163A /* MMLcNot.h */; };
+		00FD5E952C05AB820045163A /* MMLcNot.m in Sources */ = {isa = PBXBuildFile; fileRef = 00FD5E932C05AB820045163A /* MMLcNot.m */; };
+		00FD5E982C05ABAA0045163A /* MMLcBinaryLogical.h in Headers */ = {isa = PBXBuildFile; fileRef = 00FD5E962C05ABAA0045163A /* MMLcBinaryLogical.h */; };
+		00FD5E992C05ABAA0045163A /* MMLcBinaryLogical.m in Sources */ = {isa = PBXBuildFile; fileRef = 00FD5E972C05ABAA0045163A /* MMLcBinaryLogical.m */; };
+		00FD5E9C2C05AE1C0045163A /* MMLcQuantifier.h in Headers */ = {isa = PBXBuildFile; fileRef = 00FD5E9A2C05AE1C0045163A /* MMLcQuantifier.h */; };
+		00FD5E9D2C05AE1C0045163A /* MMLcQuantifier.m in Sources */ = {isa = PBXBuildFile; fileRef = 00FD5E9B2C05AE1C0045163A /* MMLcQuantifier.m */; };
+		00FD5EA02C05AE980045163A /* MMLcNaryRelation.h in Headers */ = {isa = PBXBuildFile; fileRef = 00FD5E9E2C05AE980045163A /* MMLcNaryRelation.h */; };
+		00FD5EA12C05AE980045163A /* MMLcNaryRelation.m in Sources */ = {isa = PBXBuildFile; fileRef = 00FD5E9F2C05AE980045163A /* MMLcNaryRelation.m */; };
+		00FD5EA42C05AF320045163A /* MMLcBinaryRelation.h in Headers */ = {isa = PBXBuildFile; fileRef = 00FD5EA22C05AF320045163A /* MMLcBinaryRelation.h */; };
+		00FD5EA52C05AF320045163A /* MMLcBinaryRelation.m in Sources */ = {isa = PBXBuildFile; fileRef = 00FD5EA32C05AF320045163A /* MMLcBinaryRelation.m */; };
+		00FD5EA82C05B0C60045163A /* MMLcNotEquals.h in Headers */ = {isa = PBXBuildFile; fileRef = 00FD5EA62C05B0C60045163A /* MMLcNotEquals.h */; };
+		00FD5EA92C05B0C60045163A /* MMLcNotEquals.m in Sources */ = {isa = PBXBuildFile; fileRef = 00FD5EA72C05B0C60045163A /* MMLcNotEquals.m */; };
+		00FD5EAC2C05B0D00045163A /* MMLcApprox.h in Headers */ = {isa = PBXBuildFile; fileRef = 00FD5EAA2C05B0D00045163A /* MMLcApprox.h */; };
+		00FD5EAD2C05B0D00045163A /* MMLcApprox.m in Sources */ = {isa = PBXBuildFile; fileRef = 00FD5EAB2C05B0D00045163A /* MMLcApprox.m */; };
+		00FD5EB02C05B0DC0045163A /* MMLcFactorOf.h in Headers */ = {isa = PBXBuildFile; fileRef = 00FD5EAE2C05B0DC0045163A /* MMLcFactorOf.h */; };
+		00FD5EB12C05B0DC0045163A /* MMLcFactorOf.m in Sources */ = {isa = PBXBuildFile; fileRef = 00FD5EAF2C05B0DC0045163A /* MMLcFactorOf.m */; };
+		00FD5EB42C05B0E40045163A /* MMLcTendsTo.h in Headers */ = {isa = PBXBuildFile; fileRef = 00FD5EB22C05B0E40045163A /* MMLcTendsTo.h */; };
+		00FD5EB52C05B0E40045163A /* MMLcTendsTo.m in Sources */ = {isa = PBXBuildFile; fileRef = 00FD5EB32C05B0E40045163A /* MMLcTendsTo.m */; };
+		00FD5EB82C05B1870045163A /* MMLcIntegral.h in Headers */ = {isa = PBXBuildFile; fileRef = 00FD5EB62C05B1870045163A /* MMLcIntegral.h */; };
+		00FD5EB92C05B1870045163A /* MMLcIntegral.m in Sources */ = {isa = PBXBuildFile; fileRef = 00FD5EB72C05B1870045163A /* MMLcIntegral.m */; };
+		00FD5EBC2C05B3BD0045163A /* MMLcDifferential.h in Headers */ = {isa = PBXBuildFile; fileRef = 00FD5EBA2C05B3BD0045163A /* MMLcDifferential.h */; };
+		00FD5EBD2C05B3BD0045163A /* MMLcDifferential.m in Sources */ = {isa = PBXBuildFile; fileRef = 00FD5EBB2C05B3BD0045163A /* MMLcDifferential.m */; };
+		00FD5EC02C05B3D10045163A /* MMLcPartialDifferential.h in Headers */ = {isa = PBXBuildFile; fileRef = 00FD5EBE2C05B3D10045163A /* MMLcPartialDifferential.h */; };
+		00FD5EC12C05B3D10045163A /* MMLcPartialDifferential.m in Sources */ = {isa = PBXBuildFile; fileRef = 00FD5EBF2C05B3D10045163A /* MMLcPartialDifferential.m */; };
+		00FD5EC42C05B4020045163A /* MMLcUnaryVec.h in Headers */ = {isa = PBXBuildFile; fileRef = 00FD5EC22C05B4020045163A /* MMLcUnaryVec.h */; };
+		00FD5EC52C05B4020045163A /* MMLcUnaryVec.m in Sources */ = {isa = PBXBuildFile; fileRef = 00FD5EC32C05B4020045163A /* MMLcUnaryVec.m */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		00044A9A2BE4D5C300D59A79 /* MMLpText.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MMLpText.h; sourceTree = "<group>"; };
+		00044A9B2BE4D5C300D59A79 /* MMLpText.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = MMLpText.m; sourceTree = "<group>"; };
+		00044A9E2BE4D5F400D59A79 /* MMLpSpace.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MMLpSpace.h; sourceTree = "<group>"; };
+		00044A9F2BE4D5F400D59A79 /* MMLpSpace.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = MMLpSpace.m; sourceTree = "<group>"; };
+		00044AA22BE4D6CF00D59A79 /* MMLpString.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MMLpString.h; sourceTree = "<group>"; };
+		00044AA32BE4D6CF00D59A79 /* MMLpString.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = MMLpString.m; sourceTree = "<group>"; };
+		00044AA62BE4D73600D59A79 /* MMLpGlyph.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MMLpGlyph.h; sourceTree = "<group>"; };
+		00044AA72BE4D73600D59A79 /* MMLpGlyph.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = MMLpGlyph.m; sourceTree = "<group>"; };
+		0022C58C2BE57E2D00E8A315 /* MMLpAlignMark.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MMLpAlignMark.h; sourceTree = "<group>"; };
+		0022C58D2BE57E2D00E8A315 /* MMLpAlignMark.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = MMLpAlignMark.m; sourceTree = "<group>"; };
+		0022C5902BE58AE100E8A315 /* MMLpAlignGroup.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MMLpAlignGroup.h; sourceTree = "<group>"; };
+		0022C5912BE58AE100E8A315 /* MMLpAlignGroup.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = MMLpAlignGroup.m; sourceTree = "<group>"; };
+		0022C5942BE58C4900E8A315 /* MMLpRow.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MMLpRow.h; sourceTree = "<group>"; };
+		0022C5952BE58C4900E8A315 /* MMLpRow.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = MMLpRow.m; sourceTree = "<group>"; };
+		002E5E362BFC142A0066131D /* MMLpOver.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MMLpOver.h; sourceTree = "<group>"; };
+		002E5E372BFC142A0066131D /* MMLpOver.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = MMLpOver.m; sourceTree = "<group>"; };
+		002E5E3A2BFC77B90066131D /* MMLpUnderOver.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MMLpUnderOver.h; sourceTree = "<group>"; };
+		002E5E3B2BFC77B90066131D /* MMLpUnderOver.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = MMLpUnderOver.m; sourceTree = "<group>"; };
+		002E5E3E2BFC79330066131D /* MMLpMultiscripts.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MMLpMultiscripts.h; sourceTree = "<group>"; };
+		002E5E3F2BFC79330066131D /* MMLpMultiscripts.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = MMLpMultiscripts.m; sourceTree = "<group>"; };
+		002E5E422BFC83550066131D /* MMLpTable.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MMLpTable.h; sourceTree = "<group>"; };
+		002E5E432BFC83550066131D /* MMLpTable.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = MMLpTable.m; sourceTree = "<group>"; };
+		004114F82BF34196008048CC /* MMLpRoot.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = MMLpRoot.h; sourceTree = "<group>"; };
+		004114F92BF34196008048CC /* MMLpSqrt.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = MMLpSqrt.m; sourceTree = "<group>"; };
+		004114FA2BF34196008048CC /* MMLpStyle.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = MMLpStyle.h; sourceTree = "<group>"; };
+		004114FB2BF34196008048CC /* MMLpSqrt.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = MMLpSqrt.h; sourceTree = "<group>"; };
+		004114FC2BF34196008048CC /* MMLpStyle.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = MMLpStyle.m; sourceTree = "<group>"; };
+		004114FD2BF34196008048CC /* MMLpRoot.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = MMLpRoot.m; sourceTree = "<group>"; };
+		004115062BF347D8008048CC /* MMLcSymbol.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = MMLcSymbol.m; sourceTree = "<group>"; };
+		004115072BF347D8008048CC /* MMLcSymbol.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = MMLcSymbol.h; sourceTree = "<group>"; };
+		004115082BF347D8008048CC /* MMLcList.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = MMLcList.m; sourceTree = "<group>"; };
+		0041150A2BF347D8008048CC /* MMLcList.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = MMLcList.h; sourceTree = "<group>"; };
+		004115142BF34874008048CC /* MMLpError.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MMLpError.h; sourceTree = "<group>"; };
+		004115152BF34874008048CC /* MMLpError.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = MMLpError.m; sourceTree = "<group>"; };
+		004115182BF348F9008048CC /* MMLpPadded.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MMLpPadded.h; sourceTree = "<group>"; };
+		004115192BF348F9008048CC /* MMLpPadded.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = MMLpPadded.m; sourceTree = "<group>"; };
+		0044A0FB2B53AF30002DC587 /* MMLcBind.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MMLcBind.h; sourceTree = "<group>"; };
+		0044A0FC2B53AF30002DC587 /* MMLcBind.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = MMLcBind.m; sourceTree = "<group>"; };
+		0044A0FF2B53AF48002DC587 /* MMLcBindVar.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MMLcBindVar.h; sourceTree = "<group>"; };
+		0044A1002B53AF48002DC587 /* MMLcBindVar.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = MMLcBindVar.m; sourceTree = "<group>"; };
+		0044A1032B53B7A9002DC587 /* MMLcShare.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MMLcShare.h; sourceTree = "<group>"; };
+		0044A1042B53B7A9002DC587 /* MMLcShare.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = MMLcShare.m; sourceTree = "<group>"; };
+		004FE52D2B2F0C7500AC6395 /* MMLcBytes.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MMLcBytes.h; sourceTree = "<group>"; };
+		004FE52E2B2F0C7500AC6395 /* MMLcBytes.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = MMLcBytes.m; sourceTree = "<group>"; };
+		004FE5352B2F0DA400AC6395 /* ContentNodeNotes.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = ContentNodeNotes.md; sourceTree = "<group>"; };
+		004FE5372B2F0EBE00AC6395 /* MMLcApply.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MMLcApply.h; sourceTree = "<group>"; };
+		004FE5382B2F0EBE00AC6395 /* MMLcApply.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = MMLcApply.m; sourceTree = "<group>"; };
+		0059B3122B2AC93F005BC52F /* libMathMLParser.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = libMathMLParser.a; sourceTree = BUILT_PRODUCTS_DIR; };
+		0059B31E2B2AC960005BC52F /* MathML Notes.md */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = net.daringfireball.markdown; path = "MathML Notes.md"; sourceTree = "<group>"; };
+		0059B3202B2AC960005BC52F /* mathml2.dtd */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.xml; path = mathml2.dtd; sourceTree = "<group>"; };
+		0059B3222B2AC960005BC52F /* MML3Parser.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = MML3Parser.m; sourceTree = "<group>"; };
+		0059B3232B2AC960005BC52F /* MML3NodeNamesCommon.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = MML3NodeNamesCommon.h; sourceTree = "<group>"; };
+		0059B3242B2AC960005BC52F /* MML3NodeNamesContent.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = MML3NodeNamesContent.h; sourceTree = "<group>"; };
+		0059B3252B2AC960005BC52F /* MML3NodeNamesPresentation.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = MML3NodeNamesPresentation.h; sourceTree = "<group>"; };
+		0059B3262B2AC960005BC52F /* mathml3.dtd */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.xml; path = mathml3.dtd; sourceTree = "<group>"; };
+		0059B3282B2AC960005BC52F /* MML3Parser.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = MML3Parser.h; sourceTree = "<group>"; };
+		0059B3292B2AC960005BC52F /* MML3ContentBrailleTranslator.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = MML3ContentBrailleTranslator.h; sourceTree = "<group>"; };
+		0059B32A2B2AC960005BC52F /* MML3NodeNamesContentStrict.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = MML3NodeNamesContentStrict.h; sourceTree = "<group>"; };
+		0066BAFF2BFC01E900BB58AD /* MMLpSub.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MMLpSub.h; sourceTree = "<group>"; };
+		0066BB002BFC01E900BB58AD /* MMLpSub.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = MMLpSub.m; sourceTree = "<group>"; };
+		0066BB032BFC02CE00BB58AD /* MMLpSup.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MMLpSup.h; sourceTree = "<group>"; };
+		0066BB042BFC02CE00BB58AD /* MMLpSup.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = MMLpSup.m; sourceTree = "<group>"; };
+		0066BB072BFC0F4200BB58AD /* MMLpSubSup.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MMLpSubSup.h; sourceTree = "<group>"; };
+		0066BB082BFC0F4200BB58AD /* MMLpSubSup.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = MMLpSubSup.m; sourceTree = "<group>"; };
+		0066BB0B2BFC102700BB58AD /* MMLpUnder.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MMLpUnder.h; sourceTree = "<group>"; };
+		0066BB0C2BFC102700BB58AD /* MMLpUnder.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = MMLpUnder.m; sourceTree = "<group>"; };
+		006C782D2B2F02E900456085 /* MMLcNumber.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MMLcNumber.h; sourceTree = "<group>"; };
+		006C782E2B2F02E900456085 /* MMLcNumber.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = MMLcNumber.m; sourceTree = "<group>"; };
+		006C78322B2F04AD00456085 /* MMLcIdentifier.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MMLcIdentifier.h; sourceTree = "<group>"; };
+		006C78332B2F04AD00456085 /* MMLcIdentifier.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = MMLcIdentifier.m; sourceTree = "<group>"; };
+		006C78362B2F055500456085 /* MMLNode.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MMLNode.h; sourceTree = "<group>"; };
+		006C78372B2F055500456085 /* MMLNode.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = MMLNode.m; sourceTree = "<group>"; };
+		006C783A2B2F08E400456085 /* MMLcError.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MMLcError.h; sourceTree = "<group>"; };
+		006C783B2B2F08E400456085 /* MMLcError.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = MMLcError.m; sourceTree = "<group>"; };
+		0094E79A2BFDD3BC00581900 /* Parsing MathML.mht */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = "Parsing MathML.mht"; sourceTree = "<group>"; };
+		0094E79D2BFDD43D00581900 /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = README.md; sourceTree = "<group>"; };
+		0094E79E2BFDDC2F00581900 /* MMLContentNode.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MMLContentNode.h; sourceTree = "<group>"; };
+		0094E79F2BFDDC2F00581900 /* MMLContentNode.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = MMLContentNode.m; sourceTree = "<group>"; };
+		00950C9F2BE58DF3009ACCC2 /* MMLpFrac.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MMLpFrac.h; sourceTree = "<group>"; };
+		00950CA02BE58DF3009ACCC2 /* MMLpFrac.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = MMLpFrac.m; sourceTree = "<group>"; };
+		00A55AED2BE577E800D6E935 /* MMLpSLine.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MMLpSLine.h; sourceTree = "<group>"; };
+		00A55AEE2BE577E800D6E935 /* MMLpSLine.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = MMLpSLine.m; sourceTree = "<group>"; };
+		00A55AF12BE57BF500D6E935 /* MMLpNone.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MMLpNone.h; sourceTree = "<group>"; };
+		00A55AF22BE57BF500D6E935 /* MMLpNone.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = MMLpNone.m; sourceTree = "<group>"; };
+		00A55AF52BE57C1900D6E935 /* MMLpPrescripts.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MMLpPrescripts.h; sourceTree = "<group>"; };
+		00A55AF62BE57C1900D6E935 /* MMLpPrescripts.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = MMLpPrescripts.m; sourceTree = "<group>"; };
+		00A55AF92BE57C6400D6E935 /* MMLPresentationNode.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MMLPresentationNode.h; sourceTree = "<group>"; };
+		00A55AFA2BE57C6400D6E935 /* MMLPresentationNode.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = MMLPresentationNode.m; sourceTree = "<group>"; };
+		00AAD2552BD79E4000F3D12F /* MML3Regexes.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MML3Regexes.h; sourceTree = "<group>"; };
+		00AAD2562BD79EEE00F3D12F /* MMLSemantics.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MMLSemantics.h; sourceTree = "<group>"; };
+		00AAD2572BD79EEE00F3D12F /* MMLSemantics.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = MMLSemantics.m; sourceTree = "<group>"; };
+		00AAD25A2BD79F7000F3D12F /* MMLAnnotationXML.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MMLAnnotationXML.h; sourceTree = "<group>"; };
+		00AAD25B2BD79F7000F3D12F /* MMLAnnotationXML.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = MMLAnnotationXML.m; sourceTree = "<group>"; };
+		00AAD25E2BD7A18700F3D12F /* MMLAnnotation.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MMLAnnotation.h; sourceTree = "<group>"; };
+		00AAD25F2BD7A18700F3D12F /* MMLAnnotation.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = MMLAnnotation.m; sourceTree = "<group>"; };
+		00AAD2662BD7A9A400F3D12F /* NSValue+MML3Common.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "NSValue+MML3Common.h"; sourceTree = "<group>"; };
+		00AAD2672BD7A9A400F3D12F /* NSValue+MML3Common.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = "NSValue+MML3Common.m"; sourceTree = "<group>"; };
+		00AB3FE32BE374650071EBEC /* MMLpToken.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MMLpToken.h; sourceTree = "<group>"; };
+		00AB3FE42BE374650071EBEC /* MMLpToken.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = MMLpToken.m; sourceTree = "<group>"; };
+		00AB3FE82BE377830071EBEC /* NSValue+MML3Presentation.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "NSValue+MML3Presentation.h"; sourceTree = "<group>"; };
+		00AB3FE92BE377830071EBEC /* NSValue+MML3Presentation.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = "NSValue+MML3Presentation.m"; sourceTree = "<group>"; };
+		00AB3FEC2BE393140071EBEC /* MMLpIdentifier.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MMLpIdentifier.h; sourceTree = "<group>"; };
+		00AB3FED2BE393140071EBEC /* MMLpIdentifier.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = MMLpIdentifier.m; sourceTree = "<group>"; };
+		00AB3FF02BE393570071EBEC /* MMLpNumber.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MMLpNumber.h; sourceTree = "<group>"; };
+		00AB3FF12BE393570071EBEC /* MMLpNumber.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = MMLpNumber.m; sourceTree = "<group>"; };
+		00AB3FF42BE3937D0071EBEC /* MMLpOperator.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MMLpOperator.h; sourceTree = "<group>"; };
+		00AB3FF52BE3937D0071EBEC /* MMLpOperator.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = MMLpOperator.m; sourceTree = "<group>"; };
+		00AFCD6A2BFD50E900EA0038 /* MMLpLabeledTableRow.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MMLpLabeledTableRow.h; sourceTree = "<group>"; };
+		00AFCD6B2BFD50E900EA0038 /* MMLpLabeledTableRow.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = MMLpLabeledTableRow.m; sourceTree = "<group>"; };
+		00AFCD6E2BFD510700EA0038 /* MMLpTableRow.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MMLpTableRow.h; sourceTree = "<group>"; };
+		00AFCD6F2BFD510700EA0038 /* MMLpTableRow.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = MMLpTableRow.m; sourceTree = "<group>"; };
+		00AFCD722BFD555A00EA0038 /* MMLpTableData.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MMLpTableData.h; sourceTree = "<group>"; };
+		00AFCD732BFD555A00EA0038 /* MMLpTableData.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = MMLpTableData.m; sourceTree = "<group>"; };
+		00AFCD762BFD5B4600EA0038 /* MMLpStack.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MMLpStack.h; sourceTree = "<group>"; };
+		00AFCD772BFD5B4600EA0038 /* MMLpStack.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = MMLpStack.m; sourceTree = "<group>"; };
+		00AFCD7A2BFDC3C300EA0038 /* MMLpLongDiv.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MMLpLongDiv.h; sourceTree = "<group>"; };
+		00AFCD7B2BFDC3C300EA0038 /* MMLpLongDiv.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = MMLpLongDiv.m; sourceTree = "<group>"; };
+		00AFCD7E2BFDC6B100EA0038 /* MMLpStackGroup.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MMLpStackGroup.h; sourceTree = "<group>"; };
+		00AFCD7F2BFDC6B100EA0038 /* MMLpStackGroup.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = MMLpStackGroup.m; sourceTree = "<group>"; };
+		00AFCD822BFDC7C500EA0038 /* MMLpStackRow.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MMLpStackRow.h; sourceTree = "<group>"; };
+		00AFCD832BFDC7C500EA0038 /* MMLpStackRow.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = MMLpStackRow.m; sourceTree = "<group>"; };
+		00AFCD862BFDC80C00EA0038 /* MMLpStackCarries.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MMLpStackCarries.h; sourceTree = "<group>"; };
+		00AFCD872BFDC80C00EA0038 /* MMLpStackCarries.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = MMLpStackCarries.m; sourceTree = "<group>"; };
+		00AFCD8A2BFDC81D00EA0038 /* MMLpStackCarry.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MMLpStackCarry.h; sourceTree = "<group>"; };
+		00AFCD8B2BFDC81D00EA0038 /* MMLpStackCarry.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = MMLpStackCarry.m; sourceTree = "<group>"; };
+		00AFCD8E2BFDC82500EA0038 /* MMLpAction.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MMLpAction.h; sourceTree = "<group>"; };
+		00AFCD8F2BFDC82500EA0038 /* MMLpAction.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = MMLpAction.m; sourceTree = "<group>"; };
+		00BF4B672BE0530F00E3742B /* MMLHelper.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MMLHelper.h; sourceTree = "<group>"; };
+		00BF4B682BE0530F00E3742B /* MMLHelper.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = MMLHelper.m; sourceTree = "<group>"; };
+		00BF4B6B2BE0C73600E3742B /* MMLNodeCommonMethods.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MMLNodeCommonMethods.h; sourceTree = "<group>"; };
+		00C6886B2C06754900DCCAB7 /* MMLcSetListConstructor.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MMLcSetListConstructor.h; sourceTree = "<group>"; };
+		00C6886C2C06754900DCCAB7 /* MMLcSetListConstructor.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = MMLcSetListConstructor.m; sourceTree = "<group>"; };
+		00C6886F2C06755D00DCCAB7 /* MMLcSet.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MMLcSet.h; sourceTree = "<group>"; };
+		00C688702C06755D00DCCAB7 /* MMLcSet.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = MMLcSet.m; sourceTree = "<group>"; };
+		00C688732C06778E00DCCAB7 /* MMLcNarySet.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MMLcNarySet.h; sourceTree = "<group>"; };
+		00C688742C06778E00DCCAB7 /* MMLcNarySet.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = MMLcNarySet.m; sourceTree = "<group>"; };
+		00C688772C0677DF00DCCAB7 /* MMLcBinarySet.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MMLcBinarySet.h; sourceTree = "<group>"; };
+		00C688782C0677DF00DCCAB7 /* MMLcBinarySet.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = MMLcBinarySet.m; sourceTree = "<group>"; };
+		00C6887B2C067DFD00DCCAB7 /* MMLcNarySetRelation.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MMLcNarySetRelation.h; sourceTree = "<group>"; };
+		00C6887C2C067DFD00DCCAB7 /* MMLcNarySetRelation.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = MMLcNarySetRelation.m; sourceTree = "<group>"; };
+		00C6887F2C067E5500DCCAB7 /* MMLcCard.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MMLcCard.h; sourceTree = "<group>"; };
+		00C688802C067E5500DCCAB7 /* MMLcCard.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = MMLcCard.m; sourceTree = "<group>"; };
+		00C688832C067E5E00DCCAB7 /* MMLcSum.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MMLcSum.h; sourceTree = "<group>"; };
+		00C688842C067E5E00DCCAB7 /* MMLcSum.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = MMLcSum.m; sourceTree = "<group>"; };
+		00C688872C067E6600DCCAB7 /* MMLcProduct.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MMLcProduct.h; sourceTree = "<group>"; };
+		00C688882C067E6600DCCAB7 /* MMLcProduct.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = MMLcProduct.m; sourceTree = "<group>"; };
+		00C6888B2C067E7000DCCAB7 /* MMLcLimit.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MMLcLimit.h; sourceTree = "<group>"; };
+		00C6888C2C067E7000DCCAB7 /* MMLcLimit.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = MMLcLimit.m; sourceTree = "<group>"; };
+		00C6888F2C067E8900DCCAB7 /* MMLcUnaryElementary.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MMLcUnaryElementary.h; sourceTree = "<group>"; };
+		00C688902C067E8900DCCAB7 /* MMLcUnaryElementary.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = MMLcUnaryElementary.m; sourceTree = "<group>"; };
+		00C688932C067F4900DCCAB7 /* MMLcNaryStats.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MMLcNaryStats.h; sourceTree = "<group>"; };
+		00C688942C067F4900DCCAB7 /* MMLcNaryStats.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = MMLcNaryStats.m; sourceTree = "<group>"; };
+		00C688972C067FF600DCCAB7 /* MMLcNaryConstructor.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MMLcNaryConstructor.h; sourceTree = "<group>"; };
+		00C688982C067FF600DCCAB7 /* MMLcNaryConstructor.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = MMLcNaryConstructor.m; sourceTree = "<group>"; };
+		00C6889B2C0680E000DCCAB7 /* MMLcUnaryLinearAlgebra.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MMLcUnaryLinearAlgebra.h; sourceTree = "<group>"; };
+		00C6889C2C0680E000DCCAB7 /* MMLcUnaryLinearAlgebra.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = MMLcUnaryLinearAlgebra.m; sourceTree = "<group>"; };
+		00C6889F2C06814400DCCAB7 /* MMLcSelector.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MMLcSelector.h; sourceTree = "<group>"; };
+		00C688A02C06814400DCCAB7 /* MMLcSelector.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = MMLcSelector.m; sourceTree = "<group>"; };
+		00C688A32C06815F00DCCAB7 /* MMLcBinaryLinearAlgebra.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MMLcBinaryLinearAlgebra.h; sourceTree = "<group>"; };
+		00C688A42C06815F00DCCAB7 /* MMLcBinaryLinearAlgebra.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = MMLcBinaryLinearAlgebra.m; sourceTree = "<group>"; };
+		00C688A72C0681B100DCCAB7 /* MMLcConstantSet.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MMLcConstantSet.h; sourceTree = "<group>"; };
+		00C688A82C0681B100DCCAB7 /* MMLcConstantSet.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = MMLcConstantSet.m; sourceTree = "<group>"; };
+		00C688AB2C06823300DCCAB7 /* MMLcConstantArith.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MMLcConstantArith.h; sourceTree = "<group>"; };
+		00C688AC2C06823300DCCAB7 /* MMLcConstantArith.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = MMLcConstantArith.m; sourceTree = "<group>"; };
+		00E01E532BD747FE00015E0C /* MMLMathNode.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MMLMathNode.h; sourceTree = "<group>"; };
+		00E01E542BD747FE00015E0C /* MMLMathNode.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = MMLMathNode.m; sourceTree = "<group>"; };
+		00E8F35A2C007FF0007455B1 /* MMLAnnotationNode.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MMLAnnotationNode.h; sourceTree = "<group>"; };
+		00E8F35B2C007FF0007455B1 /* MMLAnnotationNode.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = MMLAnnotationNode.m; sourceTree = "<group>"; };
+		00F17DC82C04175300CAC195 /* MMLUniversal.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MMLUniversal.h; sourceTree = "<group>"; };
+		00F17DC92C0435B100CAC195 /* MMLcDegree.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MMLcDegree.h; sourceTree = "<group>"; };
+		00F17DCA2C0435B100CAC195 /* MMLcDegree.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = MMLcDegree.m; sourceTree = "<group>"; };
+		00F17DCD2C0468AE00CAC195 /* MMLcString.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MMLcString.h; sourceTree = "<group>"; };
+		00F17DCE2C0468AE00CAC195 /* MMLcString.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = MMLcString.m; sourceTree = "<group>"; };
+		00F633CB2BFAD6A700A4F7B3 /* MMLpPhantom.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MMLpPhantom.h; sourceTree = "<group>"; };
+		00F633CC2BFAD6A700A4F7B3 /* MMLpPhantom.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = MMLpPhantom.m; sourceTree = "<group>"; };
+		00F633CF2BFAD6FE00A4F7B3 /* MMLpFenced.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MMLpFenced.h; sourceTree = "<group>"; };
+		00F633D02BFAD6FE00A4F7B3 /* MMLpFenced.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = MMLpFenced.m; sourceTree = "<group>"; };
+		00F633D82BFB351100A4F7B3 /* MMLpEnclose.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MMLpEnclose.h; sourceTree = "<group>"; };
+		00F633D92BFB351100A4F7B3 /* MMLpEnclose.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = MMLpEnclose.m; sourceTree = "<group>"; };
+		00FD5E1E2C0513220045163A /* MMLcDomApp.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MMLcDomApp.h; sourceTree = "<group>"; };
+		00FD5E1F2C0513220045163A /* MMLcDomApp.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = MMLcDomApp.m; sourceTree = "<group>"; };
+		00FD5E222C0513690045163A /* MMLcCondition.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MMLcCondition.h; sourceTree = "<group>"; };
+		00FD5E232C0513690045163A /* MMLcCondition.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = MMLcCondition.m; sourceTree = "<group>"; };
+		00FD5E262C0513760045163A /* MMLcUpLimit.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MMLcUpLimit.h; sourceTree = "<group>"; };
+		00FD5E272C0513760045163A /* MMLcUpLimit.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = MMLcUpLimit.m; sourceTree = "<group>"; };
+		00FD5E2A2C0513820045163A /* MMLcLowLimit.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MMLcLowLimit.h; sourceTree = "<group>"; };
+		00FD5E2B2C0513820045163A /* MMLcLowLimit.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = MMLcLowLimit.m; sourceTree = "<group>"; };
+		00FD5E2E2C053D300045163A /* MMLcMomentAbout.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MMLcMomentAbout.h; sourceTree = "<group>"; };
+		00FD5E2F2C053D300045163A /* MMLcMomentAbout.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = MMLcMomentAbout.m; sourceTree = "<group>"; };
+		00FD5E322C053D510045163A /* MMLcLogBase.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MMLcLogBase.h; sourceTree = "<group>"; };
+		00FD5E332C053D510045163A /* MMLcLogBase.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = MMLcLogBase.m; sourceTree = "<group>"; };
+		00FD5E362C053D7C0045163A /* MMLcPiecewise.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MMLcPiecewise.h; sourceTree = "<group>"; };
+		00FD5E372C053D7C0045163A /* MMLcPiecewise.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = MMLcPiecewise.m; sourceTree = "<group>"; };
+		00FD5E3A2C053D9B0045163A /* MMLcPiece.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MMLcPiece.h; sourceTree = "<group>"; };
+		00FD5E3B2C053D9B0045163A /* MMLcPiece.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = MMLcPiece.m; sourceTree = "<group>"; };
+		00FD5E3E2C053E0A0045163A /* MMLcOtherwise.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MMLcOtherwise.h; sourceTree = "<group>"; };
+		00FD5E3F2C053E0A0045163A /* MMLcOtherwise.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = MMLcOtherwise.m; sourceTree = "<group>"; };
+		00FD5E422C0542840045163A /* MMLcDeclare.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MMLcDeclare.h; sourceTree = "<group>"; };
+		00FD5E432C0542840045163A /* MMLcDeclare.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = MMLcDeclare.m; sourceTree = "<group>"; };
+		00FD5E462C0544F70045163A /* MMLcInterval.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MMLcInterval.h; sourceTree = "<group>"; };
+		00FD5E472C0544F70045163A /* MMLcInterval.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = MMLcInterval.m; sourceTree = "<group>"; };
+		00FD5E4A2C054A1E0045163A /* MMLcUnaryFunctional.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MMLcUnaryFunctional.h; sourceTree = "<group>"; };
+		00FD5E4B2C054A1E0045163A /* MMLcUnaryFunctional.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = MMLcUnaryFunctional.m; sourceTree = "<group>"; };
+		00FD5E6E2C054BB00045163A /* MMLcLambda.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MMLcLambda.h; sourceTree = "<group>"; };
+		00FD5E6F2C054BB00045163A /* MMLcLambda.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = MMLcLambda.m; sourceTree = "<group>"; };
+		00FD5E722C05533D0045163A /* MMLcCompose.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MMLcCompose.h; sourceTree = "<group>"; };
+		00FD5E732C05533D0045163A /* MMLcCompose.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = MMLcCompose.m; sourceTree = "<group>"; };
+		00FD5E762C05A3570045163A /* MMLcBinaryArith.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MMLcBinaryArith.h; sourceTree = "<group>"; };
+		00FD5E772C05A3570045163A /* MMLcBinaryArith.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = MMLcBinaryArith.m; sourceTree = "<group>"; };
+		00FD5E822C05A6F80045163A /* MMLcUnaryArith.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MMLcUnaryArith.h; sourceTree = "<group>"; };
+		00FD5E832C05A6F80045163A /* MMLcUnaryArith.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = MMLcUnaryArith.m; sourceTree = "<group>"; };
+		00FD5E862C05A82E0045163A /* MMLcNaryMinMax.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MMLcNaryMinMax.h; sourceTree = "<group>"; };
+		00FD5E872C05A82E0045163A /* MMLcNaryMinMax.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = MMLcNaryMinMax.m; sourceTree = "<group>"; };
+		00FD5E8A2C05A9440045163A /* MMLcNaryArith.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MMLcNaryArith.h; sourceTree = "<group>"; };
+		00FD5E8B2C05A9440045163A /* MMLcNaryArith.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = MMLcNaryArith.m; sourceTree = "<group>"; };
+		00FD5E8E2C05A9C90045163A /* MMLcNaryLogical.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MMLcNaryLogical.h; sourceTree = "<group>"; };
+		00FD5E8F2C05A9C90045163A /* MMLcNaryLogical.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = MMLcNaryLogical.m; sourceTree = "<group>"; };
+		00FD5E922C05AB820045163A /* MMLcNot.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MMLcNot.h; sourceTree = "<group>"; };
+		00FD5E932C05AB820045163A /* MMLcNot.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = MMLcNot.m; sourceTree = "<group>"; };
+		00FD5E962C05ABAA0045163A /* MMLcBinaryLogical.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MMLcBinaryLogical.h; sourceTree = "<group>"; };
+		00FD5E972C05ABAA0045163A /* MMLcBinaryLogical.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = MMLcBinaryLogical.m; sourceTree = "<group>"; };
+		00FD5E9A2C05AE1C0045163A /* MMLcQuantifier.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MMLcQuantifier.h; sourceTree = "<group>"; };
+		00FD5E9B2C05AE1C0045163A /* MMLcQuantifier.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = MMLcQuantifier.m; sourceTree = "<group>"; };
+		00FD5E9E2C05AE980045163A /* MMLcNaryRelation.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MMLcNaryRelation.h; sourceTree = "<group>"; };
+		00FD5E9F2C05AE980045163A /* MMLcNaryRelation.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = MMLcNaryRelation.m; sourceTree = "<group>"; };
+		00FD5EA22C05AF320045163A /* MMLcBinaryRelation.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MMLcBinaryRelation.h; sourceTree = "<group>"; };
+		00FD5EA32C05AF320045163A /* MMLcBinaryRelation.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = MMLcBinaryRelation.m; sourceTree = "<group>"; };
+		00FD5EA62C05B0C60045163A /* MMLcNotEquals.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MMLcNotEquals.h; sourceTree = "<group>"; };
+		00FD5EA72C05B0C60045163A /* MMLcNotEquals.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = MMLcNotEquals.m; sourceTree = "<group>"; };
+		00FD5EAA2C05B0D00045163A /* MMLcApprox.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MMLcApprox.h; sourceTree = "<group>"; };
+		00FD5EAB2C05B0D00045163A /* MMLcApprox.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = MMLcApprox.m; sourceTree = "<group>"; };
+		00FD5EAE2C05B0DC0045163A /* MMLcFactorOf.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MMLcFactorOf.h; sourceTree = "<group>"; };
+		00FD5EAF2C05B0DC0045163A /* MMLcFactorOf.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = MMLcFactorOf.m; sourceTree = "<group>"; };
+		00FD5EB22C05B0E40045163A /* MMLcTendsTo.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MMLcTendsTo.h; sourceTree = "<group>"; };
+		00FD5EB32C05B0E40045163A /* MMLcTendsTo.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = MMLcTendsTo.m; sourceTree = "<group>"; };
+		00FD5EB62C05B1870045163A /* MMLcIntegral.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MMLcIntegral.h; sourceTree = "<group>"; };
+		00FD5EB72C05B1870045163A /* MMLcIntegral.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = MMLcIntegral.m; sourceTree = "<group>"; };
+		00FD5EBA2C05B3BD0045163A /* MMLcDifferential.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MMLcDifferential.h; sourceTree = "<group>"; };
+		00FD5EBB2C05B3BD0045163A /* MMLcDifferential.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = MMLcDifferential.m; sourceTree = "<group>"; };
+		00FD5EBE2C05B3D10045163A /* MMLcPartialDifferential.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MMLcPartialDifferential.h; sourceTree = "<group>"; };
+		00FD5EBF2C05B3D10045163A /* MMLcPartialDifferential.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = MMLcPartialDifferential.m; sourceTree = "<group>"; };
+		00FD5EC22C05B4020045163A /* MMLcUnaryVec.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MMLcUnaryVec.h; sourceTree = "<group>"; };
+		00FD5EC32C05B4020045163A /* MMLcUnaryVec.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = MMLcUnaryVec.m; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		0059B3102B2AC93F005BC52F /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		0044A1072B53B94D002DC587 /* Strict */ = {
+			isa = PBXGroup;
+			children = (
+				004FE5372B2F0EBE00AC6395 /* MMLcApply.h */,
+				004FE5382B2F0EBE00AC6395 /* MMLcApply.m */,
+				0044A0FB2B53AF30002DC587 /* MMLcBind.h */,
+				0044A0FC2B53AF30002DC587 /* MMLcBind.m */,
+				0044A0FF2B53AF48002DC587 /* MMLcBindVar.h */,
+				0044A1002B53AF48002DC587 /* MMLcBindVar.m */,
+				0044A1032B53B7A9002DC587 /* MMLcShare.h */,
+				0044A1042B53B7A9002DC587 /* MMLcShare.m */,
+				006C782D2B2F02E900456085 /* MMLcNumber.h */,
+				006C782E2B2F02E900456085 /* MMLcNumber.m */,
+				006C78322B2F04AD00456085 /* MMLcIdentifier.h */,
+				006C78332B2F04AD00456085 /* MMLcIdentifier.m */,
+				004115072BF347D8008048CC /* MMLcSymbol.h */,
+				004115062BF347D8008048CC /* MMLcSymbol.m */,
+				006C783A2B2F08E400456085 /* MMLcError.h */,
+				006C783B2B2F08E400456085 /* MMLcError.m */,
+				004FE52D2B2F0C7500AC6395 /* MMLcBytes.h */,
+				004FE52E2B2F0C7500AC6395 /* MMLcBytes.m */,
+				00F17DCD2C0468AE00CAC195 /* MMLcString.h */,
+				00F17DCE2C0468AE00CAC195 /* MMLcString.m */,
+			);
+			name = Strict;
+			sourceTree = "<group>";
+		};
+		004FE5362B2F0E9E00AC6395 /* Full */ = {
+			isa = PBXGroup;
+			children = (
+				00FD5E1E2C0513220045163A /* MMLcDomApp.h */,
+				00FD5E1F2C0513220045163A /* MMLcDomApp.m */,
+				00FD5E222C0513690045163A /* MMLcCondition.h */,
+				00FD5E232C0513690045163A /* MMLcCondition.m */,
+				00FD5E262C0513760045163A /* MMLcUpLimit.h */,
+				00FD5E272C0513760045163A /* MMLcUpLimit.m */,
+				00FD5E2A2C0513820045163A /* MMLcLowLimit.h */,
+				00FD5E2B2C0513820045163A /* MMLcLowLimit.m */,
+				00F17DC92C0435B100CAC195 /* MMLcDegree.h */,
+				00F17DCA2C0435B100CAC195 /* MMLcDegree.m */,
+				00FD5E2E2C053D300045163A /* MMLcMomentAbout.h */,
+				00FD5E2F2C053D300045163A /* MMLcMomentAbout.m */,
+				00FD5E322C053D510045163A /* MMLcLogBase.h */,
+				00FD5E332C053D510045163A /* MMLcLogBase.m */,
+				00FD5E3E2C053E0A0045163A /* MMLcOtherwise.h */,
+				00FD5E3F2C053E0A0045163A /* MMLcOtherwise.m */,
+				00FD5E3A2C053D9B0045163A /* MMLcPiece.h */,
+				00FD5E3B2C053D9B0045163A /* MMLcPiece.m */,
+				00FD5E362C053D7C0045163A /* MMLcPiecewise.h */,
+				00FD5E372C053D7C0045163A /* MMLcPiecewise.m */,
+				00FD5E462C0544F70045163A /* MMLcInterval.h */,
+				00FD5E472C0544F70045163A /* MMLcInterval.m */,
+				00FD5E4A2C054A1E0045163A /* MMLcUnaryFunctional.h */,
+				00FD5E4B2C054A1E0045163A /* MMLcUnaryFunctional.m */,
+				00FD5E6E2C054BB00045163A /* MMLcLambda.h */,
+				00FD5E6F2C054BB00045163A /* MMLcLambda.m */,
+				00FD5E722C05533D0045163A /* MMLcCompose.h */,
+				00FD5E732C05533D0045163A /* MMLcCompose.m */,
+				00FD5E762C05A3570045163A /* MMLcBinaryArith.h */,
+				00FD5E772C05A3570045163A /* MMLcBinaryArith.m */,
+				00FD5E822C05A6F80045163A /* MMLcUnaryArith.h */,
+				00FD5E832C05A6F80045163A /* MMLcUnaryArith.m */,
+				00FD5E862C05A82E0045163A /* MMLcNaryMinMax.h */,
+				00FD5E872C05A82E0045163A /* MMLcNaryMinMax.m */,
+				00FD5E8A2C05A9440045163A /* MMLcNaryArith.h */,
+				00FD5E8B2C05A9440045163A /* MMLcNaryArith.m */,
+				00FD5E8E2C05A9C90045163A /* MMLcNaryLogical.h */,
+				00FD5E8F2C05A9C90045163A /* MMLcNaryLogical.m */,
+				00FD5E922C05AB820045163A /* MMLcNot.h */,
+				00FD5E932C05AB820045163A /* MMLcNot.m */,
+				00FD5E962C05ABAA0045163A /* MMLcBinaryLogical.h */,
+				00FD5E972C05ABAA0045163A /* MMLcBinaryLogical.m */,
+				00FD5E9A2C05AE1C0045163A /* MMLcQuantifier.h */,
+				00FD5E9B2C05AE1C0045163A /* MMLcQuantifier.m */,
+				00FD5E9E2C05AE980045163A /* MMLcNaryRelation.h */,
+				00FD5E9F2C05AE980045163A /* MMLcNaryRelation.m */,
+				00FD5EA22C05AF320045163A /* MMLcBinaryRelation.h */,
+				00FD5EA32C05AF320045163A /* MMLcBinaryRelation.m */,
+				00FD5EA62C05B0C60045163A /* MMLcNotEquals.h */,
+				00FD5EA72C05B0C60045163A /* MMLcNotEquals.m */,
+				00FD5EAA2C05B0D00045163A /* MMLcApprox.h */,
+				00FD5EAB2C05B0D00045163A /* MMLcApprox.m */,
+				00FD5EAE2C05B0DC0045163A /* MMLcFactorOf.h */,
+				00FD5EAF2C05B0DC0045163A /* MMLcFactorOf.m */,
+				00FD5EB22C05B0E40045163A /* MMLcTendsTo.h */,
+				00FD5EB32C05B0E40045163A /* MMLcTendsTo.m */,
+				00FD5EB62C05B1870045163A /* MMLcIntegral.h */,
+				00FD5EB72C05B1870045163A /* MMLcIntegral.m */,
+				00FD5EBA2C05B3BD0045163A /* MMLcDifferential.h */,
+				00FD5EBB2C05B3BD0045163A /* MMLcDifferential.m */,
+				00FD5EBE2C05B3D10045163A /* MMLcPartialDifferential.h */,
+				00FD5EBF2C05B3D10045163A /* MMLcPartialDifferential.m */,
+				00FD5EC22C05B4020045163A /* MMLcUnaryVec.h */,
+				00FD5EC32C05B4020045163A /* MMLcUnaryVec.m */,
+				00C6886B2C06754900DCCAB7 /* MMLcSetListConstructor.h */,
+				00C6886C2C06754900DCCAB7 /* MMLcSetListConstructor.m */,
+				00C6886F2C06755D00DCCAB7 /* MMLcSet.h */,
+				00C688702C06755D00DCCAB7 /* MMLcSet.m */,
+				0041150A2BF347D8008048CC /* MMLcList.h */,
+				004115082BF347D8008048CC /* MMLcList.m */,
+				00C688732C06778E00DCCAB7 /* MMLcNarySet.h */,
+				00C688742C06778E00DCCAB7 /* MMLcNarySet.m */,
+				00C688772C0677DF00DCCAB7 /* MMLcBinarySet.h */,
+				00C688782C0677DF00DCCAB7 /* MMLcBinarySet.m */,
+				00C6887B2C067DFD00DCCAB7 /* MMLcNarySetRelation.h */,
+				00C6887C2C067DFD00DCCAB7 /* MMLcNarySetRelation.m */,
+				00C6887F2C067E5500DCCAB7 /* MMLcCard.h */,
+				00C688802C067E5500DCCAB7 /* MMLcCard.m */,
+				00C688832C067E5E00DCCAB7 /* MMLcSum.h */,
+				00C688842C067E5E00DCCAB7 /* MMLcSum.m */,
+				00C688872C067E6600DCCAB7 /* MMLcProduct.h */,
+				00C688882C067E6600DCCAB7 /* MMLcProduct.m */,
+				00C6888B2C067E7000DCCAB7 /* MMLcLimit.h */,
+				00C6888C2C067E7000DCCAB7 /* MMLcLimit.m */,
+				00C6888F2C067E8900DCCAB7 /* MMLcUnaryElementary.h */,
+				00C688902C067E8900DCCAB7 /* MMLcUnaryElementary.m */,
+				00C688932C067F4900DCCAB7 /* MMLcNaryStats.h */,
+				00C688942C067F4900DCCAB7 /* MMLcNaryStats.m */,
+				00C688972C067FF600DCCAB7 /* MMLcNaryConstructor.h */,
+				00C688982C067FF600DCCAB7 /* MMLcNaryConstructor.m */,
+				00C6889B2C0680E000DCCAB7 /* MMLcUnaryLinearAlgebra.h */,
+				00C6889C2C0680E000DCCAB7 /* MMLcUnaryLinearAlgebra.m */,
+				00C6889F2C06814400DCCAB7 /* MMLcSelector.h */,
+				00C688A02C06814400DCCAB7 /* MMLcSelector.m */,
+				00C688A32C06815F00DCCAB7 /* MMLcBinaryLinearAlgebra.h */,
+				00C688A42C06815F00DCCAB7 /* MMLcBinaryLinearAlgebra.m */,
+				00C688A72C0681B100DCCAB7 /* MMLcConstantSet.h */,
+				00C688A82C0681B100DCCAB7 /* MMLcConstantSet.m */,
+				00C688AB2C06823300DCCAB7 /* MMLcConstantArith.h */,
+				00C688AC2C06823300DCCAB7 /* MMLcConstantArith.m */,
+			);
+			name = Full;
+			sourceTree = "<group>";
+		};
+		0059B3092B2AC93F005BC52F = {
+			isa = PBXGroup;
+			children = (
+				0059B3142B2AC93F005BC52F /* MathMLParser */,
+				0059B3132B2AC93F005BC52F /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		0059B3132B2AC93F005BC52F /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				0059B3122B2AC93F005BC52F /* libMathMLParser.a */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		0059B3142B2AC93F005BC52F /* MathMLParser */ = {
+			isa = PBXGroup;
+			children = (
+				0094E79D2BFDD43D00581900 /* README.md */,
+				0059B31E2B2AC960005BC52F /* MathML Notes.md */,
+				00F17DC82C04175300CAC195 /* MMLUniversal.h */,
+				00BF4B672BE0530F00E3742B /* MMLHelper.h */,
+				00BF4B682BE0530F00E3742B /* MMLHelper.m */,
+				00AB3FE72BE3746C0071EBEC /* Presentation Nodes */,
+				00E01E522BD747E700015E0C /* Common Nodes */,
+				006C78282B2EFF6F00456085 /* Content Nodes */,
+				0059B3342B2AC99E005BC52F /* Version 2 */,
+				0059B3332B2AC984005BC52F /* Version 3 */,
+				0094E7A22BFDDEA400581900 /* Version 4 */,
+			);
+			path = MathMLParser;
+			sourceTree = "<group>";
+		};
+		0059B3332B2AC984005BC52F /* Version 3 */ = {
+			isa = PBXGroup;
+			children = (
+				0094E79B2BFDD40000581900 /* Docs */,
+				00AAD2662BD7A9A400F3D12F /* NSValue+MML3Common.h */,
+				00AAD2672BD7A9A400F3D12F /* NSValue+MML3Common.m */,
+				00AB3FE82BE377830071EBEC /* NSValue+MML3Presentation.h */,
+				00AB3FE92BE377830071EBEC /* NSValue+MML3Presentation.m */,
+				0059B3282B2AC960005BC52F /* MML3Parser.h */,
+				0059B3222B2AC960005BC52F /* MML3Parser.m */,
+				006C78232B2EF3A800456085 /* Element Names */,
+			);
+			path = "Version 3";
+			sourceTree = "<group>";
+		};
+		0059B3342B2AC99E005BC52F /* Version 2 */ = {
+			isa = PBXGroup;
+			children = (
+				0094E79C2BFDD41900581900 /* Docs */,
+				00FD5E422C0542840045163A /* MMLcDeclare.h */,
+				00FD5E432C0542840045163A /* MMLcDeclare.m */,
+			);
+			path = "Version 2";
+			sourceTree = "<group>";
+		};
+		006C78232B2EF3A800456085 /* Element Names */ = {
+			isa = PBXGroup;
+			children = (
+				0059B3232B2AC960005BC52F /* MML3NodeNamesCommon.h */,
+				0059B3242B2AC960005BC52F /* MML3NodeNamesContent.h */,
+				0059B3252B2AC960005BC52F /* MML3NodeNamesPresentation.h */,
+				0059B3292B2AC960005BC52F /* MML3ContentBrailleTranslator.h */,
+				0059B32A2B2AC960005BC52F /* MML3NodeNamesContentStrict.h */,
+				00AAD2552BD79E4000F3D12F /* MML3Regexes.h */,
+			);
+			name = "Element Names";
+			sourceTree = "<group>";
+		};
+		006C78282B2EFF6F00456085 /* Content Nodes */ = {
+			isa = PBXGroup;
+			children = (
+				004FE5352B2F0DA400AC6395 /* ContentNodeNotes.md */,
+				0094E79E2BFDDC2F00581900 /* MMLContentNode.h */,
+				0094E79F2BFDDC2F00581900 /* MMLContentNode.m */,
+				0044A1072B53B94D002DC587 /* Strict */,
+				004FE5362B2F0E9E00AC6395 /* Full */,
+			);
+			path = "Content Nodes";
+			sourceTree = "<group>";
+		};
+		0094E79B2BFDD40000581900 /* Docs */ = {
+			isa = PBXGroup;
+			children = (
+				0094E79A2BFDD3BC00581900 /* Parsing MathML.mht */,
+				0059B3262B2AC960005BC52F /* mathml3.dtd */,
+			);
+			name = Docs;
+			sourceTree = "<group>";
+		};
+		0094E79C2BFDD41900581900 /* Docs */ = {
+			isa = PBXGroup;
+			children = (
+				0059B3202B2AC960005BC52F /* mathml2.dtd */,
+			);
+			path = Docs;
+			sourceTree = "<group>";
+		};
+		0094E7A22BFDDEA400581900 /* Version 4 */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			path = "Version 4";
+			sourceTree = "<group>";
+		};
+		00AB3FE72BE3746C0071EBEC /* Presentation Nodes */ = {
+			isa = PBXGroup;
+			children = (
+				00A55AF92BE57C6400D6E935 /* MMLPresentationNode.h */,
+				00A55AFA2BE57C6400D6E935 /* MMLPresentationNode.m */,
+				00AB3FE32BE374650071EBEC /* MMLpToken.h */,
+				00AB3FE42BE374650071EBEC /* MMLpToken.m */,
+				00AB3FEC2BE393140071EBEC /* MMLpIdentifier.h */,
+				00AB3FED2BE393140071EBEC /* MMLpIdentifier.m */,
+				00AB3FF02BE393570071EBEC /* MMLpNumber.h */,
+				00AB3FF12BE393570071EBEC /* MMLpNumber.m */,
+				00AB3FF42BE3937D0071EBEC /* MMLpOperator.h */,
+				00AB3FF52BE3937D0071EBEC /* MMLpOperator.m */,
+				00044A9A2BE4D5C300D59A79 /* MMLpText.h */,
+				00044A9B2BE4D5C300D59A79 /* MMLpText.m */,
+				00044A9E2BE4D5F400D59A79 /* MMLpSpace.h */,
+				00044A9F2BE4D5F400D59A79 /* MMLpSpace.m */,
+				00044AA22BE4D6CF00D59A79 /* MMLpString.h */,
+				00044AA32BE4D6CF00D59A79 /* MMLpString.m */,
+				00044AA62BE4D73600D59A79 /* MMLpGlyph.h */,
+				00044AA72BE4D73600D59A79 /* MMLpGlyph.m */,
+				00A55AED2BE577E800D6E935 /* MMLpSLine.h */,
+				00A55AEE2BE577E800D6E935 /* MMLpSLine.m */,
+				00A55AF12BE57BF500D6E935 /* MMLpNone.h */,
+				00A55AF22BE57BF500D6E935 /* MMLpNone.m */,
+				00A55AF52BE57C1900D6E935 /* MMLpPrescripts.h */,
+				00A55AF62BE57C1900D6E935 /* MMLpPrescripts.m */,
+				0022C58C2BE57E2D00E8A315 /* MMLpAlignMark.h */,
+				0022C58D2BE57E2D00E8A315 /* MMLpAlignMark.m */,
+				0022C5902BE58AE100E8A315 /* MMLpAlignGroup.h */,
+				0022C5912BE58AE100E8A315 /* MMLpAlignGroup.m */,
+				0022C5942BE58C4900E8A315 /* MMLpRow.h */,
+				0022C5952BE58C4900E8A315 /* MMLpRow.m */,
+				00950C9F2BE58DF3009ACCC2 /* MMLpFrac.h */,
+				00950CA02BE58DF3009ACCC2 /* MMLpFrac.m */,
+				004114F82BF34196008048CC /* MMLpRoot.h */,
+				004114FD2BF34196008048CC /* MMLpRoot.m */,
+				004114FB2BF34196008048CC /* MMLpSqrt.h */,
+				004114F92BF34196008048CC /* MMLpSqrt.m */,
+				004114FA2BF34196008048CC /* MMLpStyle.h */,
+				004114FC2BF34196008048CC /* MMLpStyle.m */,
+				004115142BF34874008048CC /* MMLpError.h */,
+				004115152BF34874008048CC /* MMLpError.m */,
+				004115182BF348F9008048CC /* MMLpPadded.h */,
+				004115192BF348F9008048CC /* MMLpPadded.m */,
+				00F633CB2BFAD6A700A4F7B3 /* MMLpPhantom.h */,
+				00F633CC2BFAD6A700A4F7B3 /* MMLpPhantom.m */,
+				00F633CF2BFAD6FE00A4F7B3 /* MMLpFenced.h */,
+				00F633D02BFAD6FE00A4F7B3 /* MMLpFenced.m */,
+				00F633D82BFB351100A4F7B3 /* MMLpEnclose.h */,
+				00F633D92BFB351100A4F7B3 /* MMLpEnclose.m */,
+				0066BAFF2BFC01E900BB58AD /* MMLpSub.h */,
+				0066BB002BFC01E900BB58AD /* MMLpSub.m */,
+				0066BB032BFC02CE00BB58AD /* MMLpSup.h */,
+				0066BB042BFC02CE00BB58AD /* MMLpSup.m */,
+				0066BB072BFC0F4200BB58AD /* MMLpSubSup.h */,
+				0066BB082BFC0F4200BB58AD /* MMLpSubSup.m */,
+				0066BB0B2BFC102700BB58AD /* MMLpUnder.h */,
+				0066BB0C2BFC102700BB58AD /* MMLpUnder.m */,
+				002E5E362BFC142A0066131D /* MMLpOver.h */,
+				002E5E372BFC142A0066131D /* MMLpOver.m */,
+				002E5E3A2BFC77B90066131D /* MMLpUnderOver.h */,
+				002E5E3B2BFC77B90066131D /* MMLpUnderOver.m */,
+				002E5E3E2BFC79330066131D /* MMLpMultiscripts.h */,
+				002E5E3F2BFC79330066131D /* MMLpMultiscripts.m */,
+				002E5E422BFC83550066131D /* MMLpTable.h */,
+				002E5E432BFC83550066131D /* MMLpTable.m */,
+				00AFCD6E2BFD510700EA0038 /* MMLpTableRow.h */,
+				00AFCD6F2BFD510700EA0038 /* MMLpTableRow.m */,
+				00AFCD6A2BFD50E900EA0038 /* MMLpLabeledTableRow.h */,
+				00AFCD6B2BFD50E900EA0038 /* MMLpLabeledTableRow.m */,
+				00AFCD722BFD555A00EA0038 /* MMLpTableData.h */,
+				00AFCD732BFD555A00EA0038 /* MMLpTableData.m */,
+				00AFCD762BFD5B4600EA0038 /* MMLpStack.h */,
+				00AFCD772BFD5B4600EA0038 /* MMLpStack.m */,
+				00AFCD7A2BFDC3C300EA0038 /* MMLpLongDiv.h */,
+				00AFCD7B2BFDC3C300EA0038 /* MMLpLongDiv.m */,
+				00AFCD7E2BFDC6B100EA0038 /* MMLpStackGroup.h */,
+				00AFCD7F2BFDC6B100EA0038 /* MMLpStackGroup.m */,
+				00AFCD822BFDC7C500EA0038 /* MMLpStackRow.h */,
+				00AFCD832BFDC7C500EA0038 /* MMLpStackRow.m */,
+				00AFCD8A2BFDC81D00EA0038 /* MMLpStackCarry.h */,
+				00AFCD8B2BFDC81D00EA0038 /* MMLpStackCarry.m */,
+				00AFCD862BFDC80C00EA0038 /* MMLpStackCarries.h */,
+				00AFCD872BFDC80C00EA0038 /* MMLpStackCarries.m */,
+				00AFCD8E2BFDC82500EA0038 /* MMLpAction.h */,
+				00AFCD8F2BFDC82500EA0038 /* MMLpAction.m */,
+			);
+			path = "Presentation Nodes";
+			sourceTree = "<group>";
+		};
+		00E01E522BD747E700015E0C /* Common Nodes */ = {
+			isa = PBXGroup;
+			children = (
+				00BF4B6B2BE0C73600E3742B /* MMLNodeCommonMethods.h */,
+				006C78362B2F055500456085 /* MMLNode.h */,
+				006C78372B2F055500456085 /* MMLNode.m */,
+				00E01E532BD747FE00015E0C /* MMLMathNode.h */,
+				00E01E542BD747FE00015E0C /* MMLMathNode.m */,
+				00E8F35A2C007FF0007455B1 /* MMLAnnotationNode.h */,
+				00E8F35B2C007FF0007455B1 /* MMLAnnotationNode.m */,
+				00AAD25E2BD7A18700F3D12F /* MMLAnnotation.h */,
+				00AAD25F2BD7A18700F3D12F /* MMLAnnotation.m */,
+				00AAD25A2BD79F7000F3D12F /* MMLAnnotationXML.h */,
+				00AAD25B2BD79F7000F3D12F /* MMLAnnotationXML.m */,
+				00AAD2562BD79EEE00F3D12F /* MMLSemantics.h */,
+				00AAD2572BD79EEE00F3D12F /* MMLSemantics.m */,
+			);
+			path = "Common Nodes";
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXHeadersBuildPhase section */
+		0059B30E2B2AC93F005BC52F /* Headers */ = {
+			isa = PBXHeadersBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				0059B3312B2AC960005BC52F /* MML3ContentBrailleTranslator.h in Headers */,
+				00BF4B692BE0530F00E3742B /* MMLHelper.h in Headers */,
+				00AFCD7C2BFDC3C300EA0038 /* MMLpLongDiv.h in Headers */,
+				00C688952C067F4900DCCAB7 /* MMLcNaryStats.h in Headers */,
+				00FD5EB82C05B1870045163A /* MMLcIntegral.h in Headers */,
+				00FD5E982C05ABAA0045163A /* MMLcBinaryLogical.h in Headers */,
+				00044AA82BE4D73600D59A79 /* MMLpGlyph.h in Headers */,
+				00044AA02BE4D5F400D59A79 /* MMLpSpace.h in Headers */,
+				00AB3FE52BE374650071EBEC /* MMLpToken.h in Headers */,
+				0059B3302B2AC960005BC52F /* MML3Parser.h in Headers */,
+				002E5E442BFC83550066131D /* MMLpTable.h in Headers */,
+				00F633D12BFAD6FE00A4F7B3 /* MMLpFenced.h in Headers */,
+				00FD5EA82C05B0C60045163A /* MMLcNotEquals.h in Headers */,
+				00FD5E842C05A6F80045163A /* MMLcUnaryArith.h in Headers */,
+				0066BB012BFC01E900BB58AD /* MMLpSub.h in Headers */,
+				00044A9C2BE4D5C300D59A79 /* MMLpText.h in Headers */,
+				00FD5EBC2C05B3BD0045163A /* MMLcDifferential.h in Headers */,
+				00FD5E302C053D300045163A /* MMLcMomentAbout.h in Headers */,
+				00F633CD2BFAD6A700A4F7B3 /* MMLpPhantom.h in Headers */,
+				00AAD2582BD79EEE00F3D12F /* MMLSemantics.h in Headers */,
+				00AB3FF22BE393570071EBEC /* MMLpNumber.h in Headers */,
+				00FD5EAC2C05B0D00045163A /* MMLcApprox.h in Headers */,
+				00FD5E482C0544F70045163A /* MMLcInterval.h in Headers */,
+				0066BB0D2BFC102700BB58AD /* MMLpUnder.h in Headers */,
+				00FD5E702C054BB00045163A /* MMLcLambda.h in Headers */,
+				00FD5EC02C05B3D10045163A /* MMLcPartialDifferential.h in Headers */,
+				00A55AF32BE57BF500D6E935 /* MMLpNone.h in Headers */,
+				00C6889D2C0680E000DCCAB7 /* MMLcUnaryLinearAlgebra.h in Headers */,
+				00FD5EA42C05AF320045163A /* MMLcBinaryRelation.h in Headers */,
+				00AFCD882BFDC80C00EA0038 /* MMLpStackCarries.h in Headers */,
+				00AFCD902BFDC82500EA0038 /* MMLpAction.h in Headers */,
+				00C688912C067E8900DCCAB7 /* MMLcUnaryElementary.h in Headers */,
+				00FD5E782C05A3570045163A /* MMLcBinaryArith.h in Headers */,
+				0059B3322B2AC960005BC52F /* MML3NodeNamesContentStrict.h in Headers */,
+				0022C5922BE58AE100E8A315 /* MMLpAlignGroup.h in Headers */,
+				00C688A92C0681B100DCCAB7 /* MMLcConstantSet.h in Headers */,
+				00C6887D2C067DFD00DCCAB7 /* MMLcNarySetRelation.h in Headers */,
+				00AFCD702BFD510700EA0038 /* MMLpTableRow.h in Headers */,
+				00FD5E9C2C05AE1C0045163A /* MMLcQuantifier.h in Headers */,
+				00FD5E742C05533D0045163A /* MMLcCompose.h in Headers */,
+				0066BB092BFC0F4200BB58AD /* MMLpSubSup.h in Headers */,
+				002E5E382BFC142A0066131D /* MMLpOver.h in Headers */,
+				00AB3FEE2BE393140071EBEC /* MMLpIdentifier.h in Headers */,
+				0041150F2BF347D8008048CC /* MMLcSymbol.h in Headers */,
+				0044A0FD2B53AF30002DC587 /* MMLcBind.h in Headers */,
+				00AFCD8C2BFDC81D00EA0038 /* MMLpStackCarry.h in Headers */,
+				004FE52F2B2F0C7500AC6395 /* MMLcBytes.h in Headers */,
+				00C688A12C06814400DCCAB7 /* MMLcSelector.h in Headers */,
+				00AFCD802BFDC6B100EA0038 /* MMLpStackGroup.h in Headers */,
+				00C688A52C06815F00DCCAB7 /* MMLcBinaryLinearAlgebra.h in Headers */,
+				002E5E3C2BFC77B90066131D /* MMLpUnderOver.h in Headers */,
+				004115162BF34874008048CC /* MMLpError.h in Headers */,
+				00AFCD842BFDC7C500EA0038 /* MMLpStackRow.h in Headers */,
+				004114FE2BF34196008048CC /* MMLpRoot.h in Headers */,
+				00AFCD6C2BFD50E900EA0038 /* MMLpLabeledTableRow.h in Headers */,
+				00FD5E282C0513760045163A /* MMLcUpLimit.h in Headers */,
+				00A55AFB2BE57C6400D6E935 /* MMLPresentationNode.h in Headers */,
+				0022C58E2BE57E2D00E8A315 /* MMLpAlignMark.h in Headers */,
+				00FD5E2C2C0513820045163A /* MMLcLowLimit.h in Headers */,
+				00C688752C06778E00DCCAB7 /* MMLcNarySet.h in Headers */,
+				006C78342B2F04AD00456085 /* MMLcIdentifier.h in Headers */,
+				00C688892C067E6600DCCAB7 /* MMLcProduct.h in Headers */,
+				00A55AEF2BE577E800D6E935 /* MMLpSLine.h in Headers */,
+				006C783C2B2F08E400456085 /* MMLcError.h in Headers */,
+				0059B32C2B2AC960005BC52F /* MML3NodeNamesCommon.h in Headers */,
+				006C782F2B2F02E900456085 /* MMLcNumber.h in Headers */,
+				00A55AF72BE57C1900D6E935 /* MMLpPrescripts.h in Headers */,
+				00E8F35C2C007FF0007455B1 /* MMLAnnotationNode.h in Headers */,
+				00FD5E402C053E0A0045163A /* MMLcOtherwise.h in Headers */,
+				00AFCD742BFD555A00EA0038 /* MMLpTableData.h in Headers */,
+				00C6886D2C06754900DCCAB7 /* MMLcSetListConstructor.h in Headers */,
+				00FD5E3C2C053D9B0045163A /* MMLcPiece.h in Headers */,
+				00AAD25C2BD79F7000F3D12F /* MMLAnnotationXML.h in Headers */,
+				00AB3FF62BE3937D0071EBEC /* MMLpOperator.h in Headers */,
+				00FD5E902C05A9C90045163A /* MMLcNaryLogical.h in Headers */,
+				00BF4B6C2BE0C73600E3742B /* MMLNodeCommonMethods.h in Headers */,
+				00C688AD2C06823300DCCAB7 /* MMLcConstantArith.h in Headers */,
+				00AAD2682BD7A9A400F3D12F /* NSValue+MML3Common.h in Headers */,
+				00AB3FEA2BE377830071EBEC /* NSValue+MML3Presentation.h in Headers */,
+				00AFCD782BFD5B4600EA0038 /* MMLpStack.h in Headers */,
+				00C6888D2C067E7000DCCAB7 /* MMLcLimit.h in Headers */,
+				0041151A2BF348F9008048CC /* MMLpPadded.h in Headers */,
+				00950CA12BE58DF3009ACCC2 /* MMLpFrac.h in Headers */,
+				00E01E552BD747FE00015E0C /* MMLMathNode.h in Headers */,
+				00AAD2602BD7A18700F3D12F /* MMLAnnotation.h in Headers */,
+				006C78382B2F055500456085 /* MMLNode.h in Headers */,
+				004115122BF347D8008048CC /* MMLcList.h in Headers */,
+				0066BB052BFC02CE00BB58AD /* MMLpSup.h in Headers */,
+				00FD5EC42C05B4020045163A /* MMLcUnaryVec.h in Headers */,
+				00F633DA2BFB351100A4F7B3 /* MMLpEnclose.h in Headers */,
+				0022C5962BE58C4900E8A315 /* MMLpRow.h in Headers */,
+				00FD5E882C05A82E0045163A /* MMLcNaryMinMax.h in Headers */,
+				00FD5E942C05AB820045163A /* MMLcNot.h in Headers */,
+				00FD5E382C053D7C0045163A /* MMLcPiecewise.h in Headers */,
+				00C688792C0677DF00DCCAB7 /* MMLcBinarySet.h in Headers */,
+				0044A1052B53B7A9002DC587 /* MMLcShare.h in Headers */,
+				00C688812C067E5500DCCAB7 /* MMLcCard.h in Headers */,
+				00FD5EB42C05B0E40045163A /* MMLcTendsTo.h in Headers */,
+				002E5E402BFC79330066131D /* MMLpMultiscripts.h in Headers */,
+				00FD5EA02C05AE980045163A /* MMLcNaryRelation.h in Headers */,
+				0094E7A02BFDDC2F00581900 /* MMLContentNode.h in Headers */,
+				00FD5E202C0513220045163A /* MMLcDomApp.h in Headers */,
+				00FD5E8C2C05A9440045163A /* MMLcNaryArith.h in Headers */,
+				00C688992C067FF600DCCAB7 /* MMLcNaryConstructor.h in Headers */,
+				004FE5392B2F0EBE00AC6395 /* MMLcApply.h in Headers */,
+				00044AA42BE4D6CF00D59A79 /* MMLpString.h in Headers */,
+				0044A1012B53AF48002DC587 /* MMLcBindVar.h in Headers */,
+				00C688852C067E5F00DCCAB7 /* MMLcSum.h in Headers */,
+				004115002BF34196008048CC /* MMLpStyle.h in Headers */,
+				00FD5E442C0542840045163A /* MMLcDeclare.h in Headers */,
+				0059B32D2B2AC960005BC52F /* MML3NodeNamesContent.h in Headers */,
+				0059B32E2B2AC960005BC52F /* MML3NodeNamesPresentation.h in Headers */,
+				00C688712C06755D00DCCAB7 /* MMLcSet.h in Headers */,
+				00FD5E342C053D510045163A /* MMLcLogBase.h in Headers */,
+				004115012BF34196008048CC /* MMLpSqrt.h in Headers */,
+				00FD5EB02C05B0DC0045163A /* MMLcFactorOf.h in Headers */,
+				00FD5E242C0513690045163A /* MMLcCondition.h in Headers */,
+				00F17DCF2C0468AE00CAC195 /* MMLcString.h in Headers */,
+				00FD5E4C2C054A1E0045163A /* MMLcUnaryFunctional.h in Headers */,
+				00F17DCB2C0435B100CAC195 /* MMLcDegree.h in Headers */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXHeadersBuildPhase section */
+
+/* Begin PBXNativeTarget section */
+		0059B3112B2AC93F005BC52F /* MathMLParser */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 0059B31B2B2AC93F005BC52F /* Build configuration list for PBXNativeTarget "MathMLParser" */;
+			buildPhases = (
+				0059B30E2B2AC93F005BC52F /* Headers */,
+				0059B30F2B2AC93F005BC52F /* Sources */,
+				0059B3102B2AC93F005BC52F /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = MathMLParser;
+			productName = MathMLParser;
+			productReference = 0059B3122B2AC93F005BC52F /* libMathMLParser.a */;
+			productType = "com.apple.product-type.library.static";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		0059B30A2B2AC93F005BC52F /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastUpgradeCheck = 1500;
+				TargetAttributes = {
+					0059B3112B2AC93F005BC52F = {
+						CreatedOnToolsVersion = 15.0;
+					};
+				};
+			};
+			buildConfigurationList = 0059B30D2B2AC93F005BC52F /* Build configuration list for PBXProject "MathMLParser" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 0059B3092B2AC93F005BC52F;
+			productRefGroup = 0059B3132B2AC93F005BC52F /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				0059B3112B2AC93F005BC52F /* MathMLParser */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXSourcesBuildPhase section */
+		0059B30F2B2AC93F005BC52F /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				00C6888E2C067E7000DCCAB7 /* MMLcLimit.m in Sources */,
+				00C688822C067E5500DCCAB7 /* MMLcCard.m in Sources */,
+				00044AA92BE4D73600D59A79 /* MMLpGlyph.m in Sources */,
+				00FD5EA92C05B0C60045163A /* MMLcNotEquals.m in Sources */,
+				0022C5932BE58AE100E8A315 /* MMLpAlignGroup.m in Sources */,
+				0044A0FE2B53AF30002DC587 /* MMLcBind.m in Sources */,
+				002E5E412BFC79330066131D /* MMLpMultiscripts.m in Sources */,
+				00AB3FE62BE374650071EBEC /* MMLpToken.m in Sources */,
+				0094E7A12BFDDC2F00581900 /* MMLContentNode.m in Sources */,
+				00C688722C06755D00DCCAB7 /* MMLcSet.m in Sources */,
+				0066BB0E2BFC102700BB58AD /* MMLpUnder.m in Sources */,
+				00FD5E3D2C053D9B0045163A /* MMLcPiece.m in Sources */,
+				004FE5302B2F0C7500AC6395 /* MMLcBytes.m in Sources */,
+				00044AA12BE4D5F400D59A79 /* MMLpSpace.m in Sources */,
+				00C688A22C06814400DCCAB7 /* MMLcSelector.m in Sources */,
+				00BF4B6A2BE0530F00E3742B /* MMLHelper.m in Sources */,
+				0022C58F2BE57E2D00E8A315 /* MMLpAlignMark.m in Sources */,
+				00FD5E712C054BB00045163A /* MMLcLambda.m in Sources */,
+				002E5E392BFC142A0066131D /* MMLpOver.m in Sources */,
+				00AB3FF32BE393570071EBEC /* MMLpNumber.m in Sources */,
+				0066BB022BFC01E900BB58AD /* MMLpSub.m in Sources */,
+				00A55AF02BE577E800D6E935 /* MMLpSLine.m in Sources */,
+				00AFCD8D2BFDC81D00EA0038 /* MMLpStackCarry.m in Sources */,
+				00AAD2592BD79EEE00F3D12F /* MMLSemantics.m in Sources */,
+				00FD5E8D2C05A9440045163A /* MMLcNaryArith.m in Sources */,
+				00AFCD752BFD555A00EA0038 /* MMLpTableData.m in Sources */,
+				00FD5EAD2C05B0D00045163A /* MMLcApprox.m in Sources */,
+				00C688A62C06815F00DCCAB7 /* MMLcBinaryLinearAlgebra.m in Sources */,
+				00FD5E4D2C054A1E0045163A /* MMLcUnaryFunctional.m in Sources */,
+				00F17DCC2C0435B100CAC195 /* MMLcDegree.m in Sources */,
+				00AFCD812BFDC6B100EA0038 /* MMLpStackGroup.m in Sources */,
+				00AFCD7D2BFDC3C300EA0038 /* MMLpLongDiv.m in Sources */,
+				00044AA52BE4D6CF00D59A79 /* MMLpString.m in Sources */,
+				00C6887E2C067DFD00DCCAB7 /* MMLcNarySetRelation.m in Sources */,
+				00C688922C067E8900DCCAB7 /* MMLcUnaryElementary.m in Sources */,
+				00FD5E352C053D510045163A /* MMLcLogBase.m in Sources */,
+				004114FF2BF34196008048CC /* MMLpSqrt.m in Sources */,
+				00AAD2612BD7A18700F3D12F /* MMLAnnotation.m in Sources */,
+				0041151B2BF348F9008048CC /* MMLpPadded.m in Sources */,
+				00FD5E792C05A3570045163A /* MMLcBinaryArith.m in Sources */,
+				0022C5972BE58C4900E8A315 /* MMLpRow.m in Sources */,
+				00FD5E212C0513220045163A /* MMLcDomApp.m in Sources */,
+				00E8F35D2C007FF0007455B1 /* MMLAnnotationNode.m in Sources */,
+				00AFCD792BFD5B4600EA0038 /* MMLpStack.m in Sources */,
+				00044A9D2BE4D5C300D59A79 /* MMLpText.m in Sources */,
+				00AFCD912BFDC82500EA0038 /* MMLpAction.m in Sources */,
+				00FD5E452C0542840045163A /* MMLcDeclare.m in Sources */,
+				00FD5EBD2C05B3BD0045163A /* MMLcDifferential.m in Sources */,
+				002E5E452BFC83550066131D /* MMLpTable.m in Sources */,
+				00AFCD712BFD510700EA0038 /* MMLpTableRow.m in Sources */,
+				00AB3FEF2BE393140071EBEC /* MMLpIdentifier.m in Sources */,
+				00AB3FEB2BE377830071EBEC /* NSValue+MML3Presentation.m in Sources */,
+				00FD5E312C053D300045163A /* MMLcMomentAbout.m in Sources */,
+				00FD5E9D2C05AE1C0045163A /* MMLcQuantifier.m in Sources */,
+				00C688862C067E5F00DCCAB7 /* MMLcSum.m in Sources */,
+				00950CA22BE58DF3009ACCC2 /* MMLpFrac.m in Sources */,
+				00AB3FF72BE3937D0071EBEC /* MMLpOperator.m in Sources */,
+				00FD5E912C05A9C90045163A /* MMLcNaryLogical.m in Sources */,
+				004115032BF34196008048CC /* MMLpRoot.m in Sources */,
+				00FD5EB12C05B0DC0045163A /* MMLcFactorOf.m in Sources */,
+				00FD5E392C053D7C0045163A /* MMLcPiecewise.m in Sources */,
+				006C783D2B2F08E400456085 /* MMLcError.m in Sources */,
+				00C6888A2C067E6600DCCAB7 /* MMLcProduct.m in Sources */,
+				00F17DD02C0468AE00CAC195 /* MMLcString.m in Sources */,
+				004115022BF34196008048CC /* MMLpStyle.m in Sources */,
+				00FD5EB52C05B0E40045163A /* MMLcTendsTo.m in Sources */,
+				00C6889A2C067FF600DCCAB7 /* MMLcNaryConstructor.m in Sources */,
+				00F633DB2BFB351100A4F7B3 /* MMLpEnclose.m in Sources */,
+				00C688762C06778E00DCCAB7 /* MMLcNarySet.m in Sources */,
+				00AFCD892BFDC80C00EA0038 /* MMLpStackCarries.m in Sources */,
+				0044A1022B53AF48002DC587 /* MMLcBindVar.m in Sources */,
+				00FD5E992C05ABAA0045163A /* MMLcBinaryLogical.m in Sources */,
+				00AFCD6D2BFD50E900EA0038 /* MMLpLabeledTableRow.m in Sources */,
+				006C78302B2F02E900456085 /* MMLcNumber.m in Sources */,
+				004115172BF34874008048CC /* MMLpError.m in Sources */,
+				00C6886E2C06754A00DCCAB7 /* MMLcSetListConstructor.m in Sources */,
+				00FD5E292C0513760045163A /* MMLcUpLimit.m in Sources */,
+				004FE53A2B2F0EBE00AC6395 /* MMLcApply.m in Sources */,
+				0041150E2BF347D8008048CC /* MMLcSymbol.m in Sources */,
+				00AAD25D2BD79F7000F3D12F /* MMLAnnotationXML.m in Sources */,
+				00FD5E892C05A82E0045163A /* MMLcNaryMinMax.m in Sources */,
+				00AFCD852BFDC7C500EA0038 /* MMLpStackRow.m in Sources */,
+				00FD5E412C053E0A0045163A /* MMLcOtherwise.m in Sources */,
+				00FD5EB92C05B1870045163A /* MMLcIntegral.m in Sources */,
+				00FD5EC52C05B4020045163A /* MMLcUnaryVec.m in Sources */,
+				0044A1062B53B7A9002DC587 /* MMLcShare.m in Sources */,
+				0066BB062BFC02CE00BB58AD /* MMLpSup.m in Sources */,
+				00F633D22BFAD6FE00A4F7B3 /* MMLpFenced.m in Sources */,
+				00FD5E2D2C0513820045163A /* MMLcLowLimit.m in Sources */,
+				0059B32B2B2AC960005BC52F /* MML3Parser.m in Sources */,
+				00A55AFC2BE57C6400D6E935 /* MMLPresentationNode.m in Sources */,
+				0066BB0A2BFC0F4200BB58AD /* MMLpSubSup.m in Sources */,
+				00E01E562BD747FE00015E0C /* MMLMathNode.m in Sources */,
+				00FD5E852C05A6F80045163A /* MMLcUnaryArith.m in Sources */,
+				00FD5E252C0513690045163A /* MMLcCondition.m in Sources */,
+				00FD5E492C0544F70045163A /* MMLcInterval.m in Sources */,
+				00AAD2692BD7A9A400F3D12F /* NSValue+MML3Common.m in Sources */,
+				00A55AF82BE57C1900D6E935 /* MMLpPrescripts.m in Sources */,
+				004115102BF347D8008048CC /* MMLcList.m in Sources */,
+				00C688962C067F4900DCCAB7 /* MMLcNaryStats.m in Sources */,
+				00FD5E952C05AB820045163A /* MMLcNot.m in Sources */,
+				00FD5EC12C05B3D10045163A /* MMLcPartialDifferential.m in Sources */,
+				00C6889E2C0680E000DCCAB7 /* MMLcUnaryLinearAlgebra.m in Sources */,
+				00C688AE2C06823300DCCAB7 /* MMLcConstantArith.m in Sources */,
+				00C6887A2C0677DF00DCCAB7 /* MMLcBinarySet.m in Sources */,
+				006C78392B2F055500456085 /* MMLNode.m in Sources */,
+				00F633CE2BFAD6A700A4F7B3 /* MMLpPhantom.m in Sources */,
+				00FD5EA52C05AF320045163A /* MMLcBinaryRelation.m in Sources */,
+				00C688AA2C0681B100DCCAB7 /* MMLcConstantSet.m in Sources */,
+				006C78352B2F04AD00456085 /* MMLcIdentifier.m in Sources */,
+				002E5E3D2BFC77B90066131D /* MMLpUnderOver.m in Sources */,
+				00A55AF42BE57BF500D6E935 /* MMLpNone.m in Sources */,
+				00FD5EA12C05AE980045163A /* MMLcNaryRelation.m in Sources */,
+				00FD5E752C05533D0045163A /* MMLcCompose.m in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		0059B3192B2AC93F005BC52F /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+		0059B31A2B2AC93F005BC52F /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+		0059B31C2B2AC93F005BC52F /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				EXECUTABLE_PREFIX = lib;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+			};
+			name = Debug;
+		};
+		0059B31D2B2AC93F005BC52F /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				EXECUTABLE_PREFIX = lib;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		0059B30D2B2AC93F005BC52F /* Build configuration list for PBXProject "MathMLParser" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				0059B3192B2AC93F005BC52F /* Debug */,
+				0059B31A2B2AC93F005BC52F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		0059B31B2B2AC93F005BC52F /* Build configuration list for PBXNativeTarget "MathMLParser" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				0059B31C2B2AC93F005BC52F /* Debug */,
+				0059B31D2B2AC93F005BC52F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 0059B30A2B2AC93F005BC52F /* Project object */;
+}

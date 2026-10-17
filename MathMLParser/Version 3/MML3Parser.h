@@ -1,0 +1,64 @@
+//
+//  MML3Parser.h
+//  MathMLParser
+//
+//  Created by some pathetic loser on 6/14/23.
+//
+
+#import <Foundation/Foundation.h>
+#import "MML3NodeNamesContent.h"
+#import "MML3NodeNamesPresentation.h"
+#import "MMLUniversal.h"
+#import "MMLMathNode.h"
+
+@class MathMLParser;
+
+typedef NS_OPTIONS(NSUInteger, MML3ParsingOptions)
+{
+	MML3ParserIncludeAltText,
+	MML3ParserIncludeAltImages,
+	/// Ignore CSS directives during the parse.
+	MML3ParserIgnoreStyling,
+	/// If MML3ParserIncludeAltText is on, place the alt text at the end of the math. If off, defaults to start.
+	MML3ParserAltTextAtEnd
+};
+
+NS_ASSUME_NONNULL_BEGIN
+
+@interface MML3Parser : NSObject <NSXMLParserDelegate>
+
+@property (readonly) MML3ParsingOptions options;
+@property (readonly, nullable) NSURL *relativeLocation;
+
+/**
+ Creates a MathML3 parser.
+ 
+ @param opts Parsing options.
+ @param relLoc Relative location, useful for locating resources. Meant to be used in a package, where multiple files represent the xml data of interest and referenced resources.
+ */
+- (instancetype)initWithOptions:(MML3ParsingOptions)opts atLocation:(nullable NSURL *)relLoc;
+
+/**
+ Creates a MathML3 parser.
+ 
+ @param opts Parsing options.
+ @param relLoc Relative location, useful for locating resources. Meant to be used in a package, where multiple files represent the xml data of interest and referenced resources.
+ */
++ (instancetype)createWithOptions:(MML3ParsingOptions)opts atLocation:(nullable NSURL *)relLoc;
+
+/**
+ Starts a new parse of the MathML.
+ 
+ @param xmlData The MathML in question. Will be validated before parsing.
+ @param mode Wether to parse in Full or Strict mode.
+ @param err In the event of any error parsing immediately halts, and if nonnil the reason why is returned through this argument.
+ 
+ If all goes well you'll get a tree starting with `MMLMathNode` as the root; otherwise nil.
+ */
+- (nullable MMLMathNode *)parse:(NSData *)xmlData
+						   mode:(MMLParsingMode)mode
+						  error:( NSError * _Nullable *)err;
+
+@end
+
+NS_ASSUME_NONNULL_END
