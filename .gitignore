@@ -1,0 +1,14 @@
+.vscode/
+build/
+DerivedData/
+*.xcuserstate
+*.xccheckout
+*.moved-aside
+*.pbxuser
+!default.pbxuser
+**/xcuserdata/
+.DS_Store
+.Trashes
+._*
+.Spotlight-V100
+Thumbs.db
