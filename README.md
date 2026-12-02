@@ -12,6 +12,7 @@ I mean I'm not saying you couldn't but it doesn't seem like the right approach.
 
 ## How to use
 Using the library is easy:
+
 	1. Create a new instance of the parser for the version you need using `createWithOptions:atLocation:`.
 	2. Read your MathML data into an instance of `NSData`.
 	3. Call `parse:mode:error:`.
