@@ -6,11 +6,12 @@
 //
 
 #import "MMLPresentationNode.h"
+#import "MMLNodeCommonMethods.h"
 
-@interface MMLpRow : MMLPresentationNode
+@interface MMLpRow : MMLPresentationNode <MMLNodeCommonMethods>
 
-@property MMLpMathDirection dir;
-@property (strong, nullable) NSArray<__kindof MMLPresentationNode *> *expressions;
+@property (readonly) MMLpMathDirection dir;
+@property (strong, nonnull, readonly) NSArray<MMLNode *> *expressions;
 
 @end
 

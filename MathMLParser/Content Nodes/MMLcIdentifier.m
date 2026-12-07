@@ -28,12 +28,12 @@
 - (nullable instancetype)initWithExpressions:(nonnull NSArray<__kindof MMLNode *> *)exprs 
 							   andAttributes:(nonnull NSDictionary<NSString *,id> *)attrDict
 {
-	self = [super initWithCommonAttributes:attrDict];
+	self = [super initWithElementName:MMLcIdentifiertifierElementName contents:exprs attributes:attrDict];
 	
 	if(self)
 	{
-		[self setContent:exprs.firstObject];
-		[self setType:[attrDict objectForKey:MMLcTypeAttributeName]];
+		[self setContent:self.contents.firstObject];
+		[self setType:[self.explicitAttributes objectForKey:MMLcTypeAttributeName]];
 	}
 	
 	return self;

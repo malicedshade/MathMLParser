@@ -7,14 +7,14 @@
 
 #import "MMLcString.h"
 #import "MMLNode+Internal.h"
-
-@interface MMLcString()
-
-@property (readwrite) NSString *text;
-
-@end
+#import "MML3NodeNamesContentStrict.h"
 
 @implementation MMLcString
+
+- (NSString *)text
+{
+	return self.contents.firstObject;
+}
 
 + (nullable instancetype)createWithString:(NSString *)str
 {
@@ -23,14 +23,7 @@
 
 - (nullable instancetype)initWithString:(NSString *)str
 {
-	self = [super initWithCommonAttributes:nil];
-	
-	if(self)
-	{
-		[self setText:str];
-	}
-	
-	return self;
+	return [super initWithElementName:MMLcStringElementName contents:@[str] attributes:nil];
 }
 
 @end

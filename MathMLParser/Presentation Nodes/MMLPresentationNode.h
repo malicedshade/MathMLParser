@@ -12,7 +12,7 @@
 /// This is a root node to differentiate between presentation and content elements.
 @interface MMLPresentationNode : MMLNode
 
-@property (strong, nullable) NSColor *mathColor;
-@property (strong, nullable) NSColor *mathBackgroundColor;
+@property (strong, readonly, nullable) NSColor *mathColor;
+@property (strong, readonly, nullable) NSColor *mathBackgroundColor;
 
 @end

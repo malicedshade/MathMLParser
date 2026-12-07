@@ -19,11 +19,25 @@
 - (instancetype)init NS_UNAVAILABLE;
 + (instancetype)new NS_UNAVAILABLE;
 
-@property (strong, nullable) NSString *ID;
-@property (strong, nullable) NSString *xref;
-@property (strong, nullable) NSString *xmlClass;
-@property (strong, nullable) NSString *style;
-@property (strong, nullable) NSURL    *href;
-@property (strong, nullable) NSString *namespaceURI;
+@property (copy, readonly, nonnull) NSString *localName;
+@property (copy, readonly, nullable) NSString *namespaceURI;
+
+/// Explicitly supplied attributes. An omitted key remains absent.
+/// Values must be copyable, or arrays or dictionaries of copyable values.
+@property (copy, readonly, nonnull) NSDictionary<NSString *, id> *explicitAttributes;
+
+/// An ordered sequence whose entries are NSString text or MMLNode elements.
+@property (copy, readonly, nonnull) NSArray *contents;
+
+@property (strong, readonly, nullable) NSString *ID;
+@property (strong, readonly, nullable) NSString *xref;
+@property (strong, readonly, nullable) NSString *xmlClass;
+@property (strong, readonly, nullable) NSString *style;
+@property (strong, readonly, nullable) NSURL    *href;
+
+/// NOTE: The index is in contents, including any preceding text entries.
+/// Returns nil for an invalid index, a text slot, or a replacement the parent cannot accept.
+- (nullable instancetype)nodeByReplacingChildAtIndex:(NSUInteger)index
+										   withNode:(nonnull MMLNode *)node;
 
 @end

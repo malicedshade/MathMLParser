@@ -7,6 +7,7 @@
 
 #import "MMLSemantics.h"
 #import "MMLNode+Internal.h"
+#import "MML3NodeNamesCommon.h"
 
 @interface MMLSemantics()
 
@@ -14,7 +15,6 @@
 @property (readwrite) NSString *cd;
 @property (readwrite) NSStringEncoding encoding;
 @property (readwrite) NSURL *definitionURL;
-@property (readwrite) NSArray<__typeof(MMLNode *)> *expressions;
 @property (readwrite) NSArray *annotations;
 
 @end
@@ -31,15 +31,7 @@
 - (instancetype)initWithExpressions:(NSArray<MMLNode *> *)exprs
 					  andAttributes:(NSDictionary<NSString *, id> *)attrDict
 {
-	self = [super initWithCommonAttributes:attrDict];
-	
-	if(self)
-	{
-		[self setExpressions:exprs];
-		
-	}
-	
-	return self;
+	return [super initWithElementName:MMLSemanticsElementName contents:exprs attributes:attrDict];
 }
 
 @end

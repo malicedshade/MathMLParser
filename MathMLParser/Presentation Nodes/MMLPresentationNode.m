@@ -9,4 +9,16 @@
 
 @implementation MMLPresentationNode
 
+- (NSColor *)mathColor
+{
+	id color = self.explicitAttributes[MMLColorAttributeName];
+	return [color isKindOfClass:NSColor.class] ? color : nil;
+}
+
+- (NSColor *)mathBackgroundColor
+{
+	id color = self.explicitAttributes[MMLBackgroundColorAttributeName];
+	return [color isKindOfClass:NSColor.class] ? color : nil;
+}
+
 @end

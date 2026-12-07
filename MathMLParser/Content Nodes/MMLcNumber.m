@@ -7,6 +7,7 @@
 
 #import "MMLcNumber.h"
 #import "MMLNode+Internal.h"
+#import "MML3NodeNamesContentStrict.h"
 
 @interface MMLcNumber()
 
@@ -28,13 +29,13 @@
 - (nullable instancetype)initWithExpressions:(nonnull NSArray<__kindof MMLNode *> *)exprs 
 							   andAttributes:(nonnull NSDictionary<NSString *,id> *)attrDict
 { 
-	self = [super initWithCommonAttributes:attrDict];
+	self = [super initWithElementName:MMLcNumberberElementName contents:exprs attributes:attrDict];
 	
 	if(self)
 	{
-		[self setContent:exprs.firstObject];
-		[self setType:[attrDict objectForKey:MMLcTypeAttributeName]];
-		[self setBase:[[attrDict objectForKey:MMLBaseAttributeName] unsignedIntegerValue]];
+		[self setContent:self.contents.firstObject];
+		[self setType:[self.explicitAttributes objectForKey:MMLcTypeAttributeName]];
+		[self setBase:[[self.explicitAttributes objectForKey:MMLBaseAttributeName] unsignedIntegerValue]];
 	}
 	
 	return self;

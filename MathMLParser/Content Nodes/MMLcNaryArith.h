@@ -20,5 +20,7 @@ typedef NS_ENUM(NSUInteger, MMLNaryArithType) {
 
 - (nullable instancetype)initWithType:(MMLNaryArithType)type;
 + (nullable instancetype)createWithType:(MMLNaryArithType)type;
+- (nullable instancetype)initWithType:(MMLNaryArithType)type
+					   andAttributes:(nonnull NSDictionary<NSString *, id> *)attributes;
 
 @end

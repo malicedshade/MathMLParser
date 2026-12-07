@@ -22,30 +22,35 @@
 @property (readwrite) NSString *altText;
 @property (readwrite) NSURL *cdGroup;
 
-@property (readwrite) NSArray<__typeof(MMLNode *)> *expressions;
 
 @end
 
 @implementation MMLMathNode
 
+- (NSArray<MMLNode *> *)expressions
+{
+	return self.contents;
+}
+
 - (instancetype)initWithExpressions:(nonnull NSArray<MMLNode *> *)exprs
 					  andAttributes:(NSDictionary<NSString *,id> *)attrDict
 {
-	self = [super initWithCommonAttributes:attrDict];
+	if (!MMLContentsAreMathExpressions(exprs))
+		return nil;
+
+	self = [super initWithElementName:MMLMathElementName contents:exprs attributes:attrDict];
 	
 	if(self)
 	{
-		[self setExpressions:exprs];
-		
-		NSString *displayAttr = [attrDict objectForKey:MMLDisplayAttributeName];
-		NSNumber *lengthAttr = [attrDict objectForKey:MMLLengthAttributeName];
-		NSValue *overflowAttr = [attrDict objectForKey:MMLOverflowAttributeName];
-		NSURL *altImgAttr = [attrDict objectForKey:MMLAltImageAttributeName];
-		NSNumber *altImgWidthAttr = [attrDict objectForKey:MMLAltImageWidthAttributeName];
-		NSNumber *altImgHeightAttr = [attrDict objectForKey:MMLAltImageHeightAttributeName];
-		id altImgAlignAttr = [attrDict objectForKey:MMLVertAlignAttributeName];
-		NSString *altTextAttr = [attrDict objectForKey:MMLAltTextAttributeName];
-		NSURL *cdGroupAttr = [attrDict objectForKey:MMLcdGroupAttributeName];
+		NSString *displayAttr = [self.explicitAttributes objectForKey:MMLDisplayAttributeName];
+		NSNumber *lengthAttr = [self.explicitAttributes objectForKey:MMLLengthAttributeName];
+		NSValue *overflowAttr = [self.explicitAttributes objectForKey:MMLOverflowAttributeName];
+		NSURL *altImgAttr = [self.explicitAttributes objectForKey:MMLAltImageAttributeName];
+		NSNumber *altImgWidthAttr = [self.explicitAttributes objectForKey:MMLAltImageWidthAttributeName];
+		NSNumber *altImgHeightAttr = [self.explicitAttributes objectForKey:MMLAltImageHeightAttributeName];
+		id altImgAlignAttr = [self.explicitAttributes objectForKey:MMLVertAlignAttributeName];
+		NSString *altTextAttr = [self.explicitAttributes objectForKey:MMLAltTextAttributeName];
+		NSURL *cdGroupAttr = [self.explicitAttributes objectForKey:MMLcdGroupAttributeName];
 		
 		if(displayAttr != nil)
 		{

@@ -7,6 +7,7 @@
 
 #import "MMLcSymbol.h"
 #import "MMLNode+Internal.h"
+#import "MML3NodeNamesContentStrict.h"
 
 @interface MMLcSymbol()
 
@@ -27,13 +28,13 @@
 - (nullable instancetype)initWithExpressions:(nonnull NSArray<__kindof MMLNode *> *)exprs 
 							   andAttributes:(nonnull NSDictionary<NSString *,id> *)attrDict
 {
-	self = [super initWithCommonAttributes:attrDict];
+	self = [super initWithElementName:MMLcSymbolElementName contents:exprs attributes:attrDict];
 	
 	if(self)
 	{
-		[self setCd:[attrDict objectForKey:MMLcdGroupAttributeName]];
-		[self setType:[attrDict objectForKey:MMLcTypeAttributeName]];
-		[self setSymbolName:exprs.firstObject];
+		[self setCd:[self.explicitAttributes objectForKey:MMLcdGroupAttributeName]];
+		[self setType:[self.explicitAttributes objectForKey:MMLcTypeAttributeName]];
+		[self setSymbolName:self.contents.firstObject];
 	}
 	
 	return self;

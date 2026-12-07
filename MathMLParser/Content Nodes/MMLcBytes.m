@@ -7,6 +7,7 @@
 
 #import "MMLcBytes.h"
 #import "MMLNode+Internal.h"
+#import "MML3NodeNamesContentStrict.h"
 
 @interface MMLcBytes()
 
@@ -16,6 +17,8 @@
 
 @implementation MMLcBytes
 
+// NOTE: The legacy numeric constructors have no XML Base64 text to preserve.
+
 + (nonnull instancetype)createWithBase64Binary:(NSUInteger)u64
 {
 	return [[MMLcBytes alloc] initWithBase64Binary:u64];
@@ -23,7 +26,7 @@
 
 - (nonnull instancetype)initWithBase64Binary:(NSUInteger)u64
 {
-	self = [super initWithCommonAttributes:nil];
+	self = [super initWithElementName:MMLcBytesElementName contents:@[] attributes:nil];
 	
 	if(self)
 	{
@@ -40,7 +43,7 @@
 
 - (nonnull instancetype)initWithBase64Number:(nonnull NSNumber *)n64
 {
-	self = [super initWithCommonAttributes:nil];
+	self = [super initWithElementName:MMLcBytesElementName contents:@[] attributes:nil];
 	
 	if(self)
 	{

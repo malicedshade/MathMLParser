@@ -7,6 +7,8 @@
 
 #import "MMLcBindVar.h"
 #import "MMLNode+Internal.h"
+#import "MML3NodeNamesContentStrict.h"
+#import "MMLcIdentifier.h"
 
 @interface MMLcBindVar()
 
@@ -28,7 +30,17 @@
 									 degree:(nullable MMLcDegree *)degree
 							  andAttributes:(nonnull NSDictionary<NSString *,id> *)attrDict
 {
-	self = [super initWithCommonAttributes:attrDict];
+	if ((iden && ![iden isKindOfClass:MMLcIdentifier.class] &&
+		 ![iden isKindOfClass:MMLSemantics.class]) ||
+		(degree && ![degree isKindOfClass:MMLcDegree.class]))
+		return nil;
+
+	NSMutableArray *contents = [NSMutableArray new];
+	if (iden)
+		[contents addObject:iden];
+	if (degree)
+		[contents addObject:degree];
+	self = [super initWithElementName:MMLcBoundVariableElementName contents:contents attributes:attrDict];
 	
 	if(self)
 	{
@@ -37,6 +49,13 @@
 	}
 	
 	return self;
+}
+
+- (instancetype)nodeWithReplacementContents:(NSArray *)contents
+{
+	return [[[self class] alloc] initWithIdentifier:self.identifier ? contents.firstObject : nil
+											degree:self.degree ? contents.lastObject : nil
+									 andAttributes:[self constructionAttributes]];
 }
 
 @end

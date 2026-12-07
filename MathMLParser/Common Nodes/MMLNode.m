@@ -6,11 +6,62 @@
 //
 
 #import "MMLNode+Internal.h"
-#import "MML3NodeNamesCommon.h"
+#import "MML3NodeNamesContent.h"
+#import "MMLContentNode.h"
+#import "MMLPresentationNode.h"
+#import "MMLSemantics.h"
+
+static id MMLCopyAttributeValue(id value)
+{
+	if ([value isKindOfClass:NSArray.class])
+	{
+		NSMutableArray *items = [NSMutableArray arrayWithCapacity:[value count]];
+		for (id item in value)
+			[items addObject:MMLCopyAttributeValue(item)];
+		return [items copy];
+	}
+	if ([value isKindOfClass:NSDictionary.class])
+	{
+		NSMutableDictionary *entries = [NSMutableDictionary new];
+		for (id key in value)
+			entries[key] = MMLCopyAttributeValue(value[key]);
+		return [entries copy];
+	}
+	return [value copy];
+}
+
+BOOL MMLContentsAreMathExpressions(NSArray *contents)
+{
+	NSArray *structuralElements = @[
+		MMLcBoundVariableElementName, MMLConditionElementName, MMLDegreeElementName,
+		MMLDomainOfAppElementName, MMLLogBaseElementName, MMLLowerLimitElementName,
+		MMLUpperLimitElementName, MMLMomentAboutElementName, MMLSeparatorElementName,
+		MMLPieceElementName, MMLOtherwiseElementName, MMLMatrixRowElementName,
+		MMLGlyphElementName, MMLNoneElementName, MMLPrescriptElementName,
+		MMLTableRowElementName, MMLLabeledTableRowElementName, MMLTableEntryElementName,
+		MMLSimiliarGroupElementName, MMLSimpleRowElementName, MMLCarryElementName,
+		@"mscarries", @"msline"
+	];
+	for (id item in contents)
+	{
+		if (![item isKindOfClass:MMLPresentationNode.class] &&
+			![item isKindOfClass:MMLContentNode.class] &&
+			![item isKindOfClass:MMLSemantics.class])
+			return NO;
+
+		MMLNode *node = item;
+		if (![node.namespaceURI isEqualToString:MMLNamespaceValueString] ||
+			[structuralElements containsObject:node.localName])
+			return NO;
+	}
+	return YES;
+}
 
 @implementation MMLNode
 
-- (instancetype)initWithCommonAttributes:(NSDictionary<NSString *, id> *)attributes
+- (instancetype)initWithElementName:(NSString *)localName
+						   contents:(NSArray *)contents
+						 attributes:(NSDictionary<NSString *, id> *)attributes
 {
 	self = [super init];
 	if (self)
@@ -21,14 +72,66 @@
 						format:@"MMLNode is abstract. Construct a concrete subclass."];
 		}
 
-		_ID = [attributes[MMLIdentifierAttributeName] copy];
-		_xref = [attributes[MMLXReferenceAttributeName] copy];
-		_xmlClass = [attributes[MMLClassAttributeName] copy];
-		_style = [attributes[MMLStyleAttributeName] copy];
-		_href = [attributes[MMLHReferenceAttributeName] copy];
-		_namespaceURI = [attributes[MMLNamespaceURIAttributeName] copy];
+		if (localName.length == 0 || !contents)
+			return nil;
+
+		NSMutableArray *orderedContents = [NSMutableArray arrayWithCapacity:contents.count];
+		for (id item in contents)
+		{
+			if ([item isKindOfClass:NSString.class])
+				[orderedContents addObject:[item copy]];
+			else if ([item isKindOfClass:MMLNode.class])
+				[orderedContents addObject:item];
+			else
+				return nil;
+		}
+
+		_localName = [localName copy];
+		_contents = [orderedContents copy];
+		_namespaceURI = [attributes[MMLNamespaceURIAttributeName] copy] ?: MMLNamespaceValueString;
+
+		NSMutableDictionary *sourceAttributes = [NSMutableDictionary new];
+		for (NSString *key in attributes)
+		{
+			if (![key isEqualToString:MMLNamespaceURIAttributeName])
+				sourceAttributes[key] = MMLCopyAttributeValue(attributes[key]);
+		}
+		_explicitAttributes = [sourceAttributes copy];
+		_ID = _explicitAttributes[MMLIdentifierAttributeName];
+		_xref = _explicitAttributes[MMLXReferenceAttributeName];
+		_xmlClass = _explicitAttributes[MMLClassAttributeName];
+		_style = _explicitAttributes[MMLStyleAttributeName];
+		_href = _explicitAttributes[MMLHReferenceAttributeName];
 	}
 	return self;
+}
+
+- (instancetype)nodeByReplacingChildAtIndex:(NSUInteger)index withNode:(MMLNode *)node
+{
+	if (index >= self.contents.count ||
+		![self.contents[index] isKindOfClass:MMLNode.class] ||
+		![node isKindOfClass:MMLNode.class])
+		return nil;
+
+	NSMutableArray *contents = [self.contents mutableCopy];
+	contents[index] = node;
+	return [self nodeWithReplacementContents:contents];
+}
+
+- (instancetype)nodeWithReplacementContents:(NSArray *)contents
+{
+	if (![self conformsToProtocol:@protocol(MMLNodeCommonMethods)])
+		return nil;
+
+	return [(id<MMLNodeCommonMethods>)[[self class] alloc] initWithExpressions:contents
+															 andAttributes:[self constructionAttributes]];
+}
+
+- (NSDictionary<NSString *, id> *)constructionAttributes
+{
+	NSMutableDictionary *attributes = [self.explicitAttributes mutableCopy];
+	attributes[MMLNamespaceURIAttributeName] = self.namespaceURI;
+	return attributes;
 }
 
 @end

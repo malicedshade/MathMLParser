@@ -2,9 +2,9 @@
 
 ## Resume here
 
-- **Current milestone** — 1. Establish the build and parser baseline.
-- **Next action** — On macOS, run the milestone 1 build, link, and smoke checks below. Record the results before starting milestone 2.
-- **Last verified** — Milestone 1 changes are in place. Clang checked 116 translation units against temporary Foundation and AppKit declarations on Linux. The negative compile check diagnosed both unavailable initializers. All 457 shared declarations match single definitions. Xcode and the macOS runtime checks are pending.
+- **Current milestone** — 2. Define the shared tree and construction model.
+- **Next action** — On macOS, run the milestone 1 and 2 build, link, and smoke checks below. Record the results before starting milestone 3.
+- **Last verified** — Milestones 1 and 2 have source changes in place. Clang checked 117 translation units, including both smoke callers, against temporary Foundation and AppKit declarations on Linux. The negative compile check diagnosed both unavailable initializers. All 457 shared declarations match single definitions. Xcode and the macOS runtime checks are pending.
 - **Open decisions** — Which valid MathML documents to use as fixtures and how to package schema and entity resources for offline use.
 
 Check off a task when its acceptance check passes. Before pausing, update this section with the next concrete action, the last check and result, and any blocker. Record the relevant commit or fixture beside the milestone when it is available.
@@ -48,9 +48,19 @@ xcrun clang -fobjc-arc -fsyntax-only "${stage1_headers[@]}" \
 - [ ] Use one common construction path for shared state. Use named properties for structural roles and focused validation where it adds value. Reuse enum-backed classes for families of empty Content elements and retain the exact source tag.
 - [ ] Use immutable nodes with subtree replacement through validated constructors. Make named accessors and generic traversal read from the same stored contents.
 - [ ] Give expression slots a common node type wherever the grammar permits Presentation, Content, or shared expressions. Keep placement constraints in the parent constructor or grammar validator.
-- [ ] Start a coverage checklist from the normative MathML 3 Relax NG grammar. Track each element's name, constructed representation, attribute preservation, child rules, applicable profile, and fixture. Fill it in as each group is implemented.
+- [x] Start the [coverage checklist](MATHML3_AST_COVERAGE.md) using the normative MathML 3 Relax NG grammar as the reference. Track each element's name, constructed representation, attribute preservation, child rules, applicable profile, and fixture. Fill it in as each group is implemented.
 
 **Acceptance check** — A manually constructed fraction exposes the same two child objects through its named accessors and generic traversal. Replacing the numerator preserves the denominator and leaves the original tree available.
+
+After the milestone 1 build, use the same temporary build directory and header arguments to run the milestone 2 smoke check:
+
+```bash
+xcrun clang -fobjc-arc "${stage1_headers[@]}" \
+  -I "MathMLParser/Content Nodes" -I "MathMLParser/Presentation Nodes" \
+  Tests/Milestone2Smoke.m -ObjC "$stage1_build/libMathMLParser.a" \
+  -framework Foundation -framework AppKit -o "$stage1_build/milestone2-smoke"
+"$stage1_build/milestone2-smoke"
+```
 
 ## 3. Return a real tree for a small Presentation subset
 

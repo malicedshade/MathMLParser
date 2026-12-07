@@ -7,14 +7,14 @@
 
 #import "MMLcBind.h"
 #import "MMLNode+Internal.h"
-
-@interface MMLcBind()
-
-@property (readwrite) NSArray<__kindof MMLNode *> *expressions;
-
-@end
+#import "MML3NodeNamesContentStrict.h"
 
 @implementation MMLcBind
+
+- (NSArray<MMLNode *> *)expressions
+{
+	return self.contents;
+}
 
 + (nullable instancetype)createWithExpressions:(nonnull NSArray<__kindof MMLNode *> *)exprs 
 								 andAttributes:(nonnull NSDictionary<NSString *,id> *)attrDict
@@ -25,14 +25,7 @@
 - (nullable instancetype)initWithExpressions:(nonnull NSArray<__kindof MMLNode *> *)exprs 
 							   andAttributes:(nonnull NSDictionary<NSString *,id> *)attrDict
 {
-	self = [super initWithCommonAttributes:attrDict];
-	
-	if(self)
-	{
-		[self setExpressions:exprs];
-	}
-	
-	return self;
+	return [super initWithElementName:MMLcBindElementName contents:exprs attributes:attrDict];
 }
 
 @end

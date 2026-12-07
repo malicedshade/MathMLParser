@@ -7,8 +7,9 @@
 
 #import "MMLPresentationNode.h"
 #import "MMLpSLine.h"
+#import "MMLNodeCommonMethods.h"
 
-@interface MMLpFrac : MMLPresentationNode
+@interface MMLpFrac : MMLPresentationNode <MMLNodeCommonMethods>
 
 /// Either `NSValue` holding MMLpLineThickness or an `NSNumber`.
 @property (strong, nullable, readonly) id lineThickness;
@@ -16,8 +17,8 @@
 @property (readonly) MMLpAlign denomAlign;
 @property (readonly) BOOL bevelled;
 
-@property (strong, nullable, readonly) __kindof MMLPresentationNode *num;
-@property (strong, nullable, readonly) __kindof MMLPresentationNode *denom;
+@property (strong, nonnull, readonly) MMLNode *num;
+@property (strong, nonnull, readonly) MMLNode *denom;
 
 @end
 

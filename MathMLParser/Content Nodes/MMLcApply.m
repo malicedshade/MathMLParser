@@ -7,14 +7,15 @@
 
 #import "MMLcApply.h"
 #import "MMLNode+Internal.h"
-
-@interface MMLcApply()
-
-@property (readwrite) NSArray<__kindof MMLNode *> *operands;
-
-@end
+#import "MML3NodeNamesContentStrict.h"
+#import "MMLSemantics.h"
 
 @implementation MMLcApply
+
+- (NSArray<MMLNode *> *)operands
+{
+	return self.contents;
+}
 
 + (nullable instancetype)createWithExpressions:(nonnull NSArray<__kindof MMLNode *> *)exprs 
 								 andAttributes:(nonnull NSDictionary<NSString *,id> *)attrDict
@@ -25,14 +26,19 @@
 - (nullable instancetype)initWithExpressions:(nonnull NSArray<__kindof MMLNode *> *)exprs 
 							   andAttributes:(nonnull NSDictionary<NSString *,id> *)attrDict
 {
-	self = [super initWithCommonAttributes:attrDict];
-	
-	if(self)
+	MMLNode *operatorNode = exprs.firstObject;
+	if ((![operatorNode isKindOfClass:MMLContentNode.class] &&
+		 ![operatorNode isKindOfClass:MMLSemantics.class]) ||
+		!MMLContentsAreMathExpressions(@[operatorNode]))
+		return nil;
+
+	for (id item in exprs)
 	{
-		[self setOperands:exprs];
+		if (![item isKindOfClass:MMLContentNode.class] && ![item isKindOfClass:MMLSemantics.class])
+			return nil;
 	}
-	
-	return self;
+
+	return [super initWithElementName:MMLcApplyElementName contents:exprs attributes:attrDict];
 }
 
 @end
