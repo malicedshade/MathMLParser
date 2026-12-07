@@ -6,24 +6,33 @@
 //
 
 #import "MMLcString.h"
-#import "MMLNode+Internal.h"
-#import "MML3NodeNamesContentStrict.h"
+#import "MMLContentNode+Internal.h"
 
 @implementation MMLcString
 
 - (NSString *)text
 {
-	return self.contents.firstObject;
+	return [self.contents componentsJoinedByString:@""];
 }
 
-+ (nullable instancetype)createWithString:(NSString *)str
++ (instancetype)createWithString:(NSString *)str
 {
-	return [[MMLcString alloc] initWithString:str];
+	return [[self alloc] initWithString:str];
 }
 
-- (nullable instancetype)initWithString:(NSString *)str
+- (instancetype)initWithString:(NSString *)str
 {
-	return [super initWithElementName:MMLcStringElementName contents:@[str] attributes:nil];
+	return [self initWithExpressions:@[str] andAttributes:@{}];
+}
+
+- (NSArray<NSString *> *)strictContentAttributeNames
+{
+	return @[];
+}
+
+- (NSString *)localStructureRuleViolationForMode:(MMLParsingMode)mode
+{
+	return MMLContentChildrenAreText(self.contents) ? nil : @"cs accepts text only.";
 }
 
 @end

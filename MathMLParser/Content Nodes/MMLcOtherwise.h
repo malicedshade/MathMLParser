@@ -9,6 +9,6 @@
 
 @interface MMLcOtherwise : MMLContentNode
 
-@property (strong, nullable, readonly) __kindof MMLContentNode *expression;
+@property (strong, nullable, readonly) MMLNode *expression;
 
 @end

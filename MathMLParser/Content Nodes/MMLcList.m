@@ -6,7 +6,28 @@
 //
 
 #import "MMLcList.h"
+#import "MMLContentNode+Internal.h"
 
 @implementation MMLcList
+
+- (MMLcBindVar *)bVarQ
+{
+	return (MMLcBindVar *)self.boundVariableChildren.firstObject;
+}
+
+- (id)domainQ
+{
+	return self.qualifierChildren;
+}
+
+- (id)contentExpression
+{
+	return self.argumentChildren;
+}
+
+- (MMLcOrder)order
+{
+	return [self.explicitAttributes[@"order"] isEqual:@"lexicographic"] ? MMLcOrderLexicographic : MMLcOrderNumeric;
+}
 
 @end

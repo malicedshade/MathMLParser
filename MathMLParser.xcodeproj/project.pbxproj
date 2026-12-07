@@ -249,6 +249,10 @@
 		7B1480042E02841600C67C51 /* libMathMLParser.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 0059B3122B2AC93F005BC52F /* libMathMLParser.a */; };
 		7B1490012E02841700C67C51 /* MMLPresentationAttributes.m in Sources */ = {isa = PBXBuildFile; fileRef = 7B1490022E02841700C67C51 /* MMLPresentationAttributes.m */; };
 		7B1490042E02841700C67C51 /* Milestone4Tests.m in Sources */ = {isa = PBXBuildFile; fileRef = 7B1490052E02841700C67C51 /* Milestone4Tests.m */; };
+		7B1500012E02841800C67C51 /* MMLContentValidationSupport.m in Sources */ = {isa = PBXBuildFile; fileRef = 7B1500022E02841800C67C51 /* MMLContentValidationSupport.m */; };
+		7B1500032E02841800C67C51 /* MML3Validator.m in Sources */ = {isa = PBXBuildFile; fileRef = 7B1500042E02841800C67C51 /* MML3Validator.m */; };
+		7B1500052E02841800C67C51 /* MML3Validator.h in Headers */ = {isa = PBXBuildFile; fileRef = 7B1500062E02841800C67C51 /* MML3Validator.h */; };
+		7B1500082E02841800C67C51 /* Milestone5Tests.m in Sources */ = {isa = PBXBuildFile; fileRef = 7B1500092E02841800C67C51 /* Milestone5Tests.m */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -515,6 +519,11 @@
 		7B1490022E02841700C67C51 /* MMLPresentationAttributes.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = MMLPresentationAttributes.m; sourceTree = "<group>"; };
 		7B1490032E02841700C67C51 /* MMLPresentationNode+Internal.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "MMLPresentationNode+Internal.h"; sourceTree = "<group>"; };
 		7B1490052E02841700C67C51 /* Milestone4Tests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = Milestone4Tests.m; sourceTree = "<group>"; };
+		7B1500022E02841800C67C51 /* MMLContentValidationSupport.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = "MMLContentValidationSupport.m"; sourceTree = "<group>"; };
+		7B1500042E02841800C67C51 /* MML3Validator.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = "MML3Validator.m"; sourceTree = "<group>"; };
+		7B1500062E02841800C67C51 /* MML3Validator.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "MML3Validator.h"; sourceTree = "<group>"; };
+		7B1500072E02841800C67C51 /* MMLContentNode+Internal.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "MMLContentNode+Internal.h"; sourceTree = "<group>"; };
+		7B1500092E02841800C67C51 /* Milestone5Tests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = "Milestone5Tests.m"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -715,7 +724,9 @@
 				00AB3FE82BE377830071EBEC /* NSValue+MML3Presentation.h */,
 				00AB3FE92BE377830071EBEC /* NSValue+MML3Presentation.m */,
 				0059B3282B2AC960005BC52F /* MML3Parser.h */,
+				7B1500062E02841800C67C51 /* MML3Validator.h */,
 				0059B3222B2AC960005BC52F /* MML3Parser.m */,
+				7B1500042E02841800C67C51 /* MML3Validator.m */,
 				006C78232B2EF3A800456085 /* Element Names */,
 			);
 			path = "Version 3";
@@ -750,7 +761,9 @@
 			children = (
 				004FE5352B2F0DA400AC6395 /* ContentNodeNotes.md */,
 				0094E79E2BFDDC2F00581900 /* MMLContentNode.h */,
+				7B1500072E02841800C67C51 /* MMLContentNode+Internal.h */,
 				0094E79F2BFDDC2F00581900 /* MMLContentNode.m */,
+				7B1500022E02841800C67C51 /* MMLContentValidationSupport.m */,
 				0044A1072B53B94D002DC587 /* Strict */,
 				004FE5362B2F0E9E00AC6395 /* Full */,
 			);
@@ -903,6 +916,7 @@
 				7B1480082E02841600C67C51 /* Milestone2Tests.m */,
 				7B1480092E02841600C67C51 /* Milestone3Tests.m */,
 				7B1490052E02841700C67C51 /* Milestone4Tests.m */,
+				7B1500092E02841800C67C51 /* Milestone5Tests.m */,
 			);
 			path = Tests;
 			sourceTree = "<group>";
@@ -924,6 +938,7 @@
 				00044AA02BE4D5F400D59A79 /* MMLpSpace.h in Headers */,
 				00AB3FE52BE374650071EBEC /* MMLpToken.h in Headers */,
 				0059B3302B2AC960005BC52F /* MML3Parser.h in Headers */,
+				7B1500052E02841800C67C51 /* MML3Validator.h in Headers */,
 				7B1470DB2E02841500C67C51 /* MMLUniversal.h in Headers */,
 				002E5E442BFC83550066131D /* MMLpTable.h in Headers */,
 				00F633D12BFAD6FE00A4F7B3 /* MMLpFenced.h in Headers */,
@@ -1122,6 +1137,7 @@
 				002E5E412BFC79330066131D /* MMLpMultiscripts.m in Sources */,
 				00AB3FE62BE374650071EBEC /* MMLpToken.m in Sources */,
 				0094E7A12BFDDC2F00581900 /* MMLContentNode.m in Sources */,
+				7B1500012E02841800C67C51 /* MMLContentValidationSupport.m in Sources */,
 				00C688722C06755D00DCCAB7 /* MMLcSet.m in Sources */,
 				0066BB0E2BFC102700BB58AD /* MMLpUnder.m in Sources */,
 				00FD5E3D2C053D9B0045163A /* MMLcPiece.m in Sources */,
@@ -1203,6 +1219,7 @@
 				00F633D22BFAD6FE00A4F7B3 /* MMLpFenced.m in Sources */,
 				00FD5E2D2C0513820045163A /* MMLcLowLimit.m in Sources */,
 				0059B32B2B2AC960005BC52F /* MML3Parser.m in Sources */,
+				7B1500032E02841800C67C51 /* MML3Validator.m in Sources */,
 				7B1470D92E02841500C67C51 /* MML3Constants.m in Sources */,
 				00A55AFC2BE57C6400D6E935 /* MMLPresentationNode.m in Sources */,
 				7B1490012E02841700C67C51 /* MMLPresentationAttributes.m in Sources */,
@@ -1240,6 +1257,7 @@
 				7B1480022E02841600C67C51 /* Milestone2Tests.m in Sources */,
 				7B1480032E02841600C67C51 /* Milestone3Tests.m in Sources */,
 				7B1490042E02841700C67C51 /* Milestone4Tests.m in Sources */,
+				7B1500082E02841800C67C51 /* Milestone5Tests.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1404,6 +1422,7 @@
 					"$(SRCROOT)/MathMLParser/Common Nodes",
 					"$(SRCROOT)/MathMLParser/Content Nodes",
 					"$(SRCROOT)/MathMLParser/Presentation Nodes",
+					"$(SRCROOT)/MathMLParser/Version 2",
 					"$(SRCROOT)/MathMLParser/Version 3",
 				);
 				OTHER_LDFLAGS = (
@@ -1437,6 +1456,7 @@
 					"$(SRCROOT)/MathMLParser/Common Nodes",
 					"$(SRCROOT)/MathMLParser/Content Nodes",
 					"$(SRCROOT)/MathMLParser/Presentation Nodes",
+					"$(SRCROOT)/MathMLParser/Version 2",
 					"$(SRCROOT)/MathMLParser/Version 3",
 				);
 				OTHER_LDFLAGS = (

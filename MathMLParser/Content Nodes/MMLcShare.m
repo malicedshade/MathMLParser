@@ -6,34 +6,44 @@
 //
 
 #import "MMLcShare.h"
+#import "MMLContentNode+Internal.h"
 #import "MMLNode+Internal.h"
-#import "MML3NodeNamesContentStrict.h"
-
-@interface MMLcShare()
-
-@property (readwrite) NSURL *src;
-
-@end
 
 @implementation MMLcShare
 
-- (nullable instancetype)createWithSource:(nullable NSURL *)src 
-							andAttributes:(nonnull NSDictionary<NSString *,id> *)attrDict
+- (NSURL *)src
 {
-	return [[MMLcShare alloc] initWithSource:src andAttributes:attrDict];
+	// NOTE: The schema names src. The prose and older documents also use href.
+	return [self resolvedURLForAttribute:MMLSourceAttributeName] ?: self.href;
 }
 
-- (nullable instancetype)initWithSource:(nullable NSURL *)src 
-						  andAttributes:(nonnull NSDictionary<NSString *,id> *)attrDict
+- (instancetype)createWithSource:(NSURL *)src andAttributes:(NSDictionary<NSString *,id> *)attrDict
 {
-	self = [super initWithElementName:MMLcShareElementName contents:@[] attributes:attrDict];
-	
-	if(self)
-	{
-		[self setSrc:src];
-	}
-	
-	return self;
+	return [[self.class alloc] initWithSource:src andAttributes:attrDict];
+}
+
+- (instancetype)initWithSource:(NSURL *)src andAttributes:(NSDictionary<NSString *,id> *)attrDict
+{
+	NSMutableDictionary *attributes = [attrDict mutableCopy] ?: [NSMutableDictionary new];
+	if (src)
+		attributes[MMLSourceAttributeName] = src;
+	return [self initWithExpressions:@[] andAttributes:attributes];
+}
+
+- (NSArray<NSString *> *)strictContentAttributeNames
+{
+	return @[MMLSourceAttributeName];
+}
+
+- (NSString *)localStructureRuleViolationForMode:(MMLParsingMode)mode
+{
+	NSURL *reference = self.src;
+	if (!reference.relativeString.length)
+		return @"share requires a reference URI in src or href.";
+	if (self.explicitAttributes[MMLSourceAttributeName] && self.href &&
+		![reference.absoluteString isEqual:self.href.absoluteString])
+		return @"share src and href must identify the same resource when both are present.";
+	return [super localStructureRuleViolationForMode:mode];
 }
 
 @end

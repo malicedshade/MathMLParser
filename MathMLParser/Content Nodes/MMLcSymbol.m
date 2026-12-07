@@ -6,38 +6,63 @@
 //
 
 #import "MMLcSymbol.h"
-#import "MMLNode+Internal.h"
-#import "MML3NodeNamesContentStrict.h"
+#import "MMLContentNode+Internal.h"
 
-@interface MMLcSymbol()
-
-@property (readwrite) NSString *cd;
-@property (readwrite) NSString *type;
-@property (readwrite) id symbolName;
-
-@end
+static BOOL MMLIsNCName(id value)
+{
+	NSString *nameStart = @"_A-Za-z\\x{C0}-\\x{D6}\\x{D8}-\\x{F6}\\x{F8}-\\x{2FF}"
+		@"\\x{370}-\\x{37D}\\x{37F}-\\x{1FFF}\\x{200C}-\\x{200D}\\x{2070}-\\x{218F}"
+		@"\\x{2C00}-\\x{2FEF}\\x{3001}-\\x{D7FF}\\x{F900}-\\x{FDCF}\\x{FDF0}-\\x{FFFD}\\x{10000}-\\x{EFFFF}";
+	NSString *nameCharacters = @"0-9.\\-\\x{B7}\\x{0300}-\\x{036F}\\x{203F}-\\x{2040}";
+	return [value isKindOfClass:NSString.class] &&
+		MMLContentTextMatchesPattern(value, [NSString stringWithFormat:@"\\A[%@][%@%@]*\\z", nameStart, nameStart, nameCharacters]);
+}
 
 @implementation MMLcSymbol
 
-+ (nullable instancetype)createWithExpressions:(nonnull NSArray<__kindof MMLNode *> *)exprs 
-								 andAttributes:(nonnull NSDictionary<NSString *,id> *)attrDict
+- (NSString *)type
 {
-	return [[MMLcSymbol alloc] initWithExpressions:exprs andAttributes:attrDict];
+	return self.explicitAttributes[MMLcTypeAttributeName];
 }
 
-- (nullable instancetype)initWithExpressions:(nonnull NSArray<__kindof MMLNode *> *)exprs 
-							   andAttributes:(nonnull NSDictionary<NSString *,id> *)attrDict
+- (NSString *)cd
 {
-	self = [super initWithElementName:MMLcSymbolElementName contents:exprs attributes:attrDict];
-	
-	if(self)
+	return self.explicitAttributes[@"cd"] ?: self.explicitAttributes[MMLcdGroupAttributeName];
+}
+
+- (id)symbolName
+{
+	// NOTE: A single item keeps its original type. Compound tokens expose every item.
+	return self.contents.count > 1 ? self.contents : self.contents.firstObject;
+}
+
+- (NSArray<NSString *> *)strictContentAttributeNames
+{
+	return @[@"cd"];
+}
+
+- (NSString *)localStructureRuleViolationForMode:(MMLParsingMode)mode
+{
+	id dictionary = self.explicitAttributes[@"cd"];
+	if (mode == MMLParsingModeStrict)
 	{
-		[self setCd:[self.explicitAttributes objectForKey:MMLcdGroupAttributeName]];
-		[self setType:[self.explicitAttributes objectForKey:MMLcTypeAttributeName]];
-		[self setSymbolName:self.contents.firstObject];
+		if (!MMLContentChildrenAreText(self.contents))
+			return @"A Strict Content token accepts text only.";
+
+		NSString *text = MMLContentTrimXMLWhitespace([self.contents componentsJoinedByString:@""]);
+		if (!MMLIsNCName(dictionary) || !MMLIsNCName(text))
+			return @"Strict csymbol requires a cd and a symbol name, both XML NCNames.";
+		return nil;
 	}
-	
-	return self;
+
+	for (id item in self.contents)
+	{
+		if (![item isKindOfClass:NSString.class] && !MMLIsPresentationTokenChild(item))
+			return @"This Content token accepts text or Presentation expressions.";
+	}
+	if (dictionary && !MMLIsNCName(dictionary))
+		return @"csymbol cd must be an XML NCName when supplied.";
+	return nil;
 }
 
 @end

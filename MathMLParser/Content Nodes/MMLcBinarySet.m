@@ -6,7 +6,27 @@
 //
 
 #import "MMLcBinarySet.h"
+#import "MMLContentNode+Internal.h"
+#import "MMLNode+Internal.h"
 
 @implementation MMLcBinarySet
+
+- (instancetype)initWithType:(MMLBinarySetType)type
+{
+	NSArray<NSString *> *names = MMLContentElementNamesForClass(self.class);
+	if (type >= names.count)
+		return nil;
+	return [super initWithElementName:names[type] contents:@[] attributes:nil];
+}
+
++ (instancetype)createWithType:(MMLBinarySetType)type
+{
+	return [[self alloc] initWithType:type];
+}
+
+- (MMLBinarySetType)type
+{
+	return (MMLBinarySetType)[MMLContentElementNamesForClass(self.class) indexOfObject:self.localName];
+}
 
 @end

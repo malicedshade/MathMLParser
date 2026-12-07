@@ -7,7 +7,7 @@
 
 #import "MMLNode+Internal.h"
 #import "MML3NodeNamesContent.h"
-#import "MMLContentNode.h"
+#import "MMLContentNode+Internal.h"
 #import "MMLPresentationNode.h"
 #import "MMLSemantics.h"
 #import <dispatch/dispatch.h>
@@ -55,8 +55,9 @@ static id MMLCopyAttributeValue(id value)
 
 BOOL MMLIsMathExpression(id item)
 {
+	if ([item isKindOfClass:MMLContentNode.class])
+		return MMLIsContentExpression(item);
 	if (![item isKindOfClass:MMLPresentationNode.class] &&
-		![item isKindOfClass:MMLContentNode.class] &&
 		![item isKindOfClass:MMLSemantics.class])
 		return NO;
 
@@ -64,10 +65,6 @@ BOOL MMLIsMathExpression(id item)
 	static dispatch_once_t onceToken;
 	dispatch_once(&onceToken, ^{
 		structuralElements = @[
-			MMLcBoundVariableElementName, MMLConditionElementName, MMLDegreeElementName,
-			MMLDomainOfAppElementName, MMLLogBaseElementName, MMLLowerLimitElementName,
-			MMLUpperLimitElementName, MMLMomentAboutElementName, MMLSeparatorElementName,
-			MMLPieceElementName, MMLOtherwiseElementName, MMLMatrixRowElementName,
 			MMLGlyphElementName, MMLNoneElementName, MMLPrescriptElementName,
 			MMLTableRowElementName, MMLLabeledTableRowElementName, MMLTableEntryElementName,
 			MMLSimiliarGroupElementName, MMLSimpleRowElementName, MMLCarryElementName,

@@ -6,121 +6,121 @@ A named class here means that its constructor populates the shared tree. **Snaps
 
 | Element | Profile | Constructed representation | Explicit attributes | Child rules | Fixture |
 | --- | --- | --- | --- | --- | --- |
-| `abs` | Full Content | — | — | — | — |
-| `and` | Full Content | — | — | — | — |
+| `abs` | Full Content | `MMLcUnaryArith` | XML strings retained | Empty operator or constant | `Milestone5Tests` |
+| `and` | Full Content | `MMLcNaryLogical` | XML strings retained | Empty operator or constant | `Milestone5Tests` |
 | `annotation` | Shared | — | — | — | — |
 | `annotation-xml` | Shared | — | — | — | — |
-| `apply` | Full + Strict Content | `MMLcApply` | Snapshot | First expression required; remaining roles pending | `Milestone2Tests` |
-| `approx` | Full Content | — | — | — | — |
-| `arccos` | Full Content | — | — | — | — |
-| `arccosh` | Full Content | — | — | — | — |
-| `arccot` | Full Content | — | — | — | — |
-| `arccoth` | Full Content | — | — | — | — |
-| `arccsc` | Full Content | — | — | — | — |
-| `arccsch` | Full Content | — | — | — | — |
-| `arcsec` | Full Content | — | — | — | — |
-| `arcsech` | Full Content | — | — | — | — |
-| `arcsin` | Full Content | — | — | — | — |
-| `arcsinh` | Full Content | — | — | — | — |
-| `arctan` | Full Content | — | — | — | — |
-| `arctanh` | Full Content | — | — | — | — |
-| `arg` | Full Content | — | — | — | — |
-| `bind` | Full + Strict Content | `MMLcBind` | Snapshot | Ordered contents; binding roles pending | — |
-| `bvar` | Full + Strict Content | `MMLcBindVar` | Snapshot | Identifier and optional degree; profile validation pending | `Milestone2Tests` |
-| `card` | Full Content | — | — | — | — |
-| `cartesianproduct` | Full Content | — | — | — | — |
-| `cbytes` | Full + Strict Content | `MMLcBytes (legacy)` | — | XML Base64 representation pending | — |
-| `ceiling` | Full Content | — | — | — | — |
-| `cerror` | Full + Strict Content | `MMLcError` | Snapshot | Symbol and context; profile validation pending | — |
-| `ci` | Full + Strict Content | `MMLcIdentifier` | Snapshot | Ordered contents; profile validation pending | `Milestone2Tests` |
-| `cn` | Full + Strict Content | `MMLcNumber` | Snapshot | Ordered contents; numeric and separator rules pending | — |
-| `codomain` | Full Content | — | — | — | — |
-| `complexes` | Full Content | — | — | — | — |
-| `compose` | Full Content | — | — | — | — |
-| `condition` | Full Content | — | — | — | — |
-| `conjugate` | Full Content | — | — | — | — |
-| `cos` | Full Content | — | — | — | — |
-| `cosh` | Full Content | — | — | — | — |
-| `cot` | Full Content | — | — | — | — |
-| `coth` | Full Content | — | — | — | — |
-| `cs` | Full + Strict Content | `MMLcString` | Snapshot | String content | — |
-| `csc` | Full Content | — | — | — | — |
-| `csch` | Full Content | — | — | — | — |
-| `csymbol` | Full + Strict Content | `MMLcSymbol` | Snapshot | Ordered contents; profile validation pending | — |
-| `curl` | Full Content | — | — | — | — |
-| `declare` | Full Content | — | — | — | — |
-| `degree` | Full Content | — | — | — | — |
-| `determinant` | Full Content | — | — | — | — |
-| `diff` | Full Content | — | — | — | — |
-| `divergence` | Full Content | — | — | — | — |
-| `divide` | Full Content | — | — | — | — |
-| `domain` | Full Content | — | — | — | — |
-| `domainofapplication` | Full Content | — | — | — | — |
-| `emptyset` | Full Content | — | — | — | — |
-| `eq` | Full Content | — | — | — | — |
-| `equivalent` | Full Content | — | — | — | — |
-| `eulergamma` | Full Content | — | — | — | — |
-| `exists` | Full Content | — | — | — | — |
-| `exp` | Full Content | — | — | — | — |
-| `exponentiale` | Full Content | — | — | — | — |
-| `factorial` | Full Content | — | — | — | — |
-| `factorof` | Full Content | — | — | — | — |
-| `false` | Full Content | — | — | — | — |
-| `floor` | Full Content | — | — | — | — |
-| `fn` | Full Content | — | — | — | — |
-| `forall` | Full Content | — | — | — | — |
-| `gcd` | Full Content | `MMLcNaryArith` | Snapshot | Empty operator | `Milestone2Tests` |
-| `geq` | Full Content | — | — | — | — |
-| `grad` | Full Content | — | — | — | — |
-| `gt` | Full Content | — | — | — | — |
-| `ident` | Full Content | — | — | — | — |
-| `image` | Full Content | — | — | — | — |
-| `imaginary` | Full Content | — | — | — | — |
-| `imaginaryi` | Full Content | — | — | — | — |
-| `implies` | Full Content | — | — | — | — |
-| `in` | Full Content | — | — | — | — |
-| `infinity` | Full Content | — | — | — | — |
-| `int` | Full Content | — | — | — | — |
-| `integers` | Full Content | — | — | — | — |
-| `intersect` | Full Content | — | — | — | — |
-| `interval` | Full Content | — | — | — | — |
-| `inverse` | Full Content | — | — | — | — |
-| `lambda` | Full Content | — | — | — | — |
-| `laplacian` | Full Content | — | — | — | — |
-| `lcm` | Full Content | `MMLcNaryArith` | Snapshot | Empty operator | `Milestone2Tests` |
-| `leq` | Full Content | — | — | — | — |
-| `limit` | Full Content | — | — | — | — |
-| `list` | Full Content | — | — | — | — |
-| `ln` | Full Content | — | — | — | — |
-| `log` | Full Content | — | — | — | — |
-| `logbase` | Full Content | — | — | — | — |
-| `lowlimit` | Full Content | — | — | — | — |
-| `lt` | Full Content | — | — | — | — |
+| `apply` | Full + Strict Content | `MMLcApply` | XML strings retained | Operator, bound variables, qualifiers, and arguments | `Milestone5Tests` |
+| `approx` | Full Content | `MMLcApprox` | XML strings retained | Empty operator or constant | `Milestone5Tests` |
+| `arccos` | Full Content | `MMLcUnaryElementary` | XML strings retained | Empty operator or constant | `Milestone5Tests` |
+| `arccosh` | Full Content | `MMLcUnaryElementary` | XML strings retained | Empty operator or constant | `Milestone5Tests` |
+| `arccot` | Full Content | `MMLcUnaryElementary` | XML strings retained | Empty operator or constant | `Milestone5Tests` |
+| `arccoth` | Full Content | `MMLcUnaryElementary` | XML strings retained | Empty operator or constant | `Milestone5Tests` |
+| `arccsc` | Full Content | `MMLcUnaryElementary` | XML strings retained | Empty operator or constant | `Milestone5Tests` |
+| `arccsch` | Full Content | `MMLcUnaryElementary` | XML strings retained | Empty operator or constant | `Milestone5Tests` |
+| `arcsec` | Full Content | `MMLcUnaryElementary` | XML strings retained | Empty operator or constant | `Milestone5Tests` |
+| `arcsech` | Full Content | `MMLcUnaryElementary` | XML strings retained | Empty operator or constant | `Milestone5Tests` |
+| `arcsin` | Full Content | `MMLcUnaryElementary` | XML strings retained | Empty operator or constant | `Milestone5Tests` |
+| `arcsinh` | Full Content | `MMLcUnaryElementary` | XML strings retained | Empty operator or constant | `Milestone5Tests` |
+| `arctan` | Full Content | `MMLcUnaryElementary` | XML strings retained | Empty operator or constant | `Milestone5Tests` |
+| `arctanh` | Full Content | `MMLcUnaryElementary` | XML strings retained | Empty operator or constant | `Milestone5Tests` |
+| `arg` | Full Content | `MMLcUnaryArith` | XML strings retained | Empty operator or constant | `Milestone5Tests` |
+| `bind` | Full + Strict Content | `MMLcBind` | XML strings retained | Binder and arguments; Strict requires one body | `Milestone5Tests` |
+| `bvar` | Full + Strict Content | `MMLcBindVar` | XML strings retained | Identifier and optional Full-only degree | `Milestone5Tests` |
+| `card` | Full Content | `MMLcCard` | XML strings retained | Empty operator or constant | `Milestone5Tests` |
+| `cartesianproduct` | Full Content | `MMLcNarySet` | XML strings retained | Empty operator or constant | `Milestone5Tests` |
+| `cbytes` | Full + Strict Content | `MMLcBytes` | XML strings retained | Base64 text and decoded bytes | `Milestone5Tests` |
+| `ceiling` | Full Content | `MMLcUnaryArith` | XML strings retained | Empty operator or constant | `Milestone5Tests` |
+| `cerror` | Full + Strict Content | `MMLcError` | XML strings retained | Symbol and expression context | `Milestone5Tests` |
+| `ci` | Full + Strict Content | `MMLcIdentifier` | XML strings retained | Text and permitted Full token children | `Milestone5Tests` |
+| `cn` | Full + Strict Content | `MMLcNumber` | XML strings retained | Ordered numeric text, sep, and permitted Full token children | `Milestone5Tests` |
+| `codomain` | Full Content | `MMLcUnaryFunctional` | XML strings retained | Empty operator or constant | `Milestone5Tests` |
+| `complexes` | Full Content | `MMLcConstantSet` | XML strings retained | Empty operator or constant | `Milestone5Tests` |
+| `compose` | Full Content | `MMLcCompose` | XML strings retained | Empty operator or constant | `Milestone5Tests` |
+| `condition` | Full Content | `MMLcCondition` | XML strings retained | Single qualifier expression | `Milestone5Tests` |
+| `conjugate` | Full Content | `MMLcUnaryArith` | XML strings retained | Empty operator or constant | `Milestone5Tests` |
+| `cos` | Full Content | `MMLcUnaryElementary` | XML strings retained | Empty operator or constant | `Milestone5Tests` |
+| `cosh` | Full Content | `MMLcUnaryElementary` | XML strings retained | Empty operator or constant | `Milestone5Tests` |
+| `cot` | Full Content | `MMLcUnaryElementary` | XML strings retained | Empty operator or constant | `Milestone5Tests` |
+| `coth` | Full Content | `MMLcUnaryElementary` | XML strings retained | Empty operator or constant | `Milestone5Tests` |
+| `cs` | Full + Strict Content | `MMLcString` | XML strings retained | Literal text | `Milestone5Tests` |
+| `csc` | Full Content | `MMLcUnaryElementary` | XML strings retained | Empty operator or constant | `Milestone5Tests` |
+| `csch` | Full Content | `MMLcUnaryElementary` | XML strings retained | Empty operator or constant | `Milestone5Tests` |
+| `csymbol` | Full + Strict Content | `MMLcSymbol` | XML strings retained | Symbol text and dictionary; Full allows Presentation children | `Milestone5Tests` |
+| `curl` | Full Content | `MMLcUnaryVec` | XML strings retained | Empty operator or constant | `Milestone5Tests` |
+| `declare` | Full Content | `MMLcDeclare` | XML strings retained | Legacy nonempty sequence of expressions | `Milestone5Tests` |
+| `degree` | Full Content | `MMLcDegree` | XML strings retained | Single qualifier expression | `Milestone5Tests` |
+| `determinant` | Full Content | `MMLcUnaryLinearAlgebra` | XML strings retained | Empty operator or constant | `Milestone5Tests` |
+| `diff` | Full Content | `MMLcDifferential` | XML strings retained | Empty operator or constant | `Milestone5Tests` |
+| `divergence` | Full Content | `MMLcUnaryVec` | XML strings retained | Empty operator or constant | `Milestone5Tests` |
+| `divide` | Full Content | `MMLcBinaryArith` | XML strings retained | Empty operator or constant | `Milestone5Tests` |
+| `domain` | Full Content | `MMLcUnaryFunctional` | XML strings retained | Empty operator or constant | `Milestone5Tests` |
+| `domainofapplication` | Full Content | `MMLcDomApp` | XML strings retained | Single qualifier expression | `Milestone5Tests` |
+| `emptyset` | Full Content | `MMLcConstantSet` | XML strings retained | Empty operator or constant | `Milestone5Tests` |
+| `eq` | Full Content | `MMLcNaryRelation` | XML strings retained | Empty operator or constant | `Milestone5Tests` |
+| `equivalent` | Full Content | `MMLcBinaryLogical` | XML strings retained | Empty operator or constant | `Milestone5Tests` |
+| `eulergamma` | Full Content | `MMLcConstantArith` | XML strings retained | Empty operator or constant | `Milestone5Tests` |
+| `exists` | Full Content | `MMLcQuantifier` | XML strings retained | Empty operator or constant | `Milestone5Tests` |
+| `exp` | Full Content | `MMLcUnaryArith` | XML strings retained | Empty operator or constant | `Milestone5Tests` |
+| `exponentiale` | Full Content | `MMLcConstantArith` | XML strings retained | Empty operator or constant | `Milestone5Tests` |
+| `factorial` | Full Content | `MMLcUnaryArith` | XML strings retained | Empty operator or constant | `Milestone5Tests` |
+| `factorof` | Full Content | `MMLcFactorOf` | XML strings retained | Empty operator or constant | `Milestone5Tests` |
+| `false` | Full Content | `MMLcConstantArith` | XML strings retained | Empty operator or constant | `Milestone5Tests` |
+| `floor` | Full Content | `MMLcUnaryArith` | XML strings retained | Empty operator or constant | `Milestone5Tests` |
+| `fn` | Full Content | `MMLcLegacyFunction` | XML strings retained | Legacy single expression | `Milestone5Tests` |
+| `forall` | Full Content | `MMLcQuantifier` | XML strings retained | Empty operator or constant | `Milestone5Tests` |
+| `gcd` | Full Content | `MMLcNaryArith` | XML strings retained | Empty operator or constant | `Milestone5Tests` |
+| `geq` | Full Content | `MMLcNaryRelation` | XML strings retained | Empty operator or constant | `Milestone5Tests` |
+| `grad` | Full Content | `MMLcUnaryVec` | XML strings retained | Empty operator or constant | `Milestone5Tests` |
+| `gt` | Full Content | `MMLcNaryRelation` | XML strings retained | Empty operator or constant | `Milestone5Tests` |
+| `ident` | Full Content | `MMLcUnaryFunctional` | XML strings retained | Empty operator or constant | `Milestone5Tests` |
+| `image` | Full Content | `MMLcUnaryFunctional` | XML strings retained | Empty operator or constant | `Milestone5Tests` |
+| `imaginary` | Full Content | `MMLcUnaryArith` | XML strings retained | Empty operator or constant | `Milestone5Tests` |
+| `imaginaryi` | Full Content | `MMLcConstantArith` | XML strings retained | Empty operator or constant | `Milestone5Tests` |
+| `implies` | Full Content | `MMLcBinaryLogical` | XML strings retained | Empty operator or constant | `Milestone5Tests` |
+| `in` | Full Content | `MMLcBinarySet` | XML strings retained | Empty operator or constant | `Milestone5Tests` |
+| `infinity` | Full Content | `MMLcConstantArith` | XML strings retained | Empty operator or constant | `Milestone5Tests` |
+| `int` | Full Content | `MMLcIntegral` | XML strings retained | Empty operator or constant | `Milestone5Tests` |
+| `integers` | Full Content | `MMLcConstantSet` | XML strings retained | Empty operator or constant | `Milestone5Tests` |
+| `intersect` | Full Content | `MMLcNarySet` | XML strings retained | Empty operator or constant | `Milestone5Tests` |
+| `interval` | Full Content | `MMLcInterval` | XML strings retained | Lower and upper expressions | `Milestone5Tests` |
+| `inverse` | Full Content | `MMLcUnaryFunctional` | XML strings retained | Empty operator or constant | `Milestone5Tests` |
+| `lambda` | Full Content | `MMLcLambda` | XML strings retained | Bound variables, domain qualifiers, and body | `Milestone5Tests` |
+| `laplacian` | Full Content | `MMLcUnaryVec` | XML strings retained | Empty operator or constant | `Milestone5Tests` |
+| `lcm` | Full Content | `MMLcNaryArith` | XML strings retained | Empty operator or constant | `Milestone5Tests` |
+| `leq` | Full Content | `MMLcNaryRelation` | XML strings retained | Empty operator or constant | `Milestone5Tests` |
+| `limit` | Full Content | `MMLcLimit` | XML strings retained | Empty operator or constant | `Milestone5Tests` |
+| `list` | Full Content | `MMLcList` | XML strings retained | Bound variables, domain qualifiers, and expressions | `Milestone5Tests` |
+| `ln` | Full Content | `MMLcUnaryFunctional` | XML strings retained | Empty operator or constant | `Milestone5Tests` |
+| `log` | Full Content | `MMLcUnaryFunctional` | XML strings retained | Empty operator or constant | `Milestone5Tests` |
+| `logbase` | Full Content | `MMLcLogBase` | XML strings retained | Single qualifier expression | `Milestone5Tests` |
+| `lowlimit` | Full Content | `MMLcLowLimit` | XML strings retained | Single qualifier expression | `Milestone5Tests` |
+| `lt` | Full Content | `MMLcNaryRelation` | XML strings retained | Empty operator or constant | `Milestone5Tests` |
 | `maction` | Presentation | `MMLpAction` | XML strings retained | Expression sequence with a valid selection | `Milestone4Tests` |
 | `maligngroup` | Presentation | `MMLpAlignGroup` | XML strings retained | Empty | `Milestone4Tests` |
 | `malignmark` | Presentation | `MMLpAlignMark` | XML strings retained | Empty | `Milestone4Tests` |
 | `math` | Shared | `MMLMathNode` | XML strings retained | Expression sequence and document root | `Milestone2Tests` and `Milestone3Tests` |
-| `matrix` | Full Content | — | — | — | — |
-| `matrixrow` | Full Content | — | — | — | — |
-| `max` | Full Content | — | — | — | — |
-| `mean` | Full Content | — | — | — | — |
-| `median` | Full Content | — | — | — | — |
+| `matrix` | Full Content | `MMLcNaryConstructor` | XML strings retained | Bound variables, domain qualifiers, and expressions | `Milestone5Tests` |
+| `matrixrow` | Full Content | `MMLcNaryConstructor` | XML strings retained | Bound variables, domain qualifiers, and expressions | `Milestone5Tests` |
+| `max` | Full Content | `MMLcNaryMinMax` | XML strings retained | Empty operator or constant | `Milestone5Tests` |
+| `mean` | Full Content | `MMLcNaryStats` | XML strings retained | Empty operator or constant | `Milestone5Tests` |
+| `median` | Full Content | `MMLcNaryStats` | XML strings retained | Empty operator or constant | `Milestone5Tests` |
 | `menclose` | Presentation | `MMLpEnclose` | XML strings retained | Implied row | `Milestone4Tests` |
 | `merror` | Presentation | `MMLpError` | XML strings retained | Implied row | `Milestone4Tests` |
 | `mfenced` | Presentation | `MMLpFenced` | XML strings retained | Expression sequence with independent delimiters | `Milestone4Tests` |
 | `mfrac` | Presentation | `MMLpFrac` | XML strings retained | Two expression slots | `Milestone4Tests` |
 | `mglyph` | Presentation | `MMLpGlyph` | XML strings retained | Empty | `Milestone4Tests` |
 | `mi` | Presentation | `MMLpIdentifier` | XML strings retained | Ordered text, glyphs, and alignment markers | `Milestone4Tests` |
-| `min` | Full Content | — | — | — | — |
-| `minus` | Full Content | — | — | — | — |
+| `min` | Full Content | `MMLcNaryMinMax` | XML strings retained | Empty operator or constant | `Milestone5Tests` |
+| `minus` | Full Content | `MMLcBinaryArith` | XML strings retained | Empty operator or constant | `Milestone5Tests` |
 | `mlabeledtr` | Presentation | `MMLpLabeledTableRow` | XML strings retained | Label cell and data cells | `Milestone4Tests` |
 | `mlongdiv` | Presentation | `MMLpLongDiv` | XML strings retained | Divisor, result, and stack | `Milestone4Tests` |
 | `mmultiscripts` | Presentation | `MMLpMultiscripts` | XML strings retained | Base, paired scripts, optional prescripts marker | `Milestone4Tests` |
 | `mn` | Presentation | `MMLpNumber` | XML strings retained | Ordered text, glyphs, and alignment markers | `Milestone4Tests` |
 | `mo` | Presentation | `MMLpOperator` | XML strings retained | Ordered text, glyphs, and alignment markers | `Milestone4Tests` |
-| `mode` | Full Content | — | — | — | — |
-| `moment` | Full Content | — | — | — | — |
-| `momentabout` | Full Content | — | — | — | — |
+| `mode` | Full Content | `MMLcNaryStats` | XML strings retained | Empty operator or constant | `Milestone5Tests` |
+| `moment` | Full Content | `MMLcUnaryFunctional` | XML strings retained | Empty operator or constant | `Milestone5Tests` |
+| `momentabout` | Full Content | `MMLcMomentAbout` | XML strings retained | Single qualifier expression | `Milestone5Tests` |
 | `mover` | Presentation | `MMLpOver` | XML strings retained | Base and overscript | `Milestone4Tests` |
 | `mpadded` | Presentation | `MMLpPadded` | XML strings retained | Implied row | `Milestone4Tests` |
 | `mphantom` | Presentation | `MMLpPhantom` | XML strings retained | Implied row | `Milestone4Tests` |
@@ -146,56 +146,56 @@ A named class here means that its constructor populates the shared tree. **Snaps
 | `mtr` | Presentation | `MMLpTableRow` | XML strings retained | Table cells | `Milestone4Tests` |
 | `munder` | Presentation | `MMLpUnder` | XML strings retained | Base and underscript | `Milestone4Tests` |
 | `munderover` | Presentation | `MMLpUnderOver` | XML strings retained | Base and two limit scripts | `Milestone4Tests` |
-| `naturalnumbers` | Full Content | — | — | — | — |
-| `neq` | Full Content | — | — | — | — |
+| `naturalnumbers` | Full Content | `MMLcConstantSet` | XML strings retained | Empty operator or constant | `Milestone5Tests` |
+| `neq` | Full Content | `MMLcNotEquals` | XML strings retained | Empty operator or constant | `Milestone5Tests` |
 | `none` | Presentation | `MMLpNone` | XML strings retained | Empty marker | `Milestone4Tests` |
-| `not` | Full Content | — | — | — | — |
-| `notanumber` | Full Content | — | — | — | — |
-| `notin` | Full Content | — | — | — | — |
-| `notprsubset` | Full Content | — | — | — | — |
-| `notsubset` | Full Content | — | — | — | — |
-| `or` | Full Content | — | — | — | — |
-| `otherwise` | Full Content | — | — | — | — |
-| `outerproduct` | Full Content | — | — | — | — |
-| `partialdiff` | Full Content | — | — | — | — |
-| `pi` | Full Content | — | — | — | — |
-| `piece` | Full Content | — | — | — | — |
-| `piecewise` | Full Content | — | — | — | — |
-| `plus` | Full Content | `MMLcNaryArith` | Snapshot | Empty operator | `Milestone2Tests` |
-| `power` | Full Content | — | — | — | — |
-| `primes` | Full Content | — | — | — | — |
-| `product` | Full Content | — | — | — | — |
-| `prsubset` | Full Content | — | — | — | — |
-| `quotient` | Full Content | — | — | — | — |
-| `rationals` | Full Content | — | — | — | — |
-| `real` | Full Content | — | — | — | — |
-| `reals` | Full Content | — | — | — | — |
-| `reln` | Full Content | — | — | — | — |
-| `rem` | Full Content | — | — | — | — |
-| `root` | Full Content | — | — | — | — |
-| `scalarproduct` | Full Content | — | — | — | — |
-| `sdev` | Full Content | — | — | — | — |
-| `sec` | Full Content | — | — | — | — |
-| `sech` | Full Content | — | — | — | — |
-| `selector` | Full Content | — | — | — | — |
+| `not` | Full Content | `MMLcNot` | XML strings retained | Empty operator or constant | `Milestone5Tests` |
+| `notanumber` | Full Content | `MMLcConstantArith` | XML strings retained | Empty operator or constant | `Milestone5Tests` |
+| `notin` | Full Content | `MMLcBinarySet` | XML strings retained | Empty operator or constant | `Milestone5Tests` |
+| `notprsubset` | Full Content | `MMLcBinarySet` | XML strings retained | Empty operator or constant | `Milestone5Tests` |
+| `notsubset` | Full Content | `MMLcBinarySet` | XML strings retained | Empty operator or constant | `Milestone5Tests` |
+| `or` | Full Content | `MMLcNaryLogical` | XML strings retained | Empty operator or constant | `Milestone5Tests` |
+| `otherwise` | Full Content | `MMLcOtherwise` | XML strings retained | Single result expression | `Milestone5Tests` |
+| `outerproduct` | Full Content | `MMLcBinaryLinearAlgebra` | XML strings retained | Empty operator or constant | `Milestone5Tests` |
+| `partialdiff` | Full Content | `MMLcPartialDifferential` | XML strings retained | Empty operator or constant | `Milestone5Tests` |
+| `pi` | Full Content | `MMLcConstantArith` | XML strings retained | Empty operator or constant | `Milestone5Tests` |
+| `piece` | Full Content | `MMLcPiece` | XML strings retained | Result and condition | `Milestone5Tests` |
+| `piecewise` | Full Content | `MMLcPiecewise` | XML strings retained | Pieces and optional otherwise | `Milestone5Tests` |
+| `plus` | Full Content | `MMLcNaryArith` | XML strings retained | Empty operator or constant | `Milestone5Tests` |
+| `power` | Full Content | `MMLcBinaryArith` | XML strings retained | Empty operator or constant | `Milestone5Tests` |
+| `primes` | Full Content | `MMLcConstantSet` | XML strings retained | Empty operator or constant | `Milestone5Tests` |
+| `product` | Full Content | `MMLcProduct` | XML strings retained | Empty operator or constant | `Milestone5Tests` |
+| `prsubset` | Full Content | `MMLcNarySetRelation` | XML strings retained | Empty operator or constant | `Milestone5Tests` |
+| `quotient` | Full Content | `MMLcBinaryArith` | XML strings retained | Empty operator or constant | `Milestone5Tests` |
+| `rationals` | Full Content | `MMLcConstantSet` | XML strings retained | Empty operator or constant | `Milestone5Tests` |
+| `real` | Full Content | `MMLcUnaryArith` | XML strings retained | Empty operator or constant | `Milestone5Tests` |
+| `reals` | Full Content | `MMLcConstantSet` | XML strings retained | Empty operator or constant | `Milestone5Tests` |
+| `reln` | Full Content | `MMLcLegacyRelation` | XML strings retained | Legacy sequence of expressions | `Milestone5Tests` |
+| `rem` | Full Content | `MMLcBinaryArith` | XML strings retained | Empty operator or constant | `Milestone5Tests` |
+| `root` | Full Content | `MMLcBinaryArith` | XML strings retained | Empty operator or constant | `Milestone5Tests` |
+| `scalarproduct` | Full Content | `MMLcBinaryLinearAlgebra` | XML strings retained | Empty operator or constant | `Milestone5Tests` |
+| `sdev` | Full Content | `MMLcNaryStats` | XML strings retained | Empty operator or constant | `Milestone5Tests` |
+| `sec` | Full Content | `MMLcUnaryElementary` | XML strings retained | Empty operator or constant | `Milestone5Tests` |
+| `sech` | Full Content | `MMLcUnaryElementary` | XML strings retained | Empty operator or constant | `Milestone5Tests` |
+| `selector` | Full Content | `MMLcSelector` | XML strings retained | Empty operator or constant | `Milestone5Tests` |
 | `semantics` | Shared | `MMLSemantics` | Snapshot | Ordered contents; primary/annotation roles pending | — |
-| `sep` | Full Content | — | — | — | — |
-| `set` | Full Content | — | — | — | — |
-| `setdiff` | Full Content | — | — | — | — |
-| `share` | Full + Strict Content | `MMLcShare` | Snapshot | Reference resolution pending | — |
-| `sin` | Full Content | — | — | — | — |
-| `sinh` | Full Content | — | — | — | — |
-| `subset` | Full Content | — | — | — | — |
-| `sum` | Full Content | — | — | — | — |
-| `tan` | Full Content | — | — | — | — |
-| `tanh` | Full Content | — | — | — | — |
-| `tendsto` | Full Content | — | — | — | — |
-| `times` | Full Content | `MMLcNaryArith` | Snapshot | Empty operator | `Milestone2Tests` |
-| `transpose` | Full Content | — | — | — | — |
-| `true` | Full Content | — | — | — | — |
-| `union` | Full Content | — | — | — | — |
-| `uplimit` | Full Content | — | — | — | — |
-| `variance` | Full Content | — | — | — | — |
-| `vector` | Full Content | — | — | — | — |
-| `vectorproduct` | Full Content | — | — | — | — |
-| `xor` | Full Content | — | — | — | — |
+| `sep` | Full Content | `MMLContentNode` | XML strings retained | Empty numeric separator | `Milestone5Tests` |
+| `set` | Full Content | `MMLcSet` | XML strings retained | Bound variables, domain qualifiers, and expressions | `Milestone5Tests` |
+| `setdiff` | Full Content | `MMLcBinarySet` | XML strings retained | Empty operator or constant | `Milestone5Tests` |
+| `share` | Full + Strict Content | `MMLcShare` | XML strings retained | Empty URI reference; local target and cycle checked | `Milestone5Tests` |
+| `sin` | Full Content | `MMLcUnaryElementary` | XML strings retained | Empty operator or constant | `Milestone5Tests` |
+| `sinh` | Full Content | `MMLcUnaryElementary` | XML strings retained | Empty operator or constant | `Milestone5Tests` |
+| `subset` | Full Content | `MMLcNarySetRelation` | XML strings retained | Empty operator or constant | `Milestone5Tests` |
+| `sum` | Full Content | `MMLcSum` | XML strings retained | Empty operator or constant | `Milestone5Tests` |
+| `tan` | Full Content | `MMLcUnaryElementary` | XML strings retained | Empty operator or constant | `Milestone5Tests` |
+| `tanh` | Full Content | `MMLcUnaryElementary` | XML strings retained | Empty operator or constant | `Milestone5Tests` |
+| `tendsto` | Full Content | `MMLcTendsTo` | XML strings retained | Empty operator or constant | `Milestone5Tests` |
+| `times` | Full Content | `MMLcNaryArith` | XML strings retained | Empty operator or constant | `Milestone5Tests` |
+| `transpose` | Full Content | `MMLcUnaryLinearAlgebra` | XML strings retained | Empty operator or constant | `Milestone5Tests` |
+| `true` | Full Content | `MMLcConstantArith` | XML strings retained | Empty operator or constant | `Milestone5Tests` |
+| `union` | Full Content | `MMLcNarySet` | XML strings retained | Empty operator or constant | `Milestone5Tests` |
+| `uplimit` | Full Content | `MMLcUpLimit` | XML strings retained | Single qualifier expression | `Milestone5Tests` |
+| `variance` | Full Content | `MMLcNaryStats` | XML strings retained | Empty operator or constant | `Milestone5Tests` |
+| `vector` | Full Content | `MMLcNaryConstructor` | XML strings retained | Bound variables, domain qualifiers, and expressions | `Milestone5Tests` |
+| `vectorproduct` | Full Content | `MMLcBinaryLinearAlgebra` | XML strings retained | Empty operator or constant | `Milestone5Tests` |
+| `xor` | Full Content | `MMLcNaryLogical` | XML strings retained | Empty operator or constant | `Milestone5Tests` |

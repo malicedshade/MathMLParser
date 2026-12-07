@@ -9,7 +9,7 @@
 
 @interface MMLcPiece : MMLContentNode
 
-@property (strong, nullable, readonly) __kindof MMLContentNode *result;
-@property (strong, nullable, readonly) __kindof MMLContentNode *caseExp;
+@property (strong, nullable, readonly) MMLNode *result;
+@property (strong, nullable, readonly) MMLNode *caseExp;
 
 @end

@@ -6,7 +6,18 @@
 //
 
 #import "MMLcUpLimit.h"
+#import "MMLContentNode+Internal.h"
 
 @implementation MMLcUpLimit
+
+- (MMLNode *)contExp
+{
+	return self.contents.firstObject;
+}
+
+- (NSString *)localStructureRuleViolationForMode:(MMLParsingMode)mode
+{
+	return MMLContentExpressionCountViolation(self.contents, 1);
+}
 
 @end

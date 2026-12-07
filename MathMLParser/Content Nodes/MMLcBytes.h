@@ -10,11 +10,10 @@
 @interface MMLcBytes : MMLContentNode
 
 /// The spec says this has to a 64 bit binary number.
-@property (strong, nonnull, readonly) NSNumber *base64;
+@property (copy, nonnull, readonly) NSString *base64Text;
+@property (strong, nullable, readonly) NSData *data;
 
-- (nonnull instancetype)initWithBase64Binary:(NSUInteger)u64;
-+ (nonnull instancetype)createWithBase64Binary:(NSUInteger)u64;
-- (nonnull instancetype)initWithBase64Number:(nonnull NSNumber *)n64;
-+ (nonnull instancetype)createWithBase64Number:(nonnull NSNumber *)n64;
+- (nullable instancetype)initWithBase64Text:(nonnull NSString *)text
+							  andAttributes:(nonnull NSDictionary<NSString *, id> *)attributes;
 
 @end

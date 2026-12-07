@@ -17,7 +17,7 @@ typedef NS_ENUM(NSUInteger, MMLIntervalType) {
 @interface MMLcInterval : MMLContentNode
 
 @property (readonly) MMLIntervalType closure;
-@property (strong, nullable, readonly) __kindof MMLContentNode *lower;
-@property (strong, nullable, readonly) __kindof MMLContentNode *upper;
+@property (strong, nullable, readonly) MMLNode *lower;
+@property (strong, nullable, readonly) MMLNode *upper;
 
 @end

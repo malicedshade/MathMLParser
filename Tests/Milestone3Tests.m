@@ -1,6 +1,7 @@
 #import <XCTest/XCTest.h>
 
 #import "MML3Parser.h"
+#import "MML3Validator.h"
 #import "MMLpFrac.h"
 #import "MMLpIdentifier.h"
 #import "MMLpNumber.h"
@@ -128,19 +129,20 @@ static NSString *FractionXML(void)
 	[self assertParser:parser rejectsXML:[prefix stringByAppendingString:@"<m:msup><m:mi>x</m:mi></m:msup></m:math>"] errorCode:MMLParseErrorVerificationFailed];
 	[self assertParser:parser rejectsXML:[prefix stringByAppendingString:@"<m:mi><m:mn>1</m:mn></m:mi></m:math>"] errorCode:MMLParseErrorVerificationFailed];
 	[self assertParser:parser rejectsXML:[prefix stringByAppendingString:@"<m:mrow>text</m:mrow></m:math>"] errorCode:MMLParseErrorVerificationFailed];
-	[self assertParser:parser rejectsXML:[prefix stringByAppendingString:@"<m:cn>1</m:cn></m:math>"] errorCode:MMLParseErrorUnsupportedMarkup];
+	[self assertParser:parser rejectsXML:[prefix stringByAppendingString:@"<m:unknown/></m:math>"] errorCode:MMLParseErrorUnsupportedMarkup];
 	[self assertParser:parser rejectsXML:[prefix stringByAppendingString:@"<mi xmlns='urn:other'>x</mi></m:math>"] errorCode:MMLParseErrorUnexpectedElement];
 	[self assertParser:parser rejectsXML:@"<mi xmlns='http://www.w3.org/1998/Math/MathML'>x</mi>" errorCode:MMLParseErrorUnexpectedElement];
 	XCTAssertNotNil(Parse(parser, FractionXML(), NULL));
 }
 
-- (void)testStrictContentValidationIsUnavailable
+- (void)testStrictContentRejectsPresentation
 {
 	MML3Parser *parser = [[MML3Parser alloc] initWithOptions:0 atLocation:nil];
 	NSError *error = nil;
 	XCTAssertNil([parser parse:[FractionXML() dataUsingEncoding:NSUTF8StringEncoding]
 					mode:MMLParsingModeStrict error:&error]);
-	XCTAssertEqual(error.code, MMLParseErrorValidationUnavailable);
+	XCTAssertEqual(error.code, MMLParseErrorVerificationFailed);
+	XCTAssertEqualObjects(error.userInfo[MMLParseErrorElementNameKey], @"mfrac");
 }
 
 @end

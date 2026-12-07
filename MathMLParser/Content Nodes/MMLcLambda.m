@@ -6,7 +6,28 @@
 //
 
 #import "MMLcLambda.h"
+#import "MMLContentNode+Internal.h"
 
 @implementation MMLcLambda
+
+- (NSArray<MMLNode *> *)boundVars
+{
+	return self.boundVariableChildren;
+}
+
+- (NSArray<MMLNode *> *)domain
+{
+	return self.qualifierChildren;
+}
+
+- (MMLNode *)expression
+{
+	return self.argumentChildren.lastObject;
+}
+
+- (NSString *)localStructureRuleViolationForMode:(MMLParsingMode)mode
+{
+	return MMLContentSequenceRuleViolation(self.contents, 0, NO, YES, 1);
+}
 
 @end

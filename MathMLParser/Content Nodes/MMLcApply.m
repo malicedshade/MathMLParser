@@ -6,9 +6,8 @@
 //
 
 #import "MMLcApply.h"
+#import "MMLContentNode+Internal.h"
 #import "MMLNode+Internal.h"
-#import "MML3NodeNamesContentStrict.h"
-#import "MMLSemantics.h"
 
 @implementation MMLcApply
 
@@ -17,28 +16,40 @@
 	return self.contents;
 }
 
-+ (nullable instancetype)createWithExpressions:(nonnull NSArray<__kindof MMLNode *> *)exprs 
-								 andAttributes:(nonnull NSDictionary<NSString *,id> *)attrDict
+- (MMLNode *)operatorExpression
 {
-	return [[MMLcApply alloc] initWithExpressions:exprs andAttributes:attrDict];
+	return self.contents.firstObject;
 }
 
-- (nullable instancetype)initWithExpressions:(nonnull NSArray<__kindof MMLNode *> *)exprs 
-							   andAttributes:(nonnull NSDictionary<NSString *,id> *)attrDict
+- (NSArray<MMLNode *> *)boundVariables
 {
-	MMLNode *operatorNode = exprs.firstObject;
-	if ((![operatorNode isKindOfClass:MMLContentNode.class] &&
-		 ![operatorNode isKindOfClass:MMLSemantics.class]) ||
-		!MMLContentsAreMathExpressions(@[operatorNode]))
-		return nil;
+	return self.boundVariableChildren;
+}
 
-	for (id item in exprs)
-	{
-		if (![item isKindOfClass:MMLContentNode.class] && ![item isKindOfClass:MMLSemantics.class])
-			return nil;
-	}
+- (NSArray<MMLNode *> *)qualifiers
+{
+	return self.qualifierChildren;
+}
 
-	return [super initWithElementName:MMLcApplyElementName contents:exprs attributes:attrDict];
+- (NSArray<MMLNode *> *)arguments
+{
+	return self.argumentChildren;
+}
+
+- (NSArray<NSString *> *)strictContentAttributeNames
+{
+	return @[];
+}
+
+- (NSString *)localStructureRuleViolationForMode:(MMLParsingMode)mode
+{
+	if (!MMLIsContentExpression(self.contents.firstObject))
+		return @"The first child must be a Content operator expression.";
+
+	if (mode == MMLParsingModeStrict)
+		return MMLContentChildrenAreExpressions(self.contents)
+			? nil : @"Strict apply accepts an operator followed by Content arguments.";
+	return MMLContentSequenceRuleViolation(self.contents, 1, NO, NO, 0);
 }
 
 @end

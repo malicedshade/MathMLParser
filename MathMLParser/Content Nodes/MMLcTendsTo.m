@@ -6,7 +6,13 @@
 //
 
 #import "MMLcTendsTo.h"
+#import "MMLContentNode+Internal.h"
 
 @implementation MMLcTendsTo
+
+- (id)type
+{
+	return self.explicitAttributes[MMLcTypeAttributeName];
+}
 
 @end

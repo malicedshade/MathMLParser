@@ -6,7 +6,27 @@
 //
 
 #import "MMLcQuantifier.h"
+#import "MMLContentNode+Internal.h"
+#import "MMLNode+Internal.h"
 
 @implementation MMLcQuantifier
+
+- (instancetype)initWithType:(MMLQuantifierType)type
+{
+	NSArray<NSString *> *names = MMLContentElementNamesForClass(self.class);
+	if (type >= names.count)
+		return nil;
+	return [super initWithElementName:names[type] contents:@[] attributes:nil];
+}
+
++ (instancetype)createWithType:(MMLQuantifierType)type
+{
+	return [[self alloc] initWithType:type];
+}
+
+- (MMLQuantifierType)type
+{
+	return (MMLQuantifierType)[MMLContentElementNamesForClass(self.class) indexOfObject:self.localName];
+}
 
 @end

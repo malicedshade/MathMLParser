@@ -21,9 +21,9 @@
  */
 @interface MMLcLambda : MMLContentNode
 
-@property (strong, nullable, readonly) NSArray<__kindof MMLContentNode *> *boundVars;
-@property (strong, nullable, readonly) NSArray<__kindof MMLContentNode *> *domain;
-@property (strong, nullable, readonly) __kindof MMLContentNode *expression;
+@property (strong, nullable, readonly) NSArray<MMLNode *> *boundVars;
+@property (strong, nullable, readonly) NSArray<MMLNode *> *domain;
+@property (strong, nullable, readonly) MMLNode *expression;
 
 @end
 

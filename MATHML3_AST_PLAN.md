@@ -2,9 +2,9 @@
 
 ## Resume here
 
-- **Current milestone** — 4. Complete Presentation MathML.
-- **Next action** — On macOS, run the `MathMLParser` scheme’s XCTest suite. Record the results before starting milestone 5.
-- **Last verified** — Milestones 1 through 4 have source changes in place. Linux Clang syntax and Xcode project wiring checks passed. The Presentation registry and the fixtures cover the same 40 tags. Running XCTest on macOS is pending.
+- **Current milestone** — 5. Complete Full and Strict Content MathML.
+- **Next action** — On macOS, run the `MathMLParser` scheme’s XCTest suite. Record the results before starting milestone 6.
+- **Last verified** — Milestones 1 through 5 have source changes in place. Content nodes expose local validation through one method, and the tree validator calls it while walking the AST. Linux Clang syntax and Xcode project wiring checks passed. The registries and fixtures cover 40 Presentation tags and 149 Content tags. Running XCTest on macOS is pending.
 - **Open decisions** — Which valid MathML documents to use as fixtures and how to package schema and entity resources for offline use.
 
 Check off a task when its acceptance check passes. Before pausing, update this section with the next concrete action, the last check and result, and any blocker. Record the relevant commit or fixture beside the milestone when it is available.
@@ -88,11 +88,14 @@ The `Milestone4Tests` cases cover all 40 Presentation tags, contextual mathvaria
 - [ ] Replace the first-item-only storage in `MMLcNumber`, `MMLcIdentifier`, and `MMLcSymbol` with ordered contents. Represent `sep` at its source position so rational, scientific, and complex forms retain every component. Store `cbytes` as Base64 text with a byte-data view or as byte data with the original text retained.
 - [ ] Wire the remaining operators, constants, constructors, binders, and qualifiers to their existing classes or shared representations. Add the missing `naturalnumbers` mapping and audit the tag inventory against the normative grammar.
 - [ ] Use the existing `mode:` parameter on `parse:mode:error:` to select the validation profile. `MMLParsingModeDefault` selects Full MathML 3, including Presentation, Content, and permitted mixed markup. `MMLParsingModeStrict` selects the Strict Content profile.
-- [ ] Use one parser, one AST model, and a shared validator that takes the selected profile. Run it before returning the AST and make the same validator reusable after subtree edits. Check `cn` type and text rules, permitted symbol and binding forms, and qualifier placement. Return an error that identifies the offending element and rule for a profile violation.
-- [ ] Preserve `id`, `xref`, and `share` references. Validate local sharing according to the spec, including the acyclicity rule, while retaining reference nodes in the AST.
+- [ ] Give Content nodes a common `validationRuleViolationForMode:` method. Keep shared profile and attribute rules on `MMLContentNode`. Each concrete node checks its own contents, including where its child elements can appear. Constructors and subtree replacement reuse these local rules.
+- [ ] Have `MML3Validator` walk the tree and call each Content node's validation method. Run it before returning the AST and make it reusable after subtree edits. Report the offending element and rule on failure.
+- [ ] Preserve `id`, `xref`, and `share` references. Let `MML3Validator` check duplicate IDs, resolve same-document share targets, and detect cycles while retaining reference nodes in the AST.
 - [ ] Run the same fixtures through `parse:mode:error:` in both modes and assert the expected result for each profile. Include a typed integer that passes both, a rational `cn` with `sep` that passes Full and fails Strict, and a child placement that fails both.
 
-**Acceptance check** — Parse applications, bindings, qualifiers, constructor forms, a rational `cn`, a `cbytes` payload longer than eight bytes, and a local `share`. Verify the expected result for each fixture in both modes, including the offending element and rule for a Strict profile violation. Verify that the shared validator can recheck an edited tree.
+**Acceptance check** — Parse applications, bindings, qualifiers, constructor forms, a rational `cn`, a `cbytes` payload longer than eight bytes, and a local `share`. Verify the expected result for each fixture in both modes, including the offending element and rule for a Strict profile violation. Verify that a direct node check reports the same local rule as the tree walk, and that revalidating an edited tree catches a missing share target.
+
+The `Milestone5Tests` cases exercise the Content inventory, run profile fixtures in both modes, and check local validation separately from reference validation. External references remain URIs in the AST. Parsing semantics and annotations belongs to milestone 6. Complete attribute grammar validation belongs to milestone 7.
 
 ## 6. Complete mixed and parallel markup
 

@@ -6,37 +6,46 @@
 //
 
 #import "MMLcIdentifier.h"
-#import "MMLNode+Internal.h"
-#import "MML3NodeNamesContent.h"
-
-@interface MMLcIdentifier()
-
-@property (readwrite) NSString *type;
-@property (readwrite) id content;
-
-@end
+#import "MMLContentNode+Internal.h"
 
 @implementation MMLcIdentifier
 
-+ (nullable instancetype)createWithExpressions:(nonnull NSArray<__kindof MMLNode *> *)exprs 
-								 andAttributes:(nonnull NSDictionary<NSString *,id> *)attrDict
+- (NSString *)type
 {
-	return [[MMLcIdentifier alloc] initWithExpressions:exprs
-										 andAttributes:attrDict];
+	return self.explicitAttributes[MMLcTypeAttributeName];
 }
 
-- (nullable instancetype)initWithExpressions:(nonnull NSArray<__kindof MMLNode *> *)exprs 
-							   andAttributes:(nonnull NSDictionary<NSString *,id> *)attrDict
+- (id)content
 {
-	self = [super initWithElementName:MMLcIdentifiertifierElementName contents:exprs attributes:attrDict];
-	
-	if(self)
+	// NOTE: A single item keeps its original type. Compound tokens expose every item.
+	return self.contents.count > 1 ? self.contents : self.contents.firstObject;
+}
+
+- (NSArray<NSString *> *)strictContentAttributeNames
+{
+	return @[MMLcTypeAttributeName];
+}
+
+- (NSString *)localStructureRuleViolationForMode:(MMLParsingMode)mode
+{
+	if (mode == MMLParsingModeStrict)
 	{
-		[self setContent:self.contents.firstObject];
-		[self setType:[self.explicitAttributes objectForKey:MMLcTypeAttributeName]];
+		if (!MMLContentChildrenAreText(self.contents))
+			return @"A Strict Content token accepts text only.";
+
+		id type = self.explicitAttributes[MMLcTypeAttributeName];
+		if (type && ![@[@"integer", @"rational", @"real", @"complex", @"complex-polar",
+			@"complex-cartesian", @"constant", @"function", @"vector", @"list", @"set", @"matrix"] containsObject:type])
+			return @"The ci type is outside the Strict Content vocabulary.";
+		return nil;
 	}
-	
-	return self;
+
+	for (id item in self.contents)
+	{
+		if (![item isKindOfClass:NSString.class] && !MMLIsPresentationTokenChild(item))
+			return @"This Content token accepts text or Presentation expressions.";
+	}
+	return nil;
 }
 
 @end

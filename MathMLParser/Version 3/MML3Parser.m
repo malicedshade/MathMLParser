@@ -8,6 +8,8 @@
 #import "MML3Parser.h"
 #import "MMLNode+Internal.h"
 #import "MMLPresentationNode+Internal.h"
+#import "MMLContentNode+Internal.h"
+#import "MML3Validator.h"
 #import "MMLpToken.h"
 
 static NSError *MML3ParseError(NSInteger code, NSString *description, NSError *underlyingError)
@@ -16,6 +18,17 @@ static NSError *MML3ParseError(NSInteger code, NSString *description, NSError *u
 																	 forKey:NSLocalizedDescriptionKey];
 	details[NSUnderlyingErrorKey] = underlyingError;
 	return [NSError errorWithDomain:MMLParseErrorDomain code:code userInfo:details];
+}
+
+static NSError *MML3StructuralError(NSString *name, NSInteger line, NSString *rule)
+{
+	return [NSError errorWithDomain:MMLParseErrorDomain
+							   code:MMLParseErrorVerificationFailed
+						   userInfo:@{
+		NSLocalizedDescriptionKey: [NSString stringWithFormat:@"Invalid <%@> at line %ld. %@", name, (long)line, rule],
+		MMLParseErrorElementNameKey: name,
+		MMLParseErrorRuleKey: rule
+	}];
 }
 
 @interface MML3ParseFrame : NSObject
@@ -48,7 +61,8 @@ static NSError *MML3ParseError(NSInteger code, NSString *description, NSError *u
 		_name = [name copy];
 		_attributes = [attributes copy];
 		_contents = [NSMutableArray new];
-		_token = [nodeClass isSubclassOfClass:MMLpToken.class] && ![name isEqualToString:MMLSpaceElementName];
+		_token = ([nodeClass isSubclassOfClass:MMLpToken.class] && ![name isEqualToString:MMLSpaceElementName]) ||
+			MMLContentAllowsText(name);
 	}
 	return self;
 }
@@ -117,7 +131,7 @@ e.g.:
 
 #pragma mark - NSXMLParserDelegate
 
-- (void)parser:(NSXMLParser *)parser
+- (void) parser:(NSXMLParser *)parser
 didStartElement:(NSString *)elementName
    namespaceURI:(NSString *)namespaceURI
   qualifiedName:(NSString *)qName
@@ -136,7 +150,8 @@ didStartElement:(NSString *)elementName
 		return;
 	}
 
-	Class nodeClass = isRoot ? MMLMathNode.class : MMLPresentationNodeClasses()[elementName];
+	Class nodeClass = isRoot ? MMLMathNode.class
+		: (MMLPresentationNodeClasses()[elementName] ?: MMLContentClassForElement(elementName));
 	if (!nodeClass)
 	{
 		NSString *description = [NSString stringWithFormat:@"MathML element <%@> at line %ld is outside the supported subset.",
@@ -163,11 +178,7 @@ didStartElement:(NSString *)elementName
 	if (frame.isToken)
 		[frame appendText:string];
 	else if (frame && [string stringByTrimmingCharactersInSet:self.xmlWhitespace].length)
-	{
-		NSString *description = [NSString stringWithFormat:@"Unexpected text in <%@> at line %ld.",
-			frame.name, (long)parser.lineNumber];
-		self.error = MML3ParseError(MMLParseErrorVerificationFailed, description, nil);
-	}
+		self.error = MML3StructuralError(frame.name, parser.lineNumber, @"This element does not accept text.");
 }
 
 - (void)parser:(NSXMLParser *)parser foundIgnorableWhitespace:(NSString *)whitespaceString
@@ -187,7 +198,7 @@ didStartElement:(NSString *)elementName
 		self.error = MML3ParseError(MMLParseErrorMalformedXML, @"The parser could not decode a CDATA section.", nil);
 }
 
-- (void)parser:(NSXMLParser *)parser
+- (void) parser:(NSXMLParser *)parser
   didEndElement:(NSString *)elementName
    namespaceURI:(NSString *)namespaceURI
   qualifiedName:(NSString *)qName
@@ -196,13 +207,29 @@ didStartElement:(NSString *)elementName
 		return;
 
 	MML3ParseFrame *frame = self.frames.lastObject;
-	id<MMLNodeCommonMethods> allocatedNode = [frame.nodeClass alloc];
-	MMLNode *node = [allocatedNode initWithExpressions:frame.contents andAttributes:frame.attributes];
+	MMLNode *node;
+	if ([frame.nodeClass isSubclassOfClass:MMLContentNode.class])
+		node = MMLCreateContentNode(frame.name, frame.contents, frame.attributes);
+	else
+	{
+		id<MMLNodeCommonMethods> allocatedNode = [frame.nodeClass alloc];
+		node = [allocatedNode initWithExpressions:frame.contents andAttributes:frame.attributes];
+	}
 	if (!node)
 	{
-		NSString *description = [NSString stringWithFormat:@"Invalid contents in <%@> at line %ld.",
-			frame.name, (long)parser.lineNumber];
-		self.error = MML3ParseError(MMLParseErrorVerificationFailed, description, nil);
+		if ([frame.name isEqual:MMLMathElementName])
+		{
+			for (MMLNode *child in frame.contents)
+			{
+				if (!MMLIsMathExpression(child))
+				{
+					self.error = MML3StructuralError(child.localName, parser.lineNumber,
+						@"Only complete MathML expressions may appear directly inside math.");
+					return;
+				}
+			}
+		}
+		self.error = MML3StructuralError(frame.name, parser.lineNumber, @"Invalid child sequence or required attribute.");
 		return;
 	}
 
@@ -249,10 +276,10 @@ didStartElement:(NSString *)elementName
 						   mode:(MMLParsingMode)mode
 						  error:(NSError * _Nullable * _Nullable)err
 {
-	if (mode != MMLParsingModeDefault)
+	if (mode != MMLParsingModeDefault && mode != MMLParsingModeStrict)
 	{
 		if (err)
-			*err = MML3ParseError(MMLParseErrorValidationUnavailable, @"Only the default validation mode is implemented for this subset.", nil);
+			*err = MML3ParseError(MMLParseErrorValidationUnavailable, @"Unknown MathML validation profile.", nil);
 		return nil;
 	}
 
@@ -279,6 +306,9 @@ didStartElement:(NSString *)elementName
 			*err = session.error ?: MML3ParseError(MMLParseErrorUnexpectedElement, @"The document has no MathML root.", nil);
 		return nil;
 	}
+
+	if (![MML3Validator validateMathNode:session.root mode:mode error:err])
+		return nil;
 
 	// Building and returning a populated AST is a later milestone.
 	// NOTE: The initial Presentation subset now returns its populated AST.

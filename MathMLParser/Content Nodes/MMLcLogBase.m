@@ -6,7 +6,18 @@
 //
 
 #import "MMLcLogBase.h"
+#import "MMLContentNode+Internal.h"
 
 @implementation MMLcLogBase
+
+- (MMLNode *)contExp
+{
+	return self.contents.firstObject;
+}
+
+- (NSString *)localStructureRuleViolationForMode:(MMLParsingMode)mode
+{
+	return MMLContentExpressionCountViolation(self.contents, 1);
+}
 
 @end

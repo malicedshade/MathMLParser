@@ -6,39 +6,123 @@
 //
 
 #import "MMLcNumber.h"
-#import "MMLNode+Internal.h"
-#import "MML3NodeNamesContentStrict.h"
+#import "MMLContentNode+Internal.h"
 
-@interface MMLcNumber()
+static BOOL MMLHasNumericDigits(NSString *text, NSUInteger radix, BOOL allowPoint)
+{
+	if (radix > 36)
+		return text.length > 0;
 
-@property (readwrite) NSString *type;
-@property (readwrite) NSUInteger base;
-@property (readwrite) id content;
-
-@end
+	BOOL digitSeen = NO;
+	for (NSUInteger index = 0; index < text.length; index++)
+	{
+		unichar character = [text characterAtIndex:index];
+		if (index == 0 && (character == '+' || character == '-'))
+			continue;
+		if (character == '.' && allowPoint)
+		{
+			allowPoint = NO;
+			continue;
+		}
+		NSUInteger digit = NSNotFound;
+		if (character >= '0' && character <= '9')
+			digit = character - '0';
+		else if (character >= 'a' && character <= 'z')
+			digit = character - 'a' + 10;
+		else if (character >= 'A' && character <= 'Z')
+			digit = character - 'A' + 10;
+		if (digit >= radix)
+			return NO;
+		digitSeen = YES;
+	}
+	return digitSeen;
+}
 
 @implementation MMLcNumber
 
-+ (nullable instancetype)createWithExpressions:(nonnull NSArray<__kindof MMLNode *> *)exprs 
-								 andAttributes:(nonnull NSDictionary<NSString *,id> *)attrDict
+- (NSString *)type
 {
-	return [[MMLcNumber alloc] initWithExpressions:exprs
-									 andAttributes:attrDict];
+	return self.explicitAttributes[MMLcTypeAttributeName] ?: @"real";
 }
 
-- (nullable instancetype)initWithExpressions:(nonnull NSArray<__kindof MMLNode *> *)exprs 
-							   andAttributes:(nonnull NSDictionary<NSString *,id> *)attrDict
-{ 
-	self = [super initWithElementName:MMLcNumberberElementName contents:exprs attributes:attrDict];
-	
-	if(self)
+- (id)content
+{
+	// NOTE: A single item keeps its original type. Compound tokens expose every item.
+	return self.contents.count > 1 ? self.contents : self.contents.firstObject;
+}
+
+- (NSUInteger)base
+{
+	id base = self.explicitAttributes[MMLBaseAttributeName];
+	return base ? (NSUInteger)[[base description] longLongValue] : 10;
+}
+
+- (NSArray<NSString *> *)strictContentAttributeNames
+{
+	return @[MMLcTypeAttributeName];
+}
+
+- (NSString *)localStructureRuleViolationForMode:(MMLParsingMode)mode
+{
+	BOOL strict = mode == MMLParsingModeStrict;
+	NSString *type = self.explicitAttributes[MMLcTypeAttributeName];
+	NSArray *strictTypes = @[@"integer", @"real", @"double", @"hexdouble"];
+	if (strict && (!type || ![strictTypes containsObject:type]))
+		return @"Strict cn requires type integer, real, double, or hexdouble.";
+
+	type = type ?: @"real";
+	id base = self.explicitAttributes[MMLBaseAttributeName];
+	NSString *baseText = base ? MMLContentTrimXMLWhitespace([base description]) : @"10";
+	long long baseValue = baseText.longLongValue;
+	if (baseValue < 2 || !MMLContentTextMatchesPattern(baseText, @"\\A\\+?[0-9]+\\z"))
+		return @"cn base must be an integer of at least two.";
+	NSUInteger radix = (NSUInteger)baseValue;
+
+	NSMutableArray<NSString *> *parts = [NSMutableArray new];
+	NSMutableString *text = [NSMutableString new];
+	BOOL hasPresentation = NO;
+	for (id item in self.contents)
 	{
-		[self setContent:self.contents.firstObject];
-		[self setType:[self.explicitAttributes objectForKey:MMLcTypeAttributeName]];
-		[self setBase:[[self.explicitAttributes objectForKey:MMLBaseAttributeName] unsignedIntegerValue]];
+		if ([item isKindOfClass:NSString.class])
+			[text appendString:item];
+		else if (!strict && MMLContentChildHasName(item, @"sep"))
+		{
+			[parts addObject:MMLContentTrimXMLWhitespace(text)];
+			[text setString:@""];
+		}
+		else if (!strict && MMLIsPresentationTokenChild(item))
+			hasPresentation = YES;
+		else
+			return strict ? @"Strict cn accepts text only." : @"cn accepts text, sep, or Presentation expressions.";
 	}
-	
-	return self;
+	[parts addObject:MMLContentTrimXMLWhitespace(text)];
+
+	BOOL pair = [@[@"rational", @"e-notation", @"complex-cartesian", @"complex-polar"] containsObject:type];
+	if (pair && parts.count != 2)
+		return @"This cn type requires two components separated by one sep.";
+	if (!pair && [strictTypes containsObject:type] && parts.count != 1)
+		return @"This cn type requires a single component.";
+
+	if (hasPresentation)
+		return nil;
+	NSString *first = parts.firstObject;
+	NSString *second = parts.lastObject;
+	BOOL valid = YES;
+	if ([type isEqual:@"integer"])
+		valid = MMLHasNumericDigits(first, radix, NO);
+	else if ([type isEqual:@"real"])
+		valid = MMLHasNumericDigits(first, radix, YES);
+	else if ([type isEqual:@"double"])
+		valid = MMLContentTextMatchesPattern(first, @"\\A(?:[+-]?(?:[0-9]+(?:\\.[0-9]*)?|\\.[0-9]+)(?:[eE][+-]?[0-9]+)?|INF|-INF|NaN)\\z");
+	else if ([type isEqual:@"hexdouble"])
+		valid = MMLContentTextMatchesPattern(first, @"\\A[0-9A-Fa-f]{16}\\z");
+	else if ([type isEqual:@"rational"])
+		valid = MMLHasNumericDigits(first, radix, NO) && MMLHasNumericDigits(second, radix, NO);
+	else if ([type isEqual:@"e-notation"])
+		valid = MMLHasNumericDigits(first, 10, YES) && MMLHasNumericDigits(second, 10, NO);
+	else if (pair)
+		valid = MMLHasNumericDigits(first, 10, YES) && MMLHasNumericDigits(second, 10, YES);
+	return valid ? nil : @"The cn text does not match its numeric type and base.";
 }
 
 @end

@@ -1,0 +1,160 @@
+#import "MML3Validator.h"
+#import "MMLContentNode+Internal.h"
+#import "MMLNode+Internal.h"
+#import "MMLPresentationNode.h"
+#import "MMLSemantics.h"
+#import "MMLcShare.h"
+
+NSString * const MMLParseErrorElementNameKey = @"MMLParseErrorElementName";
+NSString * const MMLParseErrorRuleKey = @"MMLParseErrorRule";
+
+static NSError *MMLValidationError(MMLNode *node, NSString *rule, MMLParsingMode mode)
+{
+	NSString *name = node.localName ?: @"math";
+	NSString *profile = mode == MMLParsingModeStrict ? @"Strict Content" : @"Full MathML 3";
+	return [NSError errorWithDomain:MMLParseErrorDomain
+							   code:MMLParseErrorVerificationFailed
+						   userInfo:@{
+		NSLocalizedDescriptionKey: [NSString stringWithFormat:@"%@ validation failed at <%@>. %@", profile, name, rule],
+		MMLParseErrorElementNameKey: name,
+		MMLParseErrorRuleKey: rule
+	}];
+}
+
+static NSError *MMLCheckTree(MMLNode *node, MMLParsingMode mode, NSMutableDictionary<NSString *, MMLNode *> *identifiers,
+							NSMutableArray<MMLcShare *> *shares)
+{
+	if (![node.namespaceURI isEqualToString:MMLNamespaceValueString])
+		return MMLValidationError(node, @"Expected the MathML namespace.", mode);
+
+	if (node.ID.length)
+	{
+		if (identifiers[node.ID])
+			return MMLValidationError(node, @"The id occurs more than once in this math tree.", mode);
+		identifiers[node.ID] = node;
+	}
+
+	if ([node isKindOfClass:MMLContentNode.class])
+	{
+		NSString *rule = [(MMLContentNode *)node validationRuleViolationForMode:mode];
+		if (rule)
+			return MMLValidationError(node, rule, mode);
+		if ([node isKindOfClass:MMLcShare.class])
+			[shares addObject:(MMLcShare *)node];
+	}
+	else if (mode == MMLParsingModeStrict && ![node isKindOfClass:MMLMathNode.class] &&
+			 ![node isKindOfClass:MMLSemantics.class])
+		return MMLValidationError(node, @"Presentation markup is outside the Strict Content expression tree.", mode);
+
+	for (id child in node.contents)
+	{
+		if ([child isKindOfClass:MMLNode.class])
+		{
+			NSError *error = MMLCheckTree(child, mode, identifiers, shares);
+			if (error)
+				return error;
+		}
+	}
+	return nil;
+}
+
+static NSString *MMLLocalFragment(MMLcShare *share)
+{
+	NSURL *reference = share.src;
+	NSString *relative = reference.relativeString;
+	if ([relative hasPrefix:@"#"])
+		return [[relative substringFromIndex:1] stringByRemovingPercentEncoding];
+
+	NSURL *baseURL = [share constructionAttributes][MMLNodeBaseURLKey];
+	if (!baseURL)
+		return nil;
+	NSURLComponents *target = [NSURLComponents componentsWithURL:reference resolvingAgainstBaseURL:YES];
+	NSURLComponents *document = [NSURLComponents componentsWithURL:baseURL resolvingAgainstBaseURL:YES];
+	if (!document || !target.fragment)
+		return nil;
+
+	NSString *fragment = target.fragment;
+	target.fragment = nil;
+	document.fragment = nil;
+	return [target.URL isEqual:document.URL] ? fragment : nil;
+}
+
+static MMLNode *MMLFirstCycle(MMLNode *node, NSMapTable<MMLNode *, MMLNode *> *targets,
+							  NSHashTable<MMLNode *> *visiting, NSHashTable<MMLNode *> *finished)
+{
+	if ([visiting containsObject:node])
+		return node;
+	if ([finished containsObject:node])
+		return nil;
+
+	[visiting addObject:node];
+	MMLNode *target = [targets objectForKey:node];
+	if (target && MMLFirstCycle(target, targets, visiting, finished))
+		return node;
+	for (id child in node.contents)
+	{
+		if ([child isKindOfClass:MMLNode.class])
+		{
+			MMLNode *cycle = MMLFirstCycle(child, targets, visiting, finished);
+			if (cycle)
+				return cycle;
+		}
+	}
+	[visiting removeObject:node];
+	[finished addObject:node];
+	return nil;
+}
+
+@implementation MML3Validator
+
++ (BOOL)validateMathNode:(MMLMathNode *)root mode:(MMLParsingMode)mode error:(NSError **)error
+{
+	if (![root isKindOfClass:MMLMathNode.class] ||
+		(mode != MMLParsingModeDefault && mode != MMLParsingModeStrict))
+	{
+		if (error)
+			*error = MMLValidationError(root, @"Expected a math root and a known validation profile.", mode);
+		return NO;
+	}
+
+	NSMutableDictionary<NSString *, MMLNode *> *identifiers = [NSMutableDictionary new];
+	NSMutableArray<MMLcShare *> *shares = [NSMutableArray new];
+	NSError *failure = MMLCheckTree(root, mode, identifiers, shares);
+	if (failure)
+	{
+		if (error)
+			*error = failure;
+		return NO;
+	}
+
+	NSMapTable<MMLNode *, MMLNode *> *targets = [NSMapTable strongToStrongObjectsMapTable];
+	for (MMLcShare *share in shares)
+	{
+		NSString *fragment = MMLLocalFragment(share);
+		if (!fragment)
+			continue;
+		MMLNode *target = identifiers[fragment];
+		if (!MMLIsContentExpression(target))
+		{
+			if (error)
+				*error = MMLValidationError(share, @"The local share target must resolve to a Content expression by id.", mode);
+			return NO;
+		}
+		[targets setObject:target forKey:share];
+	}
+
+	if (targets.count)
+	{
+		MMLNode *cycle = MMLFirstCycle(root, targets, [NSHashTable hashTableWithOptions:NSHashTableObjectPointerPersonality],
+			[NSHashTable hashTableWithOptions:NSHashTableObjectPointerPersonality]);
+		if (cycle)
+		{
+			if (error)
+				*error = MMLValidationError(cycle, @"The local share references create a cycle.", mode);
+			return NO;
+		}
+	}
+	return YES;
+}
+
+@end

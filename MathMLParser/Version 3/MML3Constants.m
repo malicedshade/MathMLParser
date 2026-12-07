@@ -208,6 +208,7 @@ NSString * const MMLScaleProductElementName = @"scalarproduct";
 NSString * const MMLOutProductElementName = @"outerproduct";
 NSString * const MMLIntegerNumSetElementName = @"integers";
 NSString * const MMLRealNumSetElementName = @"reals";
+NSString * const MMLNaturalNumbersElementName = @"naturalnumbers";
 NSString * const MMLRationalNumSetElementName = @"rationals";
 NSString * const MMLComplexNumSetElementName = @"complexes";
 NSString * const MMLPrimeNumSetElementName = @"primes";

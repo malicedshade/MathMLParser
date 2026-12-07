@@ -6,56 +6,80 @@
 //
 
 #import "MMLcBindVar.h"
-#import "MMLNode+Internal.h"
-#import "MML3NodeNamesContentStrict.h"
+#import "MMLSemantics.h"
+#import "MMLContentNode+Internal.h"
+
 #import "MMLcIdentifier.h"
 
-@interface MMLcBindVar()
-
-@property (readwrite) id identifier;
-@property (readwrite) MMLcDegree *degree;
-
-@end
+static BOOL MMLIsIdentifierExpression(id item)
+{
+	if ([item isKindOfClass:MMLSemantics.class])
+		return MMLIsIdentifierExpression([item contents].firstObject);
+	return MMLContentChildHasName(item, @"ci") && MMLIsContentExpression(item);
+}
 
 @implementation MMLcBindVar
 
-+ (nullable instancetype)createWithIdentifier:(nullable id)iden
-									   degree:(nullable MMLcDegree *)degree
-								andAttributes:(nonnull NSDictionary<NSString *,id> *)attrDict
+- (id)identifier
 {
-	return [[MMLcBindVar alloc] initWithIdentifier:iden degree:degree andAttributes:attrDict];
-}
-
-- (nullable instancetype)initWithIdentifier:(nullable id)iden
-									 degree:(nullable MMLcDegree *)degree
-							  andAttributes:(nonnull NSDictionary<NSString *,id> *)attrDict
-{
-	if ((iden && ![iden isKindOfClass:MMLcIdentifier.class] &&
-		 ![iden isKindOfClass:MMLSemantics.class]) ||
-		(degree && ![degree isKindOfClass:MMLcDegree.class]))
-		return nil;
-
-	NSMutableArray *contents = [NSMutableArray new];
-	if (iden)
-		[contents addObject:iden];
-	if (degree)
-		[contents addObject:degree];
-	self = [super initWithElementName:MMLcBoundVariableElementName contents:contents attributes:attrDict];
-	
-	if(self)
+	for (MMLNode *child in self.contents)
 	{
-		[self setIdentifier:iden];
-		[self setDegree:degree];
+		if (![child isKindOfClass:MMLcDegree.class])
+			return child;
 	}
-	
-	return self;
+	return nil;
 }
 
-- (instancetype)nodeWithReplacementContents:(NSArray *)contents
+- (MMLcDegree *)degree
 {
-	return [[[self class] alloc] initWithIdentifier:self.identifier ? contents.firstObject : nil
-											degree:self.degree ? contents.lastObject : nil
-									 andAttributes:[self constructionAttributes]];
+	for (MMLNode *child in self.contents)
+	{
+		if ([child isKindOfClass:MMLcDegree.class])
+			return (MMLcDegree *)child;
+	}
+	return nil;
+}
+
++ (instancetype)createWithIdentifier:(id)iden
+							 degree:(MMLcDegree *)degree
+					  andAttributes:(NSDictionary<NSString *,id> *)attrDict
+{
+	return [[self alloc] initWithIdentifier:iden degree:degree andAttributes:attrDict];
+}
+
+- (instancetype)initWithIdentifier:(id)iden
+							degree:(MMLcDegree *)degree
+					 andAttributes:(NSDictionary<NSString *,id> *)attrDict
+{
+	if (!iden || (degree && ![degree isKindOfClass:MMLcDegree.class]))
+		return nil;
+	return [self initWithExpressions:degree ? @[iden, degree] : @[iden] andAttributes:attrDict];
+}
+
+- (NSArray<NSString *> *)strictContentAttributeNames
+{
+	return @[];
+}
+
+- (NSString *)localStructureRuleViolationForMode:(MMLParsingMode)mode
+{
+	NSArray *contents = self.contents;
+	if (mode == MMLParsingModeStrict)
+		return contents.count == 1 && MMLIsIdentifierExpression(contents.firstObject)
+			? nil : @"Strict bvar requires exactly one identifier.";
+
+	NSUInteger identifiers = 0;
+	NSUInteger degrees = 0;
+	for (id child in contents)
+	{
+		if (MMLIsIdentifierExpression(child))
+			identifiers++;
+		else if (MMLContentChildHasName(child, @"degree"))
+			degrees++;
+		else
+			return @"bvar accepts an identifier and an optional degree.";
+	}
+	return identifiers == 1 && degrees <= 1 ? nil : @"bvar requires an identifier and at most one degree.";
 }
 
 @end

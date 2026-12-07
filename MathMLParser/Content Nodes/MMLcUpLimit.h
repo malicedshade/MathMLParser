@@ -9,6 +9,6 @@
 
 @interface MMLcUpLimit : MMLContentNode
 
-@property (strong, nullable, readonly) __kindof MMLContentNode *contExp;
+@property (strong, nullable, readonly) MMLNode *contExp;
 
 @end

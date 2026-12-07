@@ -6,51 +6,36 @@
 //
 
 #import "MMLcBytes.h"
-#import "MMLNode+Internal.h"
-#import "MML3NodeNamesContentStrict.h"
-
-@interface MMLcBytes()
-
-@property (readwrite) NSNumber *base64;
-
-@end
+#import "MMLContentNode+Internal.h"
 
 @implementation MMLcBytes
 
-// NOTE: The legacy numeric constructors have no XML Base64 text to preserve.
-
-+ (nonnull instancetype)createWithBase64Binary:(NSUInteger)u64
+- (NSString *) base64Text
 {
-	return [[MMLcBytes alloc] initWithBase64Binary:u64];
+	return [self.contents componentsJoinedByString:@""];
 }
 
-- (nonnull instancetype)initWithBase64Binary:(NSUInteger)u64
+- (NSData *) data
 {
-	self = [super initWithElementName:MMLcBytesElementName contents:@[] attributes:nil];
-	
-	if(self)
-	{
-		[self setBase64:@(u64)];
-	}
-	
-	return self;
+	NSCharacterSet *whitespace = [NSCharacterSet characterSetWithCharactersInString:@" \t\r\n"];
+	NSString *encoded = [[self.base64Text componentsSeparatedByCharactersInSet:whitespace] componentsJoinedByString:@""];
+
+	return [[NSData alloc] initWithBase64EncodedString:encoded options:0];
 }
 
-+ (nonnull instancetype)createWithBase64Number:(nonnull NSNumber *)n64
+- (instancetype) initWithBase64Text:(NSString *)text andAttributes:(NSDictionary<NSString *,id> *)attributes
 {
-	return [[MMLcBytes alloc] initWithBase64Number:n64];
+	return [self initWithExpressions:@[text] andAttributes:attributes];
 }
 
-- (nonnull instancetype)initWithBase64Number:(nonnull NSNumber *)n64
+- (NSArray<NSString *> *)strictContentAttributeNames
 {
-	self = [super initWithElementName:MMLcBytesElementName contents:@[] attributes:nil];
-	
-	if(self)
-	{
-		[self setBase64:n64];
-	}
-	
-	return self;
+	return @[];
+}
+
+- (NSString *)localStructureRuleViolationForMode:(MMLParsingMode)mode
+{
+	return MMLContentChildrenAreText(self.contents) && self.data ? nil : @"cbytes requires valid Base64 text.";
 }
 
 @end

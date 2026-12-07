@@ -6,6 +6,8 @@
 //
 
 #import "MMLcNaryArith.h"
+#import "MMLContentNode+Internal.h"
+#import "MMLNode+Internal.h"
 #import "MMLNode+Internal.h"
 #import "MML3NodeNamesContent.h"
 
@@ -19,21 +21,20 @@
 - (instancetype)initWithType:(MMLNaryArithType)type
 			   andAttributes:(NSDictionary<NSString *, id> *)attributes
 {
-	NSArray<NSString *> *elementNames = @[
-		MMLPlusElementName, MMLTimesElementName, MMLGCDElementName, MMLLCMElementName
-	];
-	if (type >= elementNames.count)
+	NSArray<NSString *> *names = MMLContentElementNamesForClass(self.class);
+	if (type >= names.count)
 		return nil;
-
-	self = [super initWithElementName:elementNames[type] contents:@[] attributes:attributes];
-	if (self)
-		_type = type;
-	return self;
+	return [super initWithElementName:names[type] contents:@[] attributes:attributes];
 }
 
 + (instancetype)createWithType:(MMLNaryArithType)type
 {
 	return [[self alloc] initWithType:type];
+}
+
+- (MMLNaryArithType)type
+{
+	return (MMLNaryArithType)[MMLContentElementNamesForClass(self.class) indexOfObject:self.localName];
 }
 
 @end

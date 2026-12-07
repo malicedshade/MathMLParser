@@ -166,6 +166,7 @@ FOUNDATION_EXPORT NSString * const MMLOutProductElementName;
 // Constants Sets
 FOUNDATION_EXPORT NSString * const MMLIntegerNumSetElementName;
 FOUNDATION_EXPORT NSString * const MMLRealNumSetElementName;
+FOUNDATION_EXPORT NSString * const MMLNaturalNumbersElementName;
 FOUNDATION_EXPORT NSString * const MMLRationalNumSetElementName;
 FOUNDATION_EXPORT NSString * const MMLComplexNumSetElementName;
 FOUNDATION_EXPORT NSString * const MMLPrimeNumSetElementName;

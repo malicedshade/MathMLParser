@@ -24,6 +24,6 @@ typedef NS_ENUM(NSUInteger, MMLNaryConstructorType) {
 @property (strong, nullable, readonly) NSArray<MMLcBindVar *> *bounds;
 @property (strong, nullable, readonly) NSArray *domains;
 /// `ContExp = semantics-contexp | cn | ci | csymbol | apply | bind | share | cerror | cbytes | cs`
-@property (strong, nullable, readonly) NSArray<__kindof MMLContentNode *> *expressions;
+@property (strong, nullable, readonly) NSArray<MMLNode *> *expressions;
 
 @end

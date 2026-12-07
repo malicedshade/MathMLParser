@@ -22,5 +22,11 @@
  */
 @property (strong, nullable, readonly) NSArray<__kindof MMLNode *> *expressions;
 
+@property (strong, readonly, nonnull) MMLNode *operatorExpression;
+@property (strong, readonly, nonnull) NSArray<MMLNode *> *boundVariables;
+@property (strong, readonly, nonnull) NSArray<MMLNode *> *qualifiers;
+@property (strong, readonly, nonnull) NSArray<MMLNode *> *arguments;
+@property (strong, readonly, nullable) MMLNode *body;
+
 @end
 

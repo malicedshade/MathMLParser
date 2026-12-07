@@ -6,8 +6,8 @@
 //
 
 #import "MMLcBind.h"
+#import "MMLContentNode+Internal.h"
 #import "MMLNode+Internal.h"
-#import "MML3NodeNamesContentStrict.h"
 
 @implementation MMLcBind
 
@@ -16,16 +16,44 @@
 	return self.contents;
 }
 
-+ (nullable instancetype)createWithExpressions:(nonnull NSArray<__kindof MMLNode *> *)exprs 
-								 andAttributes:(nonnull NSDictionary<NSString *,id> *)attrDict
+- (MMLNode *)operatorExpression
 {
-	return [[MMLcBind alloc] initWithExpressions:exprs andAttributes:attrDict];
+	return self.contents.firstObject;
 }
 
-- (nullable instancetype)initWithExpressions:(nonnull NSArray<__kindof MMLNode *> *)exprs 
-							   andAttributes:(nonnull NSDictionary<NSString *,id> *)attrDict
+- (NSArray<MMLNode *> *)boundVariables
 {
-	return [super initWithElementName:MMLcBindElementName contents:exprs attributes:attrDict];
+	return self.boundVariableChildren;
+}
+
+- (NSArray<MMLNode *> *)qualifiers
+{
+	return self.qualifierChildren;
+}
+
+- (NSArray<MMLNode *> *)arguments
+{
+	return self.argumentChildren;
+}
+
+
+- (MMLNode *)body
+{
+	return self.arguments.lastObject;
+}
+
+- (NSArray<NSString *> *)strictContentAttributeNames
+{
+	return @[];
+}
+
+- (NSString *)localStructureRuleViolationForMode:(MMLParsingMode)mode
+{
+	if (!MMLIsContentExpression(self.contents.firstObject))
+		return @"The first child must be a Content operator expression.";
+
+	BOOL strict = mode == MMLParsingModeStrict;
+	return MMLContentSequenceRuleViolation(self.contents, 1, strict, NO, strict ? 1 : 0);
 }
 
 @end

@@ -13,7 +13,7 @@
 @property (strong, nullable, readonly) NSString *type;
 
 /// Actual content.
-@property (strong, nullable, readonly) NSArray<__kindof MMLContentNode *> *expressions;
+@property (strong, nullable, readonly) NSArray<MMLNode *> *expressions;
 @property (strong, nullable, readonly) NSArray<__kindof MMLcBindVar *> *bounds;
 /**
  @code
