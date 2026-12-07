@@ -19,6 +19,14 @@ Using the library is easy:
 	4. If all goes well, the return value will be your tree stored in a `MMLMathNode` object. Otherwise you'll get nil as a return value, and an error if you supply a reference to an `NSError`. Before parsing, your MathML data will be verified to make sure it's well formed.
 	5. Additional work is required beyond the tree. For my usecase, I needed text printed in a certain way but that's unique to me. I just left out any futher interaction becuase if you're using this you're going to have your way of handling things anyway. The way I'd probably do it is going through the node classes and adding functions that generate the stuff you need which allows you to call your method from the root node and have it cascade.
 
+### MathML 3 XML and named characters
+
+`MML3Parser` uses SAX2 callbacks from libxml2 to build its Objective-C tree. Link `libxml2` (`-lxml2`) when using the static library. The named character data is built into the library and can be used offline without copying resources into the host app.
+
+Standalone MathML 3 XML can use literal Unicode, numeric references, and the five predefined XML entities without a DOCTYPE. To use MathML named entities such as `&InvisibleTimes;`, declare the W3C MathML 3 DTD. Use `SYSTEM` with `http://www.w3.org/Math/DTD/mathml3/mathml3.dtd` or its HTTPS equivalent. You can also use `PUBLIC` with the exact public identifier `-//W3C//DTD MathML 3.0//EN` and one of those system identifiers. The declaration name must match the qualified `math` root name.
+
+The parser recognizes those identifiers in both Full and Strict modes and resolves only the embedded character definitions. Other DOCTYPEs, internal subsets, and undeclared names produce XML errors. The parser never follows input-supplied DTD identifiers to files or network locations. [W3C character definitions and license](Tests/Resources/MathML3/SOURCES.md)
+
 ## Why only versions 2 and 3?
 No one uses version 1 at this point and its not even an XML specification anyway. Version 2 is practically in the grave but I imagine some books are old enough that they were never updated. Version 3 is what's currently recommended so that obvious. Version 4 is still in working draft, though that's looking to be the superior version when it releases.
 

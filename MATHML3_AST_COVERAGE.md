@@ -4,6 +4,16 @@ Use the [normative MathML 3 Relax NG grammar](https://www.w3.org/TR/MathML3/appe
 
 A named class here means that its constructor populates the shared tree. **Snapshot** means the node retains explicitly supplied constructor attributes. XML extraction and complete attribute validation have their own checks. A dash marks work still to track. The listed XCTest fixtures are authored and await a macOS test run.
 
+## Milestone 5a grammar comparison
+
+`Milestone5aTests` compares the same XML inputs using `MML3Parser` and the pinned Full and Strict Content Relax NG schemas. Three differences appeared in the existing milestone 5 fixtures. The schema accepts fractional text in an integer `cn`, digits outside a declared base, and a rational `cn` without `sep`. The AST applies the Content number rules and rejects all three. The comparison also records that the AST currently accepts a Presentation `mathvariant` value outside the schema’s enumeration. The attribute audit in milestone 7 will address that case.
+
+Keep whole-tree reference checks in `Milestone5Tests`. A missing same-document `share` target, a `share` back to an ancestor, and two `share` nodes pointing at each other each pass the local schema checks. `MML3Validator` checks the links across the AST. Both the schema and the validator reject duplicate IDs in the existing fixture.
+
+The XML input policy rejects caller-supplied DTD declarations other than the supported W3C MathML 3 declaration without an internal subset. Test fixtures for this policy are separate from the grammar comparisons.
+
+## Element inventory
+
 | Element | Profile | Constructed representation | Explicit attributes | Child rules | Fixture |
 | --- | --- | --- | --- | --- | --- |
 | `abs` | Full Content | `MMLcUnaryArith` | XML strings retained | Empty operator or constant | `Milestone5Tests` |

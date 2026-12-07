@@ -59,6 +59,9 @@ NS_ASSUME_NONNULL_BEGIN
 // Strict Content validation will be added separately.
 // NOTE: Presentation element construction is available for all Presentation tags.
 // NOTE: The existing mode parameter now selects Full or Strict Content checks.
+// NOTE: The parser checks XML well-formedness while building nodes, then validates the resulting tree.
+// NOTE: The W3C MathML 3 DOCTYPE enables the embedded named character entities in either mode.
+// Other DOCTYPEs and internal subsets are rejected. External identifiers are never fetched.
 - (nullable MMLMathNode *)parse:(NSData *)xmlData
 						   mode:(MMLParsingMode)mode
 						  error:(NSError * _Nullable * _Nullable)err;

@@ -2,10 +2,10 @@
 
 ## Resume here
 
-- **Current milestone** — 5. Complete Full and Strict Content MathML.
-- **Next action** — On macOS, run the `MathMLParser` scheme’s XCTest suite. Record the results before starting milestone 6.
-- **Last verified** — Milestones 1 through 5 have source changes in place. Content nodes expose local validation through one method, and the tree validator calls it while walking the AST. Linux Clang syntax and Xcode project wiring checks passed. The registries and fixtures cover 40 Presentation tags and 149 Content tags. Running XCTest on macOS is pending.
-- **Open decisions** — Which valid MathML documents to use as fixtures and how to package schema and entity resources for offline use.
+- **Current milestone** — 5a. Establish offline grammar checks and named-entity handling.
+- **Next action** — Verify the Foundation named-entity approach with a focused macOS XCTest, then replace the direct libxml2 backend in milestone 5a. Run the `MathMLParser` scheme’s XCTest suite on macOS before starting milestone 6.
+- **Last verified** — Linux Clang syntax and Xcode project wiring checks passed. Offline Relax NG checks ran on the milestone 5 profile fixtures. The first 5a implementation uses libxml2 directly. Linux probes for that implementation matched the W3C entity values and observed zero external loads. The Foundation backend and native XCTest acceptance are pending.
+- **Open decisions** — Which Foundation approach to use for supplying approved entity definitions during parsing, and which W3C test cases to import for milestone 8.
 
 Check off a task when its acceptance check passes. Before pausing, update this section with the next concrete action, the last check and result, and any blocker. Record the relevant commit or fixture beside the milestone when it is available.
 
@@ -15,9 +15,11 @@ Treat existing source comments as documentation. Preserve their wording and keep
 
 ## Definition of done
 
-`MML3Parser` returns an editable Objective-C tree rooted at `MMLMathNode` for standalone MathML 3 XML. The tree represents Presentation MathML, Full Content MathML, Strict Content MathML, and the combinations permitted by MathML 3. It preserves the element names and namespaces, explicit attributes, ordered children, significant text, references, and alternate branches. Named child roles such as numerator, denominator, and exponent are available alongside generic traversal.
+`MML3Parser` builds an Objective-C AST rooted at `MMLMathNode` for standalone MathML 3 XML. The tree represents Presentation MathML, Full Content MathML, Strict Content MathML, and the combinations permitted by MathML 3. It preserves the element names and namespaces, explicit attributes, ordered children, significant text, references, and alternate branches. Named child roles such as numerator, denominator, and exponent are available alongside generic traversal.
 
-Fidelity is measured after XML parsing. Equivalent entity spellings, namespace prefix choices, and attribute order can vary. The work ends at the AST and its validation and editing APIs. Text transliteration, visual layout, extraction from host HTML, evaluation of the mathematics, and conversion from Full to Strict Content are separate work.
+Fidelity is measured after XML parsing. Equivalent entity spellings, namespace prefix choices, and attribute order can vary. The work covers building, traversing, and validating the AST. Document editing, text transliteration, visual layout, extraction from host HTML, evaluation of the mathematics, and conversion from Full to Strict Content are separate work.
+
+Use Foundation and Cocoa APIs in the runtime library. Prefer `NSXMLParser` to build the AST directly from XML events. Keep `NSXMLDocument` DTD validation as a last resort for a specific compatibility need that the existing validation path cannot cover. A separate XML document tree would duplicate the AST's storage during parsing, so ordinary parsing and validation should use a single tree.
 
 ## Test workflow
 
@@ -65,7 +67,7 @@ Run `Milestone2Tests` in the shared XCTest suite.
 - [ ] Replace the synchronized parser stacks with one frame per open element. Collect ordered text and children, coalesce adjacent character callbacks, construct each node on close, and attach it to its parent. Return the root only after a successful parse.
 - [ ] Dispatch by namespace URI and local name. Handle both default and prefixed MathML namespaces. Preserve significant token text, Unicode and invisible operators, and CDATA text. Apply whitespace rules according to element context.
 - [ ] Connect constructors for `math`, `mrow`, `mi`, `mn`, `mo`, `mfrac`, and `msup`. Validate child counts and check that the document root is `math`.
-- [ ] Remove the mandatory DTD preflight from the basic parse path. Use XML well-formedness and the subset's structural checks here, then complete the validation and entity policy in milestone 7.
+- [ ] Remove the mandatory DTD preflight from the basic parse path. Use XML well-formedness and the subset's structural checks here. Add offline grammar comparisons and named-entity handling in milestone 5a.
 
 **Acceptance check** — Parse the stacked fraction for `(x² + 1)/3`. Verify both fraction slots, the superscript slot, and traversal order. Replace the exponent and traverse the resulting tree. Check malformed XML, a fraction with a missing denominator, and a successful parse after a failure on the same parser instance.
 
@@ -87,8 +89,8 @@ The `Milestone4Tests` cases cover all 40 Presentation tags, contextual mathvaria
 - [ ] Finish the Content core: `apply`, `bind`, `bvar`, `ci`, `cn`, `csymbol`, `cs`, `cbytes`, `cerror`, and `share`. Expose distinct roles for the operator, arguments, bound variables, qualifiers, and body where applicable.
 - [ ] Replace the first-item-only storage in `MMLcNumber`, `MMLcIdentifier`, and `MMLcSymbol` with ordered contents. Represent `sep` at its source position so rational, scientific, and complex forms retain every component. Store `cbytes` as Base64 text with a byte-data view or as byte data with the original text retained.
 - [ ] Wire the remaining operators, constants, constructors, binders, and qualifiers to their existing classes or shared representations. Add the missing `naturalnumbers` mapping and audit the tag inventory against the normative grammar.
-- [ ] Use the existing `mode:` parameter on `parse:mode:error:` to select the validation profile. `MMLParsingModeDefault` selects Full MathML 3, including Presentation, Content, and permitted mixed markup. `MMLParsingModeStrict` selects the Strict Content profile.
-- [ ] Give Content nodes a common `validationRuleViolationForMode:` method. Keep shared profile and attribute rules on `MMLContentNode`. Each concrete node checks its own contents, including where its child elements can appear. Constructors and subtree replacement reuse these local rules.
+- [ ] Use the existing `mode:` parameter on `parse:mode:error:` to select the validation profile. `MMLParsingModeDefault` selects Full MathML 3, including Presentation, Content, and permitted mixed markup. `MMLParsingModeStrict` checks all MathML in the document against the Strict Content profile, including MathML alternatives added in milestone 6.
+- [ ] Give Content nodes a common `validationRuleViolationForMode:` method. Keep shared profile and attribute rules on `MMLContentNode`. Each concrete node checks its own contents, including where its child elements can appear. Constructors and subtree replacement reuse the implemented local Full rules.
 - [ ] Have `MML3Validator` walk the tree and call each Content node's validation method. Run it before returning the AST and make it reusable after subtree edits. Report the offending element and rule on failure.
 - [ ] Preserve `id`, `xref`, and `share` references. Let `MML3Validator` check duplicate IDs, resolve same-document share targets, and detect cycles while retaining reference nodes in the AST.
 - [ ] Run the same fixtures through `parse:mode:error:` in both modes and assert the expected result for each profile. Include a typed integer that passes both, a rational `cn` with `sep` that passes Full and fails Strict, and a child placement that fails both.
@@ -97,31 +99,51 @@ The `Milestone4Tests` cases cover all 40 Presentation tags, contextual mathvaria
 
 The `Milestone5Tests` cases exercise the Content inventory, run profile fixtures in both modes, and check local validation separately from reference validation. External references remain URIs in the AST. Parsing semantics and annotations belongs to milestone 6. Complete attribute grammar validation belongs to milestone 7.
 
+## 5a. Establish offline grammar checks and named-entity handling
+
+- [ ] Restore `NSXMLParser` as the XML frontend and remove the direct runtime libxml2 link. Use Foundation to check XML well-formedness and deliver namespace-aware element and text events. Construct nodes from those events with their local rules, then run `MML3Validator` on the completed AST with the caller's `mode:` for Full or Strict Content rules and whole-tree checks. `NSXMLParser` does not validate against a DTD or schema.
+- [ ] Use the pinned [W3C Relax NG modules for MathML 3](https://www.w3.org/TR/MathML3/appendixa.html) as an independent, offline check in the test workflow. Run the Full and Strict schemas with a test-only tool and compare their results with the public parser's XCTest fixtures. Track disagreements in the coverage checklist and exercise whole-tree reference rules separately.
+- [ ] Accept standalone XML without a DOCTYPE, including literal Unicode, numeric character references, and predefined XML entities. For a DOCTYPE that declares the supported W3C MathML 3 identifiers, resolve MathML named character references from pinned [W3C entity definitions](https://www.w3.org/TR/MathML3/chapter7.html) packaged with the library. Treat undeclared names as XML errors.
+- [ ] Disable network and filesystem resolution of input-supplied external identifiers in both modes. Recognize only the explicitly supported MathML 3 declaration forms and map them to the bundled entity data. Reject other DOCTYPE forms, including caller-supplied internal subsets. Document the supported declarations and verify the behavior with the XML backend and resources a library consumer receives.
+- [ ] Verify on macOS how to supply the approved entity data before Foundation reads entity references. Check the DOCTYPE in the XML prolog with awareness of XML encodings, comments, and processing instructions. For an approved declaration, test replacing it with a trusted internal subset containing only the pinned character definitions, then pass the XML to `NSXMLParser` with external resolution disabled. Use the bundled MathML 3 DTD for optional compatibility checks only if needed.
+
+**Acceptance check** — Compare representative valid and invalid Full and Strict fixtures with the local schemas. Verify that literal U+2062, `&#x2062;`, and `&InvisibleTimes;` with a supported MathML 3 declaration produce the same token text. Verify that the named reference without its declaration fails and that unrecognized external declarations and internal subsets are rejected without opening files or making network requests. Check that entity-like text in comments and CDATA keeps its normal XML meaning.
+
+`Milestone5aTests` provides the comparison and named-entity fixtures for the Foundation revision. The first implementation embeds the entity data and links libxml2 directly. Reuse the pinned data and fixtures when switching the backend. See the [coverage notes](MATHML3_AST_COVERAGE.md#milestone-5a-grammar-comparison) for the documented schema differences. Foundation backend and native XCTest acceptance are pending.
+
 ## 6. Complete mixed and parallel markup
 
 - [ ] Accept a self-contained Content expression in an allowed Presentation slot and enforce the restrictions on qualifiers and Presentation token children. Support Presentation inside Full Content through the permitted `ci`, `cn`, `csymbol`, and `semantics` cases.
 - [ ] Finish `MMLSemantics`, `MMLAnnotation`, and `MMLAnnotationXML`. Expose the primary expression separately from ordered annotations. Keep annotation text, alternate MathML branches, foreign XML with its namespaces, and annotation metadata. Store `encoding` as a format label string and preserve `src` references.
-- [ ] Define the editing behavior for parallel branches. Preserve alternatives when editing unrelated parts of the tree, and give callers an explicit way to update or remove an annotation when changing its primary expression.
+- [ ] Apply Strict Content validation to the primary expression and to every MathML branch in `annotation-xml`. Reject Presentation markup and Full-only Content in those branches. Allow text annotations and foreign XML payloads where the common grammar permits them. Use Full mode to preserve a Strict primary expression paired with a Presentation or Full-only MathML alternate.
 
-**Acceptance check** — Parse a Presentation row containing a Content application, a Content token with interleaved Presentation markup, and `semantics` fixtures with either family as the primary expression. Verify separate access to alternate MathML, plain text, and foreign XML annotations. Reject a standalone `bvar` in a Presentation row.
+**Acceptance check** — Parse a Presentation row containing a Content application and a Content token with interleaved Presentation markup. Reject a standalone `bvar` in a Presentation row. Run the same `semantics` fixtures in both modes. Include a Presentation primary, a Strict primary with a Presentation alternate, a Strict primary with a Full-only Content alternate, and a Strict primary with Strict MathML, text, and foreign XML annotations. Verify that each branch remains accessible in Full and that Strict identifies the offending branch on rejection.
 
 ## 7. Verify full input coverage and update the public contract
 
 - [ ] Reconcile the completed coverage checklist with the normative grammar. Review additional prose constraints where the grammar leaves them open.
-- [ ] Choose how to check input against that grammar and where to enforce additional structural rules. Define document and named-entity handling, including ordinary XML without a DOCTYPE and offline resolution for supported named entities. Test with the actual resources shipped to a library consumer.
+- [ ] Run the offline Relax NG comparisons from milestone 5a across the coverage fixtures. Resolve parser and schema disagreements or record the reason, including deliberate input restrictions and checks that require the whole tree. Verify named-entity handling in a consumer build.
 - [ ] Run the coverage fixtures through `parse:mode:error:`. Verify that generic traversal preserves structure and significant text and that named accessors agree with it. Exercise namespace handling, valid and invalid profile cases, and subtree replacement across both node families.
-- [ ] Update the README and headers to describe the supported input, Full and Strict behavior, traversal and editing, and errors. Document the verified scope and any remaining conformance gaps.
+- [ ] Update the README and headers to describe the supported input and entity declarations, Full and Strict behavior for annotations, traversal, validation of caller-constructed trees, and errors. Document the verified scope and any remaining conformance gaps.
 
-**Acceptance check** — The coverage checklist has a passing end-to-end check for each supported grammar case, with negative checks for the placement and profile rules. A fresh caller can build, parse, inspect, and edit a mixed MathML 3 expression using the documented Objective-C API.
+**Acceptance check** — The coverage checklist has a passing end-to-end check for each supported grammar case, with negative checks for the placement and profile rules. A fresh caller can build, parse, inspect, and validate mixed MathML 3 trees using the documented Objective-C API.
 
-## 8. Adapt Mozilla’s MathML Torture Test into AST regression tests
+## 8. Build AST regression tests from the Mozilla and W3C suites
 
 - [ ] Pin the source version and inventory every numbered formula in [Mozilla’s MathML Torture Test](https://www-archive.mozilla.org/projects/mathml/) using the [available test page](https://fred-wang.github.io/MathFonts/mozilla_mathml_test/). Track each case by its upstream number so omissions and failures are visible.
 - [ ] Extract each formula as a standalone MathML XML fixture. Preserve the formula's structure and record any changes needed to carry it out of the demo page, such as adding the MathML namespace or resolving named entities.
 - [ ] Run each fixture offline through `MML3Parser` in the `MathMLParserTests` XCTest target. Check expected node kinds, child order, significant text, and explicit attributes. Add case-specific assertions for structures such as nested fraction slots, prescripts, radical nesting, and table rows and cells.
-- [ ] Record passes and outstanding cases in the fixture inventory. Keep the Full and Strict Content and mixed-markup checks from milestone 7 as part of the same regression run.
+- [ ] Pin the [W3C MathML 3 test suite](https://www.w3.org/Math/testsuite/build/main/) and inventory applicable cases for Full and Strict Content, mixed markup, and annotations. Preserve upstream IDs, source links, and license notices. Record any fixture adaptations and why any case was excluded, such as a case that only checks browser layout.
+- [ ] Run applicable W3C fixtures offline in the same XCTest target. Assert AST structure and set explicit Full and Strict expectations for the same inputs using the milestone 5a grammar checks. Keep project fixtures for rules the upstream suites leave uncovered, including missing or cyclic `share` targets.
+- [ ] Record passes and outstanding cases in the fixture inventory for both corpora.
 
-**Acceptance check** — Every numbered formula is accounted for and every applicable MathML 3 case passes its AST assertions through the public parser API. Any excluded case has a recorded reason.
+**Acceptance check** — The inventory accounts for every numbered Mozilla formula and the reviewed W3C cases. The selected fixtures run through the public parser API in XCTest with AST and profile assertions as applicable. Every excluded case has a recorded reason.
+
+## Optional follow-up for AST editing
+
+If callers need to replace deeply nested nodes, consider an `NSIndexPath` helper over ordered `contents` that reuses direct child replacement and shares untouched subtrees. If that use case includes editing parallel branches, define how callers update their annotations and when they revalidate the resulting root.
+
+The existing direct child replacement uses local Full rules. Callers who need to check a reconstructed tree can pass its `MMLMathNode` root and the desired mode to `MML3Validator` for profile and whole-tree reference checks.
 
 ## References
 

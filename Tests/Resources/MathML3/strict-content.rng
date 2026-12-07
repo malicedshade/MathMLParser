@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Strict Content entry point assembled according to MathML 3 Appendix A.2.6. -->
+<grammar xmlns="http://relaxng.org/ns/structure/1.0">
+  <include href="mathml3-common.rng"/>
+  <include href="mathml3-strict-content.rng"/>
+</grammar>
