@@ -6,6 +6,7 @@
 //
 
 #import "MMLcBindVar.h"
+#import "MMLNode+Internal.h"
 
 @interface MMLcBindVar()
 
@@ -27,7 +28,7 @@
 									 degree:(nullable MMLcDegree *)degree
 							  andAttributes:(nonnull NSDictionary<NSString *,id> *)attrDict
 {
-	self = [super init];
+	self = [super initWithCommonAttributes:attrDict];
 	
 	if(self)
 	{

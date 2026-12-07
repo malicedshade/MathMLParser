@@ -6,6 +6,7 @@
 //
 
 #import "MMLcIdentifier.h"
+#import "MMLNode+Internal.h"
 #import "MML3NodeNamesContent.h"
 
 @interface MMLcIdentifier()
@@ -27,7 +28,7 @@
 - (nullable instancetype)initWithExpressions:(nonnull NSArray<__kindof MMLNode *> *)exprs 
 							   andAttributes:(nonnull NSDictionary<NSString *,id> *)attrDict
 {
-	self = [super init];
+	self = [super initWithCommonAttributes:attrDict];
 	
 	if(self)
 	{

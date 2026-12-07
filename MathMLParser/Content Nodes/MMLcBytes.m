@@ -6,6 +6,7 @@
 //
 
 #import "MMLcBytes.h"
+#import "MMLNode+Internal.h"
 
 @interface MMLcBytes()
 
@@ -22,7 +23,7 @@
 
 - (nonnull instancetype)initWithBase64Binary:(NSUInteger)u64
 {
-	self = [super init];
+	self = [super initWithCommonAttributes:nil];
 	
 	if(self)
 	{
@@ -39,7 +40,7 @@
 
 - (nonnull instancetype)initWithBase64Number:(nonnull NSNumber *)n64
 {
-	self = [super init];
+	self = [super initWithCommonAttributes:nil];
 	
 	if(self)
 	{

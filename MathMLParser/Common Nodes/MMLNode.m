@@ -5,17 +5,30 @@
 //  Created by some pathetic loser on 12/17/23.
 //
 
-#import "MMLNode.h"
+#import "MMLNode+Internal.h"
+#import "MML3NodeNamesCommon.h"
 
 @implementation MMLNode
 
-- (instancetype)init
+- (instancetype)initWithCommonAttributes:(NSDictionary<NSString *, id> *)attributes
 {
-	NSString *reason = [NSString stringWithFormat:@"%@ is an abstract class; do not init directly, use subclasses instead.", self.className];
-	
-	@throw [NSException exceptionWithName:NSInternalInconsistencyException
-								   reason:reason
-								 userInfo:nil];
+	self = [super init];
+	if (self)
+	{
+		if ([self class] == [MMLNode class])
+		{
+			[NSException raise:NSInternalInconsistencyException
+						format:@"MMLNode is abstract. Construct a concrete subclass."];
+		}
+
+		_ID = [attributes[MMLIdentifierAttributeName] copy];
+		_xref = [attributes[MMLXReferenceAttributeName] copy];
+		_xmlClass = [attributes[MMLClassAttributeName] copy];
+		_style = [attributes[MMLStyleAttributeName] copy];
+		_href = [attributes[MMLHReferenceAttributeName] copy];
+		_namespaceURI = [attributes[MMLNamespaceURIAttributeName] copy];
+	}
+	return self;
 }
 
 @end

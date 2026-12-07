@@ -6,6 +6,7 @@
 //
 
 #import "MMLSemantics.h"
+#import "MMLNode+Internal.h"
 
 @interface MMLSemantics()
 
@@ -30,7 +31,7 @@
 - (instancetype)initWithExpressions:(NSArray<MMLNode *> *)exprs
 					  andAttributes:(NSDictionary<NSString *, id> *)attrDict
 {
-	self = [super init];
+	self = [super initWithCommonAttributes:attrDict];
 	
 	if(self)
 	{

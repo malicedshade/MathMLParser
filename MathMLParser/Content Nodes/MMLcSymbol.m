@@ -6,6 +6,7 @@
 //
 
 #import "MMLcSymbol.h"
+#import "MMLNode+Internal.h"
 
 @interface MMLcSymbol()
 
@@ -26,7 +27,7 @@
 - (nullable instancetype)initWithExpressions:(nonnull NSArray<__kindof MMLNode *> *)exprs 
 							   andAttributes:(nonnull NSDictionary<NSString *,id> *)attrDict
 {
-	self = [super init];
+	self = [super initWithCommonAttributes:attrDict];
 	
 	if(self)
 	{

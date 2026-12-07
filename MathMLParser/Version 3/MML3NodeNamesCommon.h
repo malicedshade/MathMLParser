@@ -9,82 +9,82 @@
 
 // This header is a list of node names that apply to both forms of MathMLv3.
 #pragma mark - Element Names
-NSString * const MMLMathElementName = @"math";
-NSString * const MMLAnnotationElementName = @"annotation";
-NSString * const MMLAnnotationXMLElementName = @"annotation-xml";
-NSString * const MMLSemanticsElementName = @"semantics";
+FOUNDATION_EXPORT NSString * const MMLMathElementName;
+FOUNDATION_EXPORT NSString * const MMLAnnotationElementName;
+FOUNDATION_EXPORT NSString * const MMLAnnotationXMLElementName;
+FOUNDATION_EXPORT NSString * const MMLSemanticsElementName;
 
 #pragma mark - Attribute Names
 /// Returns an `NSString`.
-NSString * const MMLIdentifierAttributeName = @"id";
+FOUNDATION_EXPORT NSString * const MMLIdentifierAttributeName;
 /// Returns an `NSURL`.
-NSString * const MMLXReferenceAttributeName = @"xref";
+FOUNDATION_EXPORT NSString * const MMLXReferenceAttributeName;
 /// Returns an `NSString`.
-NSString * const MMLClassAttributeName = @"class";
+FOUNDATION_EXPORT NSString * const MMLClassAttributeName;
 /// Returns an `NSString`.
-NSString * const MMLStyleAttributeName = @"style";
+FOUNDATION_EXPORT NSString * const MMLStyleAttributeName;
 /// Returns an `NSURL`.
-NSString * const MMLHReferenceAttributeName = @"href";
+FOUNDATION_EXPORT NSString * const MMLHReferenceAttributeName;
 /// This is only used for creating Node objects. There are no xml attributes that correspond with this attribute name.
-NSString * const MMLNamespaceURIAttributeName = @"namespaceURI";
+FOUNDATION_EXPORT NSString * const MMLNamespaceURIAttributeName;
 
 // Dimensions
 /// Returns an `NSValue`.
-NSString * const MMLDisplayAttributeName = @"display";
+FOUNDATION_EXPORT NSString * const MMLDisplayAttributeName;
 /// Returns an `NSNumber`.
-NSString * const MMLMaxWidthAttributeName = @"maxwidth";
+FOUNDATION_EXPORT NSString * const MMLMaxWidthAttributeName;
 /// Returns an `NSValue`.
-NSString * const MMLOverflowAttributeName = @"overflow";
+FOUNDATION_EXPORT NSString * const MMLOverflowAttributeName;
 /// Returns an `NSURL`.
-NSString * const MMLAltImageAttributeName = @"altimg";
+FOUNDATION_EXPORT NSString * const MMLAltImageAttributeName;
 /// Returns an `NSNumber`.
-NSString * const MMLAltImageWidthAttributeName = @"altimg-width";
+FOUNDATION_EXPORT NSString * const MMLAltImageWidthAttributeName;
 /// Returns an `NSNumber`.
-NSString * const MMLAltImageHeightAttributeName = @"altimg-height";
+FOUNDATION_EXPORT NSString * const MMLAltImageHeightAttributeName;
 /// Returns an `NSString`.
-NSString * const MMLAltImageVertAlignAttributeName = @"altimg-valign";
+FOUNDATION_EXPORT NSString * const MMLAltImageVertAlignAttributeName;
 /// Returns an `NSString`.
-NSString * const MMLAltTextAttributeName = @"alttext";
+FOUNDATION_EXPORT NSString * const MMLAltTextAttributeName;
 /// Returns an `NSString`.
-NSString * const MMLNameAttributeName = @"name";
+FOUNDATION_EXPORT NSString * const MMLNameAttributeName;
 /// Returns an `NSURL`.
-NSString * const MMLcdGroupAttributeName = @"cdgroup";
+FOUNDATION_EXPORT NSString * const MMLcdGroupAttributeName;
 /// Returns an `NSURL`.
-NSString * const MMLSourceAttributeName = @"src";
+FOUNDATION_EXPORT NSString * const MMLSourceAttributeName;
 
 // XML
 /// Returns `NSStringEncoding` stored using an `NSNumber`.
-NSString * const MMLEncodingAttributeName = @"encoding";
+FOUNDATION_EXPORT NSString * const MMLEncodingAttributeName;
 /// Returns an `NSURL`.
-NSString * const MMLDefURLAttributeName = @"definitionURL";
+FOUNDATION_EXPORT NSString * const MMLDefURLAttributeName;
 
 #pragma mark - Fixed String Values
-NSString * const MMLNamespaceValueString = @"http://www.w3.org/1998/Math/MathML";
-NSString * const MMLBlockValueString = @"block";
-NSString * const MMLInlineValueString = @"inline";
-NSString * const MMLLinebreakValueString = @"linebreak";
-NSString * const MMLScrollValueString = @"scroll";
-NSString * const MMLElideValueString = @"elide";
-NSString * const MMLTruncateValueString = @"truncate";
-NSString * const MMLScaleValueString = @"scale";
-NSString * const MMLTopValueString = @"top";
-NSString * const MMLMiddleValueString = @"middle";
-NSString * const MMLBottomValueString = @"bottom";
+FOUNDATION_EXPORT NSString * const MMLNamespaceValueString;
+FOUNDATION_EXPORT NSString * const MMLBlockValueString;
+FOUNDATION_EXPORT NSString * const MMLInlineValueString;
+FOUNDATION_EXPORT NSString * const MMLLinebreakValueString;
+FOUNDATION_EXPORT NSString * const MMLScrollValueString;
+FOUNDATION_EXPORT NSString * const MMLElideValueString;
+FOUNDATION_EXPORT NSString * const MMLTruncateValueString;
+FOUNDATION_EXPORT NSString * const MMLScaleValueString;
+FOUNDATION_EXPORT NSString * const MMLTopValueString;
+FOUNDATION_EXPORT NSString * const MMLMiddleValueString;
+FOUNDATION_EXPORT NSString * const MMLBottomValueString;
 
 #pragma mark - Escape Strings
 // XML
-NSString * const MMLQuoteEscape = @"&quot";
-NSString * const MMLApostrophyEscape = @"&apos";
-NSString * const MMLLessThanEscape = @"&lt";
-NSString * const MMLGreaterThanEscape = @"&gt";
-NSString * const MMLAmpersandEscape = @"&amp";
+FOUNDATION_EXPORT NSString * const MMLQuoteEscape;
+FOUNDATION_EXPORT NSString * const MMLApostrophyEscape;
+FOUNDATION_EXPORT NSString * const MMLLessThanEscape;
+FOUNDATION_EXPORT NSString * const MMLGreaterThanEscape;
+FOUNDATION_EXPORT NSString * const MMLAmpersandEscape;
 
 // MathML
-NSString * const MMLPiEscape = @"&pi";
-NSString * const MMLNaturalExponentEscape1 = @"&ExponentialE";
-NSString * const MMLNaturalExponentEscape2 = @"&ee";
-NSString * const MMLImaginaryUnitEscape1 = @"&ImaginaryI";
-NSString * const MMLImaginaryUnitEscape2 = @"&ii";
-NSString * const MMLEulersConstantEscape = @"&gamma";
-NSString * const MMLInfinityEscape1 = @"&infin";
-NSString * const MMLInfinityEscape2 = @"&infty";
+FOUNDATION_EXPORT NSString * const MMLPiEscape;
+FOUNDATION_EXPORT NSString * const MMLNaturalExponentEscape1;
+FOUNDATION_EXPORT NSString * const MMLNaturalExponentEscape2;
+FOUNDATION_EXPORT NSString * const MMLImaginaryUnitEscape1;
+FOUNDATION_EXPORT NSString * const MMLImaginaryUnitEscape2;
+FOUNDATION_EXPORT NSString * const MMLEulersConstantEscape;
+FOUNDATION_EXPORT NSString * const MMLInfinityEscape1;
+FOUNDATION_EXPORT NSString * const MMLInfinityEscape2;

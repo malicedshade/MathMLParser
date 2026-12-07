@@ -16,11 +16,14 @@
  */
 @interface MMLNode : NSObject
 
+- (instancetype)init NS_UNAVAILABLE;
++ (instancetype)new NS_UNAVAILABLE;
+
 @property (strong, nullable) NSString *ID;
 @property (strong, nullable) NSString *xref;
 @property (strong, nullable) NSString *xmlClass;
 @property (strong, nullable) NSString *style;
-@property (strong, nullable) NSURL *href;
+@property (strong, nullable) NSURL    *href;
 @property (strong, nullable) NSString *namespaceURI;
 
 @end

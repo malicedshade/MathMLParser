@@ -6,6 +6,7 @@
 //
 
 #import "MMLcError.h"
+#import "MMLNode+Internal.h"
 
 @interface MMLcError()
 
@@ -25,7 +26,7 @@
 - (nullable instancetype)initWithSymbol:(nonnull MMLcSymbol *)sym
 							 andContext:(nullable NSArray<__kindof MMLContentNode *> *)context
 {
-	self = [super init];
+	self = [super initWithCommonAttributes:nil];
 	
 	if(self)
 	{

@@ -3,11 +3,15 @@
 ## Resume here
 
 - **Current milestone** — 1. Establish the build and parser baseline.
-- **Next action** — Run the existing Xcode target on macOS and record its build and link failures before changing the node model.
-- **Last verified** — Source audit only. No implementation or runtime checks have been completed for this plan.
+- **Next action** — On macOS, run the milestone 1 build, link, and smoke checks below. Record the results before starting milestone 2.
+- **Last verified** — Milestone 1 changes are in place. Clang checked 116 translation units against temporary Foundation and AppKit declarations on Linux. The negative compile check diagnosed both unavailable initializers. All 457 shared declarations match single definitions. Xcode and the macOS runtime checks are pending.
 - **Open decisions** — Which valid MathML documents to use as fixtures and how to package schema and entity resources for offline use.
 
 Check off a task when its acceptance check passes. Before pausing, update this section with the next concrete action, the last check and result, and any blocker. Record the relevant commit or fixture beside the milestone when it is available.
+
+## Preserve existing source comments
+
+Treat existing source comments as documentation. Preserve their wording and keep them intact when changing the surrounding code. If a required change conflicts with an existing comment, add a separate comment beginning with `NOTE: ` beside it and explain the change there. Keep the original comment verbatim.
 
 ## Definition of done
 
@@ -22,6 +26,21 @@ Fidelity is measured after XML parsing. Equivalent entity spellings, namespace p
 - [ ] Make the parser's optional `NSError **` safe to omit and avoid inserting absent attributes into dictionary literals. Establish error categories for malformed XML, invalid MathML, and markup outside the implemented subset during development.
 
 **Acceptance check** — A caller links against the library and constructs an `MMLMathNode` through its public initializer. Direct calls to `MMLNode`'s `init` and `new` produce a compile-time diagnostic. The parser reports an input error with or without an error pointer.
+
+The macOS build attempt on Linux reported `xcodebuild: command not found`. Run these commands from the repository root on macOS. The final command is expected to fail with diagnostics for both unavailable initializers.
+
+```bash
+stage1_build="$(mktemp -d)"
+stage1_headers=(-I MathMLParser -I "MathMLParser/Common Nodes" -I "MathMLParser/Version 3")
+xcodebuild -project MathMLParser.xcodeproj -target MathMLParser \
+  -configuration Debug CONFIGURATION_BUILD_DIR="$stage1_build" build
+xcrun clang -fobjc-arc "${stage1_headers[@]}" Tests/Milestone1Smoke.m \
+  -ObjC "$stage1_build/libMathMLParser.a" -framework Foundation -framework AppKit \
+  -o "$stage1_build/milestone1-smoke"
+"$stage1_build/milestone1-smoke"
+xcrun clang -fobjc-arc -fsyntax-only "${stage1_headers[@]}" \
+  -DMML_CHECK_UNAVAILABLE_INITIALIZERS Tests/Milestone1Smoke.m
+```
 
 ## 2. Define the shared tree and construction model
 
@@ -56,9 +75,12 @@ Fidelity is measured after XML parsing. Equivalent entity spellings, namespace p
 - [ ] Finish the Content core: `apply`, `bind`, `bvar`, `ci`, `cn`, `csymbol`, `cs`, `cbytes`, `cerror`, and `share`. Expose distinct roles for the operator, arguments, bound variables, qualifiers, and body where applicable.
 - [ ] Replace the first-item-only storage in `MMLcNumber`, `MMLcIdentifier`, and `MMLcSymbol` with ordered contents. Represent `sep` at its source position so rational, scientific, and complex forms retain every component. Store `cbytes` as Base64 text with a byte-data view or as byte data with the original text retained.
 - [ ] Wire the remaining operators, constants, constructors, binders, and qualifiers to their existing classes or shared representations. Add the missing `naturalnumbers` mapping and audit the tag inventory against the normative grammar.
-- [ ] Enforce the different Full and Strict Content rules. In particular, check `cn` type and text rules, permitted symbol and binding forms, and the use of qualifiers. Preserve `id`, `xref`, and `share` references. Validate local sharing according to the spec, including the acyclicity rule, while retaining reference nodes in the AST.
+- [ ] Use the existing `mode:` parameter on `parse:mode:error:` to select the validation profile. `MMLParsingModeDefault` selects Full MathML 3, including Presentation, Content, and permitted mixed markup. `MMLParsingModeStrict` selects the Strict Content profile.
+- [ ] Use one parser, one AST model, and a shared validator that takes the selected profile. Run it before returning the AST and make the same validator reusable after subtree edits. Check `cn` type and text rules, permitted symbol and binding forms, and qualifier placement. Return an error that identifies the offending element and rule for a profile violation.
+- [ ] Preserve `id`, `xref`, and `share` references. Validate local sharing according to the spec, including the acyclicity rule, while retaining reference nodes in the AST.
+- [ ] Run the same fixtures through `parse:mode:error:` in both modes and assert the expected result for each profile. Include a typed integer that passes both, a rational `cn` with `sep` that passes Full and fails Strict, and a child placement that fails both.
 
-**Acceptance check** — Parse applications, bindings, qualifiers, constructor forms, a rational `cn`, a `cbytes` payload longer than eight bytes, and a local `share`. Verify representative Strict inputs and verify that Full-only constructs fail Strict validation.
+**Acceptance check** — Parse applications, bindings, qualifiers, constructor forms, a rational `cn`, a `cbytes` payload longer than eight bytes, and a local `share`. Verify the expected result for each fixture in both modes, including the offending element and rule for a Strict profile violation. Verify that the shared validator can recheck an edited tree.
 
 ## 6. Complete mixed and parallel markup
 

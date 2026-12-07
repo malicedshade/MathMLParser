@@ -6,6 +6,7 @@
 //
 
 #import "MMLMathNode.h"
+#import "MMLNode+Internal.h"
 #import "MML3NodeNamesPresentation.h"
 #import "NSValue+MML3Common.h"
 
@@ -30,7 +31,7 @@
 - (instancetype)initWithExpressions:(nonnull NSArray<MMLNode *> *)exprs
 					  andAttributes:(NSDictionary<NSString *,id> *)attrDict
 {
-	self = [super init];
+	self = [super initWithCommonAttributes:attrDict];
 	
 	if(self)
 	{

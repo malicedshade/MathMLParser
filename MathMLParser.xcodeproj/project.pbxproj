@@ -54,6 +54,8 @@
 		004FE5392B2F0EBE00AC6395 /* MMLcApply.h in Headers */ = {isa = PBXBuildFile; fileRef = 004FE5372B2F0EBE00AC6395 /* MMLcApply.h */; };
 		004FE53A2B2F0EBE00AC6395 /* MMLcApply.m in Sources */ = {isa = PBXBuildFile; fileRef = 004FE5382B2F0EBE00AC6395 /* MMLcApply.m */; };
 		0059B32B2B2AC960005BC52F /* MML3Parser.m in Sources */ = {isa = PBXBuildFile; fileRef = 0059B3222B2AC960005BC52F /* MML3Parser.m */; };
+		7B1470D92E02841500C67C51 /* MML3Constants.m in Sources */ = {isa = PBXBuildFile; fileRef = 7B1470D82E02841500C67C51 /* MML3Constants.m */; };
+		7B1470DB2E02841500C67C51 /* MMLUniversal.h in Headers */ = {isa = PBXBuildFile; fileRef = 00F17DC82C04175300CAC195 /* MMLUniversal.h */; };
 		0059B32C2B2AC960005BC52F /* MML3NodeNamesCommon.h in Headers */ = {isa = PBXBuildFile; fileRef = 0059B3232B2AC960005BC52F /* MML3NodeNamesCommon.h */; };
 		0059B32D2B2AC960005BC52F /* MML3NodeNamesContent.h in Headers */ = {isa = PBXBuildFile; fileRef = 0059B3242B2AC960005BC52F /* MML3NodeNamesContent.h */; };
 		0059B32E2B2AC960005BC52F /* MML3NodeNamesPresentation.h in Headers */ = {isa = PBXBuildFile; fileRef = 0059B3252B2AC960005BC52F /* MML3NodeNamesPresentation.h */; };
@@ -295,6 +297,8 @@
 		0059B31E2B2AC960005BC52F /* MathML Notes.md */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = net.daringfireball.markdown; path = "MathML Notes.md"; sourceTree = "<group>"; };
 		0059B3202B2AC960005BC52F /* mathml2.dtd */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.xml; path = mathml2.dtd; sourceTree = "<group>"; };
 		0059B3222B2AC960005BC52F /* MML3Parser.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = MML3Parser.m; sourceTree = "<group>"; };
+		7B1470D82E02841500C67C51 /* MML3Constants.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = MML3Constants.m; sourceTree = "<group>"; };
+		7B1470DA2E02841500C67C51 /* MMLNode+Internal.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "MMLNode+Internal.h"; sourceTree = "<group>"; };
 		0059B3232B2AC960005BC52F /* MML3NodeNamesCommon.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = MML3NodeNamesCommon.h; sourceTree = "<group>"; };
 		0059B3242B2AC960005BC52F /* MML3NodeNamesContent.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = MML3NodeNamesContent.h; sourceTree = "<group>"; };
 		0059B3252B2AC960005BC52F /* MML3NodeNamesPresentation.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = MML3NodeNamesPresentation.h; sourceTree = "<group>"; };
@@ -697,6 +701,7 @@
 			isa = PBXGroup;
 			children = (
 				0059B3232B2AC960005BC52F /* MML3NodeNamesCommon.h */,
+				7B1470D82E02841500C67C51 /* MML3Constants.m */,
 				0059B3242B2AC960005BC52F /* MML3NodeNamesContent.h */,
 				0059B3252B2AC960005BC52F /* MML3NodeNamesPresentation.h */,
 				0059B3292B2AC960005BC52F /* MML3ContentBrailleTranslator.h */,
@@ -838,6 +843,7 @@
 			children = (
 				00BF4B6B2BE0C73600E3742B /* MMLNodeCommonMethods.h */,
 				006C78362B2F055500456085 /* MMLNode.h */,
+				7B1470DA2E02841500C67C51 /* MMLNode+Internal.h */,
 				006C78372B2F055500456085 /* MMLNode.m */,
 				00E01E532BD747FE00015E0C /* MMLMathNode.h */,
 				00E01E542BD747FE00015E0C /* MMLMathNode.m */,
@@ -870,6 +876,7 @@
 				00044AA02BE4D5F400D59A79 /* MMLpSpace.h in Headers */,
 				00AB3FE52BE374650071EBEC /* MMLpToken.h in Headers */,
 				0059B3302B2AC960005BC52F /* MML3Parser.h in Headers */,
+				7B1470DB2E02841500C67C51 /* MMLUniversal.h in Headers */,
 				002E5E442BFC83550066131D /* MMLpTable.h in Headers */,
 				00F633D12BFAD6FE00A4F7B3 /* MMLpFenced.h in Headers */,
 				00FD5EA82C05B0C60045163A /* MMLcNotEquals.h in Headers */,
@@ -1130,6 +1137,7 @@
 				00F633D22BFAD6FE00A4F7B3 /* MMLpFenced.m in Sources */,
 				00FD5E2D2C0513820045163A /* MMLcLowLimit.m in Sources */,
 				0059B32B2B2AC960005BC52F /* MML3Parser.m in Sources */,
+				7B1470D92E02841500C67C51 /* MML3Constants.m in Sources */,
 				00A55AFC2BE57C6400D6E935 /* MMLPresentationNode.m in Sources */,
 				0066BB0A2BFC0F4200BB58AD /* MMLpSubSup.m in Sources */,
 				00E01E562BD747FE00015E0C /* MMLMathNode.m in Sources */,

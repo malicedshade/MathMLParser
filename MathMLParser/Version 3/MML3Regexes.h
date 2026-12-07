@@ -7,4 +7,4 @@
 
 #import <Foundation/Foundation.h>
 
-NSString *XSD_StringRegex = @"\\s*((-?[0-9]*([0-9]\\.?|\\.[0-9])[0-9]*(e[mx]|in|cm|mm|p[xtc]|%)?)|(negative)?((very){0,2}thi(n|ck)|medium)mathspace)\\s*";
+FOUNDATION_EXPORT NSString *XSD_StringRegex;

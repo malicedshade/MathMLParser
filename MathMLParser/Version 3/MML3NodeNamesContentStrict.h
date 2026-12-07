@@ -9,33 +9,33 @@
 
 // This header is a list of node names that apply to the Strict subset of Content MathMLv3.
 #pragma mark - Element Names
-NSString * const MMLcNumberberElementName = @"cn";
-NSString * const MMLcSymbolElementName = @"csymbol";
-NSString * const MMLcIdentifiertifierElementName = @"ci";
-NSString * const MMLcStringElementName = @"cs";
-NSString * const MMLcApplyElementName = @"apply";
-NSString * const MMLcBindElementName = @"bind";
-NSString * const MMLcBoundVariableElementName = @"bvar";
-NSString * const MMLcShareElementName = @"share";
-NSString * const MMLcErrorElementName = @"cerror";
-NSString * const MMLcBytesElementName = @"cbytes";
+FOUNDATION_EXPORT NSString * const MMLcNumberberElementName;
+FOUNDATION_EXPORT NSString * const MMLcSymbolElementName;
+FOUNDATION_EXPORT NSString * const MMLcIdentifiertifierElementName;
+FOUNDATION_EXPORT NSString * const MMLcStringElementName;
+FOUNDATION_EXPORT NSString * const MMLcApplyElementName;
+FOUNDATION_EXPORT NSString * const MMLcBindElementName;
+FOUNDATION_EXPORT NSString * const MMLcBoundVariableElementName;
+FOUNDATION_EXPORT NSString * const MMLcShareElementName;
+FOUNDATION_EXPORT NSString * const MMLcErrorElementName;
+FOUNDATION_EXPORT NSString * const MMLcBytesElementName;
 
 #pragma mark - Attribute Names
-NSString * const MMLcTypeAttributeName = @"type";
+FOUNDATION_EXPORT NSString * const MMLcTypeAttributeName;
 
 #pragma mark - Fixed String Values
 
-NSString * const MMLIntegerValueString = @"integer";
-NSString * const MMLValueString = @"rational";
-NSString * const MMLRealValueString = @"real";
-NSString * const MMLDoubleValueString = @"double";
-NSString * const MMLHexDoubleValueString = @"hexdouble";
-NSString * const MMLComplexValueString = @"complex";
-NSString * const MMLComplexPolarValueString = @"complex-polar";
-NSString * const MMLComplexCartesianValueString = @"complex-cartesian";
-NSString * const MMLConstantValueString = @"constant";
-NSString * const MMLFunctionValueString = @"function";
-NSString * const MMLVectorValueString = @"vector";
-NSString * const MMLListValueString = @"list";
-NSString * const MMLSetValueString = @"set";
-NSString * const MMLMatrixValueString = @"matrix";
+FOUNDATION_EXPORT NSString * const MMLIntegerValueString;
+FOUNDATION_EXPORT NSString * const MMLValueString;
+FOUNDATION_EXPORT NSString * const MMLRealValueString;
+FOUNDATION_EXPORT NSString * const MMLDoubleValueString;
+FOUNDATION_EXPORT NSString * const MMLHexDoubleValueString;
+FOUNDATION_EXPORT NSString * const MMLComplexValueString;
+FOUNDATION_EXPORT NSString * const MMLComplexPolarValueString;
+FOUNDATION_EXPORT NSString * const MMLComplexCartesianValueString;
+FOUNDATION_EXPORT NSString * const MMLConstantValueString;
+FOUNDATION_EXPORT NSString * const MMLFunctionValueString;
+FOUNDATION_EXPORT NSString * const MMLVectorValueString;
+FOUNDATION_EXPORT NSString * const MMLListValueString;
+FOUNDATION_EXPORT NSString * const MMLSetValueString;
+FOUNDATION_EXPORT NSString * const MMLMatrixValueString;

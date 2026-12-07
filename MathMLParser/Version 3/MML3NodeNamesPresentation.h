@@ -10,305 +10,305 @@
 // This header is a list of node names that apply to Presentational MathMLv3.
 #pragma mark - Element Names
 // Token Elements
-NSString * const MMLpIdentifierElementName = @"mi";
-NSString * const MMLNumberElementName = @"mn";
-NSString * const MMLGlyphElementName = @"mglyph";
-NSString * const MMLOperatorElementName = @"mo";
-NSString * const MMLTextElementName = @"mtext";
-NSString * const MMLSpaceElementName = @"mspace";
-NSString * const MMLStringElementName = @"ms";
+FOUNDATION_EXPORT NSString * const MMLpIdentifierElementName;
+FOUNDATION_EXPORT NSString * const MMLNumberElementName;
+FOUNDATION_EXPORT NSString * const MMLGlyphElementName;
+FOUNDATION_EXPORT NSString * const MMLOperatorElementName;
+FOUNDATION_EXPORT NSString * const MMLTextElementName;
+FOUNDATION_EXPORT NSString * const MMLSpaceElementName;
+FOUNDATION_EXPORT NSString * const MMLStringElementName;
 
 // Layout
-NSString * const MMLRowElementName = @"mrow";
-NSString * const MMLFracElementName = @"mfrac";
-NSString * const MMLSqrtElementName = @"msqrt";
-NSString * const MMLpRootElementName = @"mroot";
-NSString * const MMLStyleElementName = @"mstyle";
-NSString * const MMLErrorElementName = @"merror";
-NSString * const MMLPaddedElementName = @"mpadded";
-NSString * const MMLPhantomElementName = @"mphantom";
-NSString * const MMLFencedElementName = @"mfenced";
-NSString * const MMLEncloseElementName = @"menclose";
+FOUNDATION_EXPORT NSString * const MMLRowElementName;
+FOUNDATION_EXPORT NSString * const MMLFracElementName;
+FOUNDATION_EXPORT NSString * const MMLSqrtElementName;
+FOUNDATION_EXPORT NSString * const MMLpRootElementName;
+FOUNDATION_EXPORT NSString * const MMLStyleElementName;
+FOUNDATION_EXPORT NSString * const MMLErrorElementName;
+FOUNDATION_EXPORT NSString * const MMLPaddedElementName;
+FOUNDATION_EXPORT NSString * const MMLPhantomElementName;
+FOUNDATION_EXPORT NSString * const MMLFencedElementName;
+FOUNDATION_EXPORT NSString * const MMLEncloseElementName;
 
 // Script
-NSString * const MMLSubscriptElementName = @"msub";
-NSString * const MMLSuperscriptElementName = @"msup";
-NSString * const MMLSubSupElementName = @"msubsup";
-NSString * const MMLUnderscriptElementName = @"munder";
-NSString * const MMLOverscriptElementName = @"mover";
-NSString * const MMLUnderOverscriptElementName = @"munderover";
-NSString * const MMLMultiscriptElementName = @"mmultiscripts";
-NSString * const MMLPrescriptElementName = @"mprescripts";
-NSString * const MMLNoneElementName = @"none";
+FOUNDATION_EXPORT NSString * const MMLSubscriptElementName;
+FOUNDATION_EXPORT NSString * const MMLSuperscriptElementName;
+FOUNDATION_EXPORT NSString * const MMLSubSupElementName;
+FOUNDATION_EXPORT NSString * const MMLUnderscriptElementName;
+FOUNDATION_EXPORT NSString * const MMLOverscriptElementName;
+FOUNDATION_EXPORT NSString * const MMLUnderOverscriptElementName;
+FOUNDATION_EXPORT NSString * const MMLMultiscriptElementName;
+FOUNDATION_EXPORT NSString * const MMLPrescriptElementName;
+FOUNDATION_EXPORT NSString * const MMLNoneElementName;
 
 // Tabular
-NSString * const MMLTableElementName = @"mtable";
-NSString * const MMLTableRowElementName = @"mtr";
-NSString * const MMLLabeledTableRowElementName = @"mlabeledtr";
-NSString * const MMLTableEntryElementName = @"mtd";
-NSString * const MMLAlignGroupElementName = @"maligngroup";
-NSString * const MMLAlignMarkElementName = @"malignmark";
+FOUNDATION_EXPORT NSString * const MMLTableElementName;
+FOUNDATION_EXPORT NSString * const MMLTableRowElementName;
+FOUNDATION_EXPORT NSString * const MMLLabeledTableRowElementName;
+FOUNDATION_EXPORT NSString * const MMLTableEntryElementName;
+FOUNDATION_EXPORT NSString * const MMLAlignGroupElementName;
+FOUNDATION_EXPORT NSString * const MMLAlignMarkElementName;
 
 // Elementary
-NSString * const MMLStackElementName = @"mstack";
-NSString * const MMLLongDivisionElementName = @"mlongdiv";
-NSString * const MMLSimiliarGroupElementName = @"msgroup";
-NSString * const MMLSimpleRowElementName = @"msrow";
-NSString * const MMLCarriesElementName = @"mcarries";
-NSString * const MMLCarryElementName = @"mscarry";
-NSString * const MMLHorizontalLineElementName = @"mline";
+FOUNDATION_EXPORT NSString * const MMLStackElementName;
+FOUNDATION_EXPORT NSString * const MMLLongDivisionElementName;
+FOUNDATION_EXPORT NSString * const MMLSimiliarGroupElementName;
+FOUNDATION_EXPORT NSString * const MMLSimpleRowElementName;
+FOUNDATION_EXPORT NSString * const MMLCarriesElementName;
+FOUNDATION_EXPORT NSString * const MMLCarryElementName;
+FOUNDATION_EXPORT NSString * const MMLHorizontalLineElementName;
 
 // Actions
-NSString * const MMLActionElementName = @"maction";
+FOUNDATION_EXPORT NSString * const MMLActionElementName;
 
 #pragma mark - Attribute Names
 // Generic
-NSString * const MMLMathVariantAttributeName = @"mathvariant";
-NSString * const MMLMathSizeAttributeName = @"mathsize";
-NSString * const MMLDirectionAttributeName = @"dir";
-NSString * const MMLColorAttributeName = @"mathcolor";
-NSString * const MMLBackgroundColorAttributeName = @"mathbackground";
-NSString * const MMLMoveableLimitsAttributeName = @"movablelimits";
-NSString * const MMLAccentAttributeName = @"accent";
-NSString * const MMLAccentUnderAttributeName = @"accentunder";
-NSString * const MMLNotationAttributeName = @"notation";
-NSString * const MMLCharSpacingAttributeName = @"charspacing";
-NSString * const MMLongDivStyleAttributeName = @"longdivstyle";
-NSString * const MMLCrossoutAttributeName = @"crossout";
+FOUNDATION_EXPORT NSString * const MMLMathVariantAttributeName;
+FOUNDATION_EXPORT NSString * const MMLMathSizeAttributeName;
+FOUNDATION_EXPORT NSString * const MMLDirectionAttributeName;
+FOUNDATION_EXPORT NSString * const MMLColorAttributeName;
+FOUNDATION_EXPORT NSString * const MMLBackgroundColorAttributeName;
+FOUNDATION_EXPORT NSString * const MMLMoveableLimitsAttributeName;
+FOUNDATION_EXPORT NSString * const MMLAccentAttributeName;
+FOUNDATION_EXPORT NSString * const MMLAccentUnderAttributeName;
+FOUNDATION_EXPORT NSString * const MMLNotationAttributeName;
+FOUNDATION_EXPORT NSString * const MMLCharSpacingAttributeName;
+FOUNDATION_EXPORT NSString * const MMLongDivStyleAttributeName;
+FOUNDATION_EXPORT NSString * const MMLCrossoutAttributeName;
 
 // Dimensions
-NSString * const MMLWidthAttributeName = @"width";
-NSString * const MMLHeightAttributeName = @"height";
+FOUNDATION_EXPORT NSString * const MMLWidthAttributeName;
+FOUNDATION_EXPORT NSString * const MMLHeightAttributeName;
 /// Returns an NSNumber.
-NSString * const MMLLengthAttributeName = @"length";
-NSString * const MMLDepthAttributeName = @"depth";
-NSString * const MMLVertOffsetAttributeName = @"voffset";
-NSString * const MMLFormAttributeName = @"form";
-NSString * const MMLStretchyAttributeName = @"stretchy";
-NSString * const MMLSymmetricAttributeName = @"symmetric";
-NSString * const MMLMaxSizeAttributeName = @"maxsize";
-NSString * const MMLMinSizeAttributeName = @"minsize";
-NSString * const MMLLargeOperatorAttributeName = @"largeop";
-NSString * const MMLFrameAttributeName = @"frame";
-NSString * const MMLFrameSpacingAttributeName = @"framespacing";
-NSString * const MMLSideAttributeName = @"side";
-NSString * const MMLMinLabelSpacingAttributeName = @"minlablespacing";
-NSString * const MMLShiftAttributeName = @"shift";
+FOUNDATION_EXPORT NSString * const MMLLengthAttributeName;
+FOUNDATION_EXPORT NSString * const MMLDepthAttributeName;
+FOUNDATION_EXPORT NSString * const MMLVertOffsetAttributeName;
+FOUNDATION_EXPORT NSString * const MMLFormAttributeName;
+FOUNDATION_EXPORT NSString * const MMLStretchyAttributeName;
+FOUNDATION_EXPORT NSString * const MMLSymmetricAttributeName;
+FOUNDATION_EXPORT NSString * const MMLMaxSizeAttributeName;
+FOUNDATION_EXPORT NSString * const MMLMinSizeAttributeName;
+FOUNDATION_EXPORT NSString * const MMLLargeOperatorAttributeName;
+FOUNDATION_EXPORT NSString * const MMLFrameAttributeName;
+FOUNDATION_EXPORT NSString * const MMLFrameSpacingAttributeName;
+FOUNDATION_EXPORT NSString * const MMLSideAttributeName;
+FOUNDATION_EXPORT NSString * const MMLMinLabelSpacingAttributeName;
+FOUNDATION_EXPORT NSString * const MMLShiftAttributeName;
 
 // Position
-NSString * const MMLLocationAttributeName = @"location";
-NSString * const MMLPositionAttributeName = @"position";
+FOUNDATION_EXPORT NSString * const MMLLocationAttributeName;
+FOUNDATION_EXPORT NSString * const MMLPositionAttributeName;
 
 // Tabular
-NSString * const MMLColumnWidthAttributeName = @"columnwidth";
-NSString * const MMLRowSpacingAttributeName = @"rowspacing";
-NSString * const MMLColumnSpacingAttributeName = @"columnspacing";
-NSString * const MMLRowLinesAttributeName = @"rowlines";
-NSString * const MMLColumnLinesAttributeName = @"columnlines";
-NSString * const MMLEqualRowsAttributeName = @"equalrows";
-NSString * const MMLEqualColumnsAttributeName = @"equalcolumns";
-NSString * const MMLRowSpanAttributeName = @"rowspan";
-NSString * const MMLColumnSpanAttributeName = @"columnspan";
+FOUNDATION_EXPORT NSString * const MMLColumnWidthAttributeName;
+FOUNDATION_EXPORT NSString * const MMLRowSpacingAttributeName;
+FOUNDATION_EXPORT NSString * const MMLColumnSpacingAttributeName;
+FOUNDATION_EXPORT NSString * const MMLRowLinesAttributeName;
+FOUNDATION_EXPORT NSString * const MMLColumnLinesAttributeName;
+FOUNDATION_EXPORT NSString * const MMLEqualRowsAttributeName;
+FOUNDATION_EXPORT NSString * const MMLEqualColumnsAttributeName;
+FOUNDATION_EXPORT NSString * const MMLRowSpanAttributeName;
+FOUNDATION_EXPORT NSString * const MMLColumnSpanAttributeName;
 
 // Alignment
-NSString * const MMLAlignAttributeName = @"align";
+FOUNDATION_EXPORT NSString * const MMLAlignAttributeName;
 /// Returns an `id` that should resolve to either `NSNumber` or `NSString`.
-NSString * const MMLVertAlignAttributeName = @"valign";
-NSString * const MMLGroupAlignAttributeName = @"groupalign";
-NSString * const MMLAlignmentScopeAttributeName = @"alignmentscope";
-NSString * const MMLRowAlignAttributeName = @"rowalign";
-NSString * const MMLColumnAlignAttributeName = @"columnalign";
-NSString * const MMLStackAlignAttributeName = @"stackalign";
-NSString * const MMLCharAlignAttributeName = @"charalign";
-NSString * const MMLEdgeAttributeName = @"edge";
+FOUNDATION_EXPORT NSString * const MMLVertAlignAttributeName;
+FOUNDATION_EXPORT NSString * const MMLGroupAlignAttributeName;
+FOUNDATION_EXPORT NSString * const MMLAlignmentScopeAttributeName;
+FOUNDATION_EXPORT NSString * const MMLRowAlignAttributeName;
+FOUNDATION_EXPORT NSString * const MMLColumnAlignAttributeName;
+FOUNDATION_EXPORT NSString * const MMLStackAlignAttributeName;
+FOUNDATION_EXPORT NSString * const MMLCharAlignAttributeName;
+FOUNDATION_EXPORT NSString * const MMLEdgeAttributeName;
 
 // Linebreaks
-NSString * const MMLLinebreakAttributeName = MMLLinebreakValueString;
-NSString * const MMLLineLeadingAttributeName = @"lineleading";
-NSString * const MMLLinebreakStyleAttributeName = @"linebreakstyle";
-NSString * const MMLLinebreakMultiCharAttributeName = @"linebreakmultchar";
+FOUNDATION_EXPORT NSString * const MMLLinebreakAttributeName;
+FOUNDATION_EXPORT NSString * const MMLLineLeadingAttributeName;
+FOUNDATION_EXPORT NSString * const MMLLinebreakStyleAttributeName;
+FOUNDATION_EXPORT NSString * const MMLLinebreakMultiCharAttributeName;
 
 // Indentation
-NSString * const MMLIndentAlignmentAttributeName = @"indentalign";
-NSString * const MMLIndentShiftAttributeName = @"indentshift";
-NSString * const MMLIndentTargetAttributeName = @"indenttarget";
-NSString * const MMLIndentAlignFirstAttributeName = @"indentalignfirst";
-NSString * const MMLIndentShiftFirstAttributeName = @"indentshiftfirst";
-NSString * const MMLIndentAlignLastAttributeName = @"indentalignlast";
-NSString * const MMLIndentShiftLastAttributeName = @"indentshiftlast";
+FOUNDATION_EXPORT NSString * const MMLIndentAlignmentAttributeName;
+FOUNDATION_EXPORT NSString * const MMLIndentShiftAttributeName;
+FOUNDATION_EXPORT NSString * const MMLIndentTargetAttributeName;
+FOUNDATION_EXPORT NSString * const MMLIndentAlignFirstAttributeName;
+FOUNDATION_EXPORT NSString * const MMLIndentShiftFirstAttributeName;
+FOUNDATION_EXPORT NSString * const MMLIndentAlignLastAttributeName;
+FOUNDATION_EXPORT NSString * const MMLIndentShiftLastAttributeName;
 
 // Left Right
-NSString * const MMLLeftQuoteAttributeName = @"lquote";
-NSString * const MMLRightQuoteAttributeName = @"rquote";
-NSString * const MMLLeftSpaceAttributeName = @"lspace";
-NSString * const MMLRightSpaceAttributeName = @"rspace";
-NSString * const MMLFenceAttributeName = @"fence";
-NSString * const MMLSeparatorAttributeName = @"separator";
-NSString * const MMLSeparatorsAttributeName = @"separators";
-NSString * const MMLOpenAttributeName = @"open";
-NSString * const MMLCloseAttributeName = @"close";
-NSString * const MMLLeftOverhangAttributeName = @"leftoverhang";
-NSString * const MMLRightOverhangAttributeName = @"rightoverhang";
+FOUNDATION_EXPORT NSString * const MMLLeftQuoteAttributeName;
+FOUNDATION_EXPORT NSString * const MMLRightQuoteAttributeName;
+FOUNDATION_EXPORT NSString * const MMLLeftSpaceAttributeName;
+FOUNDATION_EXPORT NSString * const MMLRightSpaceAttributeName;
+FOUNDATION_EXPORT NSString * const MMLFenceAttributeName;
+FOUNDATION_EXPORT NSString * const MMLSeparatorAttributeName;
+FOUNDATION_EXPORT NSString * const MMLSeparatorsAttributeName;
+FOUNDATION_EXPORT NSString * const MMLOpenAttributeName;
+FOUNDATION_EXPORT NSString * const MMLCloseAttributeName;
+FOUNDATION_EXPORT NSString * const MMLLeftOverhangAttributeName;
+FOUNDATION_EXPORT NSString * const MMLRightOverhangAttributeName;
 
 // Fraction
-NSString * const MMLLineThicknessAttributeName = @"linethickness";
-NSString * const MMLMSLineThicknessAttributeName = @"mslinethickness";
-NSString * const MMLNumeratorAlignAttributeName = @"numalign";
-NSString * const MMLDenominatorAlignAttributeName = @"denomalign";
-NSString * const MMLBevelledAttributeName = @"bevelled";
+FOUNDATION_EXPORT NSString * const MMLLineThicknessAttributeName;
+FOUNDATION_EXPORT NSString * const MMLMSLineThicknessAttributeName;
+FOUNDATION_EXPORT NSString * const MMLNumeratorAlignAttributeName;
+FOUNDATION_EXPORT NSString * const MMLDenominatorAlignAttributeName;
+FOUNDATION_EXPORT NSString * const MMLBevelledAttributeName;
 
 // Scripts
-NSString * const MMLScriptLevelAttributeName = @"scriptlevel";
-NSString * const MMLDisplayStyleAttributeName = @"displaystyle";
-NSString * const MMLScriptMinSizeAttributeName = @"scriptminsize";
-NSString * const MMLInfixLinebreakStyleAttributeName = @"infixlinebreakstyle";
-NSString * const MMLDecimalPointAttributeName = @"decimalpoint";
-NSString * const MMLSubscriptShiftAttributeName = @"subscriptshift";
-NSString * const MMLSuperscriptShiftAttributeName = @"superscriptshift";
-NSString * const MMLScriptSizeMultAttributeName = @"scriptsizemultiplier";
+FOUNDATION_EXPORT NSString * const MMLScriptLevelAttributeName;
+FOUNDATION_EXPORT NSString * const MMLDisplayStyleAttributeName;
+FOUNDATION_EXPORT NSString * const MMLScriptMinSizeAttributeName;
+FOUNDATION_EXPORT NSString * const MMLInfixLinebreakStyleAttributeName;
+FOUNDATION_EXPORT NSString * const MMLDecimalPointAttributeName;
+FOUNDATION_EXPORT NSString * const MMLSubscriptShiftAttributeName;
+FOUNDATION_EXPORT NSString * const MMLSuperscriptShiftAttributeName;
+FOUNDATION_EXPORT NSString * const MMLScriptSizeMultAttributeName;
 
 // Actions
-NSString * const MMLActionTypeAttributeName = @"actiontype";
-NSString * const MMLSelectionAttributeName = @"selection";
+FOUNDATION_EXPORT NSString * const MMLActionTypeAttributeName;
+FOUNDATION_EXPORT NSString * const MMLSelectionAttributeName;
 
 #pragma mark - Fixed String Values
 // Generic
-NSString * const MMLTrueValueString = @"true";
-NSString * const MMLFalseValueString = @"false";
-NSString * const MMLInfinityValueString = @"infinity";
-NSString * const MMLTransparentValueString = @"transparent";
-NSString * const MMLDecimalPointValueString = MMLDecimalPointAttributeName;
+FOUNDATION_EXPORT NSString * const MMLTrueValueString;
+FOUNDATION_EXPORT NSString * const MMLFalseValueString;
+FOUNDATION_EXPORT NSString * const MMLInfinityValueString;
+FOUNDATION_EXPORT NSString * const MMLTransparentValueString;
+FOUNDATION_EXPORT NSString * const MMLDecimalPointValueString;
 
 // Form
-NSString * const MMLPrefixValueString = @"prefix";
-NSString * const MMLInfixValueString = @"infix";
-NSString * const MMLPostfixValueString = @"postfix";
+FOUNDATION_EXPORT NSString * const MMLPrefixValueString;
+FOUNDATION_EXPORT NSString * const MMLInfixValueString;
+FOUNDATION_EXPORT NSString * const MMLPostfixValueString;
 
 // Linebreak
-NSString * const MMLAutoValueString = @"auto";
-NSString * const MMLNewlineValueString = @"newline";
-NSString * const MMLNoBreakValueString = @"nobreak";
-NSString * const MMLGoodBreakValueString = @"goodbreak";
-NSString * const MMLBadBreakValueString = @"badbreak";
-NSString * const MMLIndentingNewlineValueString = @"indentingnewline";
+FOUNDATION_EXPORT NSString * const MMLAutoValueString;
+FOUNDATION_EXPORT NSString * const MMLNewlineValueString;
+FOUNDATION_EXPORT NSString * const MMLNoBreakValueString;
+FOUNDATION_EXPORT NSString * const MMLGoodBreakValueString;
+FOUNDATION_EXPORT NSString * const MMLBadBreakValueString;
+FOUNDATION_EXPORT NSString * const MMLIndentingNewlineValueString;
 
 // Linebreak Style
-NSString * const MMLBeforeValueString = @"before";
-NSString * const MMLAfterValueString = @"after";
-NSString * const MMLDuplicateValueString = @"duplicate";
-NSString * const MMLInfixLineBreakStyleValueString = @"infixlinebreakstyle";
+FOUNDATION_EXPORT NSString * const MMLBeforeValueString;
+FOUNDATION_EXPORT NSString * const MMLAfterValueString;
+FOUNDATION_EXPORT NSString * const MMLDuplicateValueString;
+FOUNDATION_EXPORT NSString * const MMLInfixLineBreakStyleValueString;
 
 // Div Style
-NSString * const MMLLeftTopValueString = @"lefttop";
-NSString * const MMLStackRightRightValueString = @"stackedrightright";
-NSString * const MMLMedStackRightRightValueString = @"mediumstackedrightright";
-NSString * const MMLShrStackRightRightValueString = @"shortstackedrightright";
-NSString * const MMLRightTopValueString = @"righttop";
-NSString * const MMLLeftARightValueString = @"left/\right";
-NSString * const MMLLeftORightValueString = @"left)(right";
-NSString * const MMLRightZRightValueString = @":right=right";
-NSString * const MMLStackLeftLeftValueString = @"stackedleftleft";
-NSString * const MMLStackLeftLineTopValueString = @"stackedleftlinetop";
+FOUNDATION_EXPORT NSString * const MMLLeftTopValueString;
+FOUNDATION_EXPORT NSString * const MMLStackRightRightValueString;
+FOUNDATION_EXPORT NSString * const MMLMedStackRightRightValueString;
+FOUNDATION_EXPORT NSString * const MMLShrStackRightRightValueString;
+FOUNDATION_EXPORT NSString * const MMLRightTopValueString;
+FOUNDATION_EXPORT NSString * const MMLLeftARightValueString;
+FOUNDATION_EXPORT NSString * const MMLLeftORightValueString;
+FOUNDATION_EXPORT NSString * const MMLRightZRightValueString;
+FOUNDATION_EXPORT NSString * const MMLStackLeftLeftValueString;
+FOUNDATION_EXPORT NSString * const MMLStackLeftLineTopValueString;
 
 // Indent Align
-NSString * const MMLIdValueString = @"id";
-NSString * const MMLIndentAlignValueString = @"indentalign";
-NSString * const MMLIndentShiftValueString = @"indentshift";
+FOUNDATION_EXPORT NSString * const MMLIdValueString;
+FOUNDATION_EXPORT NSString * const MMLIndentAlignValueString;
+FOUNDATION_EXPORT NSString * const MMLIndentShiftValueString;
 
 // Line Style
-NSString * const MMLNoneValueString = @"none";
-NSString * const MMLSolidValueString = @"solid";
-NSString * const MMLDashedValueString = @"dashed";
+FOUNDATION_EXPORT NSString * const MMLNoneValueString;
+FOUNDATION_EXPORT NSString * const MMLSolidValueString;
+FOUNDATION_EXPORT NSString * const MMLDashedValueString;
 
 // Vertical Align
-NSString * const MMLCenterValueString = @"center";
-NSString * const MMLBaselineValueString = @"baseline";
-NSString * const MMLAxisValueString = @"axis";
+FOUNDATION_EXPORT NSString * const MMLCenterValueString;
+FOUNDATION_EXPORT NSString * const MMLBaselineValueString;
+FOUNDATION_EXPORT NSString * const MMLAxisValueString;
 
 // Column Align Style
-NSString * const MMLLeftValueString = @"left";
-NSString * const MMLRightValueString = @"right";
+FOUNDATION_EXPORT NSString * const MMLLeftValueString;
+FOUNDATION_EXPORT NSString * const MMLRightValueString;
 
 // Notation Style
-NSString * const MMLLongDivValueString = @"longdiv";
-NSString * const MMLActuarialValueString = @"actuarial";
-NSString * const MMLRadicalValueString = @"radical";
-NSString * const MMLPhaseOrAngleValueString = @"phaseorangle";
-NSString * const MMLBoxValueString = @"box";
-NSString * const MMLRoundedBoxValueString = @"roundedbox";
-NSString * const MMLCircleValueString = @"circle";
-NSString * const MMLUpDiagonalStrikeValueString = @"updiagonalstrike";
-NSString * const MMLDownDiagonalStrikeValueString = @"downdiagonalstrike";
-NSString * const MMLVerticalStrikeValueString = @"verticalstrike";
-NSString * const MMLHorizontalStrikeValueString = @"horizontalstrike";
-NSString * const MMLMadruwbValueString = @"madruwb";
+FOUNDATION_EXPORT NSString * const MMLLongDivValueString;
+FOUNDATION_EXPORT NSString * const MMLActuarialValueString;
+FOUNDATION_EXPORT NSString * const MMLRadicalValueString;
+FOUNDATION_EXPORT NSString * const MMLPhaseOrAngleValueString;
+FOUNDATION_EXPORT NSString * const MMLBoxValueString;
+FOUNDATION_EXPORT NSString * const MMLRoundedBoxValueString;
+FOUNDATION_EXPORT NSString * const MMLCircleValueString;
+FOUNDATION_EXPORT NSString * const MMLUpDiagonalStrikeValueString;
+FOUNDATION_EXPORT NSString * const MMLDownDiagonalStrikeValueString;
+FOUNDATION_EXPORT NSString * const MMLVerticalStrikeValueString;
+FOUNDATION_EXPORT NSString * const MMLHorizontalStrikeValueString;
+FOUNDATION_EXPORT NSString * const MMLMadruwbValueString;
 
 // Direction
-NSString * const MMLUpArrowValueString = @"uparrow";
-NSString * const MMLRightArrowValueString = @"rightarrow";
-NSString * const MMLDownArrowValueString = @"downarrow";
-NSString * const MMLLeftArrowValueString = @"leftarrow";
-NSString * const MMLWestArrowValueString = @"west";
-NSString * const MMLNorthWestArrowValueString = @"northwestarrow";
-NSString * const MMLNorthArrowValueString = @"north";
-NSString * const MMLNorthEastArrowValueString = @"northeastarrow";
-NSString * const MMLEastArrowValueString = @"east";
-NSString * const MMLSouthEastArrowValueString = @"southeastarrow";
-NSString * const MMLSouthArrowValueString = @"south";
-NSString * const MMLSouthWestArrowValueString = @"southwestarrow";
-NSString * const MMLWestValueString = @"w";
-NSString * const MMLNorthWestValueString = @"nw";
-NSString * const MMLNorthValueString = @"n";
-NSString * const MMLNorthEastValueString = @"ne";
-NSString * const MMLEastValueString = @"e";
-NSString * const MMLSouthEastValueString = @"se";
-NSString * const MMLSouthValueString = @"s";
-NSString * const MMLSouthWestValueString = @"sw";
-NSString * const MMLUpDownArrowValueString = @"updownarrow";
-NSString * const MMLLeftRightArrowValueString = @"leftrightarrow";
-NSString * const MMLNW_SEArrowValueString = @"northwestsoutheastarrow";
-NSString * const MMLNE_SWArrowValueString = @"northeastsouthwestarrow";
+FOUNDATION_EXPORT NSString * const MMLUpArrowValueString;
+FOUNDATION_EXPORT NSString * const MMLRightArrowValueString;
+FOUNDATION_EXPORT NSString * const MMLDownArrowValueString;
+FOUNDATION_EXPORT NSString * const MMLLeftArrowValueString;
+FOUNDATION_EXPORT NSString * const MMLWestArrowValueString;
+FOUNDATION_EXPORT NSString * const MMLNorthWestArrowValueString;
+FOUNDATION_EXPORT NSString * const MMLNorthArrowValueString;
+FOUNDATION_EXPORT NSString * const MMLNorthEastArrowValueString;
+FOUNDATION_EXPORT NSString * const MMLEastArrowValueString;
+FOUNDATION_EXPORT NSString * const MMLSouthEastArrowValueString;
+FOUNDATION_EXPORT NSString * const MMLSouthArrowValueString;
+FOUNDATION_EXPORT NSString * const MMLSouthWestArrowValueString;
+FOUNDATION_EXPORT NSString * const MMLWestValueString;
+FOUNDATION_EXPORT NSString * const MMLNorthWestValueString;
+FOUNDATION_EXPORT NSString * const MMLNorthValueString;
+FOUNDATION_EXPORT NSString * const MMLNorthEastValueString;
+FOUNDATION_EXPORT NSString * const MMLEastValueString;
+FOUNDATION_EXPORT NSString * const MMLSouthEastValueString;
+FOUNDATION_EXPORT NSString * const MMLSouthValueString;
+FOUNDATION_EXPORT NSString * const MMLSouthWestValueString;
+FOUNDATION_EXPORT NSString * const MMLUpDownArrowValueString;
+FOUNDATION_EXPORT NSString * const MMLLeftRightArrowValueString;
+FOUNDATION_EXPORT NSString * const MMLNW_SEArrowValueString;
+FOUNDATION_EXPORT NSString * const MMLNE_SWArrowValueString;
 
 // Math Variant
-NSString * const MMLNormalValueString = @"normal";
-NSString * const MMLBoldValueString = @"bold";
-NSString * const MMLItalicValueString = @"italic";
-NSString * const MMLBoldItalicValueString = @"bold-italic";
-NSString * const MMLDoubleStruckValueString = @"double-struck";
-NSString * const MMLBoldFrakturValueString = @"bold-fraktur";
-NSString * const MMLScriptValueString = @"script";
-NSString * const MMLBoldScriptValueString = @"bold-script";
-NSString * const MMLFrakturValueString = @"fraktur";
-NSString * const MMLSansSerifValueString = @"sans-serif";
-NSString * const MMLBoldSansSerifValueString = @"bold-sans-serif";
-NSString * const MMLSansSerifItalicValueString = @"sans-serif-italic";
-NSString * const MMLSansSerifBoldItalicValueString = @"sans-serif-bold-italic";
-NSString * const MMLMonospaceValueString = @"monospace";
-NSString * const MMLInitialValueString = @"initial";
-NSString * const MMLTailedValueString = @"tailed";
-NSString * const MMLLoopedValueString = @"looped";
-NSString * const MMLStretchedValueString = @"stretched";
+FOUNDATION_EXPORT NSString * const MMLNormalValueString;
+FOUNDATION_EXPORT NSString * const MMLBoldValueString;
+FOUNDATION_EXPORT NSString * const MMLItalicValueString;
+FOUNDATION_EXPORT NSString * const MMLBoldItalicValueString;
+FOUNDATION_EXPORT NSString * const MMLDoubleStruckValueString;
+FOUNDATION_EXPORT NSString * const MMLBoldFrakturValueString;
+FOUNDATION_EXPORT NSString * const MMLScriptValueString;
+FOUNDATION_EXPORT NSString * const MMLBoldScriptValueString;
+FOUNDATION_EXPORT NSString * const MMLFrakturValueString;
+FOUNDATION_EXPORT NSString * const MMLSansSerifValueString;
+FOUNDATION_EXPORT NSString * const MMLBoldSansSerifValueString;
+FOUNDATION_EXPORT NSString * const MMLSansSerifItalicValueString;
+FOUNDATION_EXPORT NSString * const MMLSansSerifBoldItalicValueString;
+FOUNDATION_EXPORT NSString * const MMLMonospaceValueString;
+FOUNDATION_EXPORT NSString * const MMLInitialValueString;
+FOUNDATION_EXPORT NSString * const MMLTailedValueString;
+FOUNDATION_EXPORT NSString * const MMLLoopedValueString;
+FOUNDATION_EXPORT NSString * const MMLStretchedValueString;
 
 // Math Size
-NSString * const MMLSmallValueString = @"small";
-NSString * const MMLBigValueString = @"big";
+FOUNDATION_EXPORT NSString * const MMLSmallValueString;
+FOUNDATION_EXPORT NSString * const MMLBigValueString;
 
 // Line Thickness
-NSString * const MMLThinValueString = @"thin";
-NSString * const MMLMediumValueString = @"medium";
-NSString * const MMLThickValueString = @"thick";
+FOUNDATION_EXPORT NSString * const MMLThinValueString;
+FOUNDATION_EXPORT NSString * const MMLMediumValueString;
+FOUNDATION_EXPORT NSString * const MMLThickValueString;
 
 // Spacing
-NSString * const MMLLooseValueString = @"loose";
-NSString * const MMLTightValueString = @"tight";
+FOUNDATION_EXPORT NSString * const MMLLooseValueString;
+FOUNDATION_EXPORT NSString * const MMLTightValueString;
 
 // Direction
-NSString * const MMLLtRValueString = @"ltr";
-NSString * const MMLRtLValueString = @"rtl";
+FOUNDATION_EXPORT NSString * const MMLLtRValueString;
+FOUNDATION_EXPORT NSString * const MMLRtLValueString;
 
 // Supported CSS Directives
-NSString * const MMLBackgroundColorCSS = @"background";
-NSString * const MMLColorColorCSS = @"color";
-NSString * const MMLFontSizeColorCSS = @"fontsize";
-NSString * const MMLFontStyleColorCSS = @"fontstyle";
-NSString * const MMLFontWeightColorCSS = @"fontweight";
+FOUNDATION_EXPORT NSString * const MMLBackgroundColorCSS;
+FOUNDATION_EXPORT NSString * const MMLColorColorCSS;
+FOUNDATION_EXPORT NSString * const MMLFontSizeColorCSS;
+FOUNDATION_EXPORT NSString * const MMLFontStyleColorCSS;
+FOUNDATION_EXPORT NSString * const MMLFontWeightColorCSS;

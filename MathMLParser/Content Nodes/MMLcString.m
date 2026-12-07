@@ -6,6 +6,7 @@
 //
 
 #import "MMLcString.h"
+#import "MMLNode+Internal.h"
 
 @interface MMLcString()
 
@@ -22,7 +23,7 @@
 
 - (nullable instancetype)initWithString:(NSString *)str
 {
-	self = [super init];
+	self = [super initWithCommonAttributes:nil];
 	
 	if(self)
 	{

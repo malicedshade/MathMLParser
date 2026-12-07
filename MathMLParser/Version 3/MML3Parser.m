@@ -9,6 +9,14 @@
 #import "MMLMathNode.h"
 #import "MMLHelper.h"
 
+static NSError *MML3ParseError(NSInteger code, NSString *description, NSError *underlyingError)
+{
+	NSMutableDictionary *details = [NSMutableDictionary dictionaryWithObject:description
+																	 forKey:NSLocalizedDescriptionKey];
+	details[NSUnderlyingErrorKey] = underlyingError;
+	return [NSError errorWithDomain:MMLParseErrorDomain code:code userInfo:details];
+}
+
 @interface MML3Parser()
 
 @property (readwrite) MML3ParsingOptions options;
@@ -68,7 +76,7 @@ e.g.:
 
 - (nullable MMLMathNode *)parse:(NSData *)xmlData
 						   mode:(MMLParsingMode)mode
-						  error:( NSError * _Nullable *)err
+						  error:(NSError * _Nullable * _Nullable)err
 {
 	// Setup for a new parse.
 	[self setParser:[[NSXMLParser alloc] initWithData:xmlData]];
@@ -79,51 +87,51 @@ e.g.:
 	[self setDataStack:[NSMutableArray new]];
 	[self setBuildStack:[NSMutableArray new]];
 	
-	// Verify the file using the DTD.
-	NSURL * const mathmlDTDurl = [NSBundle.mainBundle URLForResource:@"mathml3"
-													   withExtension:@"dtd"];
-	NSXMLDTD *mathml3DTD = [[NSXMLDTD alloc] initWithContentsOfURL:mathmlDTDurl
-														   options:NSXMLNodeOptionsNone
-															 error:err];
-	
-	// FIXME: Need better error handling.
-	if(*err != nil)
-	{
-		return nil;
-	}
-	
-	/*
-	 I don't expect these XML doc instances to be that large since they only store single
-	 expressions usually. However, in the event that the memory footprint is too large since
-	 we only care about the NSXMLDocument instance for verification, then just deallocate it.
-	 */
-	NSXMLNodeOptions opts = (NSXMLNodeCompactEmptyElement |
-							 NSXMLNodeLoadExternalEntitiesNever);
+	// Parse the XML before checking for the validation resource so malformed input
+	// can be reported even when the host app has not supplied a DTD.
+	NSError *xmlError = nil;
+	NSXMLNodeOptions opts = NSXMLNodeCompactEmptyElement | NSXMLNodeLoadExternalEntitiesNever;
 	NSXMLDocument *mathml3Doc = [[NSXMLDocument alloc] initWithData:xmlData
-															options:opts
-															  error:err];
-	// FIXME: Need better error handling.
-	if(*err != nil)
+														   options:opts
+															 error:&xmlError];
+	if (!mathml3Doc)
 	{
+		if (err)
+			*err = MML3ParseError(MMLParseErrorMalformedXML, @"The input is not well-formed XML.", xmlError);
 		return nil;
 	}
-	
+
+	NSURL *mathmlDTDurl = [NSBundle.mainBundle URLForResource:@"mathml3" withExtension:@"dtd"];
+	NSError *dtdError = nil;
+	NSXMLDTD *mathml3DTD = mathmlDTDurl
+		? [[NSXMLDTD alloc] initWithContentsOfURL:mathmlDTDurl options:NSXMLNodeOptionsNone error:&dtdError]
+		: nil;
+	if (!mathml3DTD)
+	{
+		if (err)
+			*err = MML3ParseError(MMLParseErrorValidationUnavailable, @"Could not load the MathML 3 DTD.", dtdError);
+		return nil;
+	}
+
 	[mathml3Doc setDTD:mathml3DTD];
-	// FIXME: Need better error handling.
-	if([mathml3Doc validateAndReturnError:err] == NO)
+	NSError *validationError = nil;
+	if (![mathml3Doc validateAndReturnError:&validationError])
 	{
+		if (err)
+			*err = MML3ParseError(MMLParseErrorVerificationFailed, @"The input failed MathML 3 DTD validation.", validationError);
 		return nil;
 	}
-	
-	if([self.parser parse] == NO)
+
+	if (![self.parser parse])
 	{
-		// FIXME: Need better error handling.
-		*err = self.parser.parserError;
-		
+		if (err)
+			*err = MML3ParseError(MMLParseErrorMalformedXML, @"The input is not well-formed XML.", self.parser.parserError);
 		return nil;
 	}
-	
-	// FIXME: We want to return a MMLMathNode that we build as we parse.
+
+	// Building and returning a populated AST is a later milestone.
+	if (err)
+		*err = MML3ParseError(MMLParseErrorUnsupportedMarkup, @"MathML tree construction is not implemented yet.", nil);
 	return nil;
 }
 
@@ -145,78 +153,52 @@ didStartElement:(NSString *)elementName
 	NSMutableDictionary *fixedAttrs = [NSMutableDictionary new];
 	NSString *hrefAttr = [attributeDict objectForKey:MMLHReferenceAttributeName];
 	
-	[fixedAttrs addEntriesFromDictionary:@{
-		MMLIdentifierAttributeName: [attributeDict objectForKey:MMLIdentifierAttributeName],
-		MMLXReferenceAttributeName: [attributeDict objectForKey:MMLXReferenceAttributeName],
-		MMLClassAttributeName: [attributeDict objectForKey:MMLClassAttributeName],
-		MMLStyleAttributeName: [attributeDict objectForKey:MMLStyleAttributeName],
-		MMLHReferenceAttributeName: (hrefAttr ? [NSURL URLWithString:hrefAttr
-													   relativeToURL:_relativeLocation] : nil),
-		MMLNamespaceValueString: namespaceURI
-	}];
-	
-	if([elementName isEqualToString:MMLMathElementName])
+	fixedAttrs[MMLIdentifierAttributeName] = attributeDict[MMLIdentifierAttributeName];
+	fixedAttrs[MMLXReferenceAttributeName] = attributeDict[MMLXReferenceAttributeName];
+	fixedAttrs[MMLClassAttributeName] = attributeDict[MMLClassAttributeName];
+	fixedAttrs[MMLStyleAttributeName] = attributeDict[MMLStyleAttributeName];
+	fixedAttrs[MMLHReferenceAttributeName] = hrefAttr
+		? [NSURL URLWithString:hrefAttr relativeToURL:_relativeLocation] : nil;
+	fixedAttrs[MMLNamespaceURIAttributeName] = namespaceURI;
+
+	if ([elementName isEqualToString:MMLMathElementName])
 	{
-		NSString *displayAttr = [attributeDict objectForKey:MMLDisplayAttributeName];
-		NSString *lengthAttr = [attributeDict objectForKey:MMLLengthAttributeName];
-		NSString *overflowAttr = [attributeDict objectForKey:MMLOverflowAttributeName];
-		NSString *altImgAttr = [attributeDict objectForKey:MMLAltImageAttributeName];
-		NSString *altImgWidthAttr = [attributeDict objectForKey:MMLAltImageWidthAttributeName];
-		NSString *altImgHeightAttr = [attributeDict objectForKey:MMLAltImageHeightAttributeName];
-		NSString *altImgAlignAttr = [attributeDict objectForKey:MMLVertAlignAttributeName];
-		NSString *altTextAttr = [attributeDict objectForKey:MMLAltTextAttributeName];
-		NSString *cdGroupAttr = [attributeDict objectForKey:MMLcdGroupAttributeName];
-		
-		[fixedAttrs addEntriesFromDictionary:@{
-			MMLDisplayAttributeName: (displayAttr ? displayAttr : MMLInlineValueString),
-			MMLLengthAttributeName: [MMLHelper.summon.numFormatter numberFromString:lengthAttr],
-			MMLOverflowAttributeName: [MMLHelper.summon convertOverflowStringToValue:overflowAttr],
-			MMLAltImageAttributeName: (altImgAttr ? [NSURL URLWithString:altImgAttr
-														   relativeToURL:_relativeLocation] : nil),
-			MMLAltImageWidthAttributeName: [MMLHelper.summon.numFormatter numberFromString:altImgWidthAttr],
-			MMLAltImageHeightAttributeName: [MMLHelper.summon.numFormatter numberFromString:altImgHeightAttr],
-			MMLVertAlignAttributeName: [MMLHelper.summon convertAltImageAlignValueToObject:altImgAlignAttr],
-			MMLAltTextAttributeName: altTextAttr,
-			MMLcdGroupAttributeName: cdGroupAttr
-		}];
+		NSString *length = attributeDict[MMLLengthAttributeName];
+		NSString *overflow = attributeDict[MMLOverflowAttributeName];
+		NSString *altImage = attributeDict[MMLAltImageAttributeName];
+		NSString *altImageWidth = attributeDict[MMLAltImageWidthAttributeName];
+		NSString *altImageHeight = attributeDict[MMLAltImageHeightAttributeName];
+		NSString *altImageAlign = attributeDict[MMLVertAlignAttributeName];
+		NSString *cdGroup = attributeDict[MMLcdGroupAttributeName];
+		MMLHelper *helper = MMLHelper.summon;
+
+		fixedAttrs[MMLDisplayAttributeName] = attributeDict[MMLDisplayAttributeName] ?: MMLInlineValueString;
+		fixedAttrs[MMLLengthAttributeName] = length ? [helper.numFormatter numberFromString:length] : nil;
+		fixedAttrs[MMLOverflowAttributeName] = overflow ? [helper convertOverflowStringToValue:overflow] : nil;
+		fixedAttrs[MMLAltImageAttributeName] = altImage ? [NSURL URLWithString:altImage relativeToURL:_relativeLocation] : nil;
+		fixedAttrs[MMLAltImageWidthAttributeName] = altImageWidth ? [helper.numFormatter numberFromString:altImageWidth] : nil;
+		fixedAttrs[MMLAltImageHeightAttributeName] = altImageHeight ? [helper.numFormatter numberFromString:altImageHeight] : nil;
+		fixedAttrs[MMLVertAlignAttributeName] = altImageAlign ? [helper convertAltImageAlignValueToObject:altImageAlign] : nil;
+		fixedAttrs[MMLAltTextAttributeName] = attributeDict[MMLAltTextAttributeName];
+		fixedAttrs[MMLcdGroupAttributeName] = cdGroup ? [NSURL URLWithString:cdGroup relativeToURL:_relativeLocation] : nil;
 	}
-	else if([elementName isEqualToString:MMLSemanticsElementName])
+	else if ([elementName isEqualToString:MMLSemanticsElementName] ||
+			 [elementName isEqualToString:MMLAnnotationElementName] ||
+			 [elementName isEqualToString:MMLAnnotationXMLElementName])
 	{
-		NSString *nameAttr = [attributeDict objectForKey:MMLNameAttributeName];
-		NSString *cdAttr = [attributeDict objectForKey:MMLcdGroupAttributeName];
-		NSString *encodingAttr = [attributeDict objectForKey:MMLEncodingAttributeName];
-		NSString *defURLAttr = [attributeDict objectForKey:MMLDefURLAttributeName];
-		
-		[fixedAttrs addEntriesFromDictionary:@{
-			MMLNameAttributeName: nameAttr,
-			MMLcdGroupAttributeName: cdAttr,
-			MMLEncodingAttributeName: @([MMLHelper.summon convertEncodingStringToStringEncoding:encodingAttr]),
-			MMLDefURLAttributeName: (defURLAttr ? [NSURL URLWithString:defURLAttr] : nil)
-		}];
+		NSString *encoding = attributeDict[MMLEncodingAttributeName];
+		NSString *definitionURL = attributeDict[MMLDefURLAttributeName];
+		NSString *source = attributeDict[MMLSourceAttributeName];
+
+		fixedAttrs[MMLNameAttributeName] = attributeDict[MMLNameAttributeName];
+		fixedAttrs[MMLcdGroupAttributeName] = attributeDict[MMLcdGroupAttributeName];
+		fixedAttrs[MMLEncodingAttributeName] = encoding
+			? @([MMLHelper.summon convertEncodingStringToStringEncoding:encoding]) : nil;
+		fixedAttrs[MMLDefURLAttributeName] = definitionURL ? [NSURL URLWithString:definitionURL] : nil;
+		if (![elementName isEqualToString:MMLSemanticsElementName] && source)
+			fixedAttrs[MMLSourceAttributeName] = [NSURL URLWithString:source relativeToURL:_relativeLocation];
 	}
-	else if([elementName isEqualToString:MMLAnnotationElementName] ||
-			[elementName isEqualToString:MMLAnnotationXMLElementName])
-	{
-		NSString *nameAttr = [attributeDict objectForKey:MMLNameAttributeName];
-		NSString *cdAttr = [attributeDict objectForKey:MMLcdGroupAttributeName];
-		NSString *encodingAttr = [attributeDict objectForKey:MMLEncodingAttributeName];
-		NSString *defURLAttr = [attributeDict objectForKey:MMLDefURLAttributeName];
-		NSString *srcAttr = [attributeDict objectForKey:MMLSourceAttributeName];
-		
-		[fixedAttrs addEntriesFromDictionary:@{
-			MMLNameAttributeName: nameAttr,
-			MMLcdGroupAttributeName: cdAttr,
-			MMLEncodingAttributeName: @([MMLHelper.summon convertEncodingStringToStringEncoding:encodingAttr]),
-			MMLDefURLAttributeName: (defURLAttr ? [NSURL URLWithString:defURLAttr] : nil),
-			MMLSourceAttributeName: (srcAttr ? [NSURL URLWithString:srcAttr
-														 relativeToURL:_relativeLocation] : nil)
-		}];
-	}
-	else if([elementName isEqualToString:@""])
-	{
-		
-	}
-	
+
 	[_attrStack addObject:fixedAttrs];
 	[_dataStack addObject:[NSMutableArray new]];
 }

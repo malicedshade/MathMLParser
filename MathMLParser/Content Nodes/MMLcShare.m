@@ -6,6 +6,7 @@
 //
 
 #import "MMLcShare.h"
+#import "MMLNode+Internal.h"
 
 @interface MMLcShare()
 
@@ -24,7 +25,7 @@
 - (nullable instancetype)initWithSource:(nullable NSURL *)src 
 						  andAttributes:(nonnull NSDictionary<NSString *,id> *)attrDict
 {
-	self = [super init];
+	self = [super initWithCommonAttributes:attrDict];
 	
 	if(self)
 	{

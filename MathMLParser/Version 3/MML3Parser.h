@@ -57,7 +57,7 @@ NS_ASSUME_NONNULL_BEGIN
  */
 - (nullable MMLMathNode *)parse:(NSData *)xmlData
 						   mode:(MMLParsingMode)mode
-						  error:( NSError * _Nullable *)err;
+						  error:(NSError * _Nullable * _Nullable)err;
 
 @end
 
