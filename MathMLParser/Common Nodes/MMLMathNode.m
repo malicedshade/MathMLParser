@@ -9,6 +9,7 @@
 #import "MMLNode+Internal.h"
 #import "MML3NodeNamesPresentation.h"
 #import "NSValue+MML3Common.h"
+#import "MMLHelper.h"
 
 @interface MMLMathNode()
 
@@ -43,25 +44,22 @@
 	if(self)
 	{
 		NSString *displayAttr = [self.explicitAttributes objectForKey:MMLDisplayAttributeName];
-		NSNumber *lengthAttr = [self.explicitAttributes objectForKey:MMLLengthAttributeName];
-		NSValue *overflowAttr = [self.explicitAttributes objectForKey:MMLOverflowAttributeName];
-		NSURL *altImgAttr = [self.explicitAttributes objectForKey:MMLAltImageAttributeName];
-		NSNumber *altImgWidthAttr = [self.explicitAttributes objectForKey:MMLAltImageWidthAttributeName];
-		NSNumber *altImgHeightAttr = [self.explicitAttributes objectForKey:MMLAltImageHeightAttributeName];
+		NSNumber *lengthAttr = MMLNumberFromAttributeValue(self.explicitAttributes[MMLLengthAttributeName]);
+		id overflowAttr = self.explicitAttributes[MMLOverflowAttributeName];
+		NSURL *altImgAttr = [self resolvedURLForAttribute:MMLAltImageAttributeName];
+		NSNumber *altImgWidthAttr = MMLNumberFromAttributeValue(self.explicitAttributes[MMLAltImageWidthAttributeName]);
+		NSNumber *altImgHeightAttr = MMLNumberFromAttributeValue(self.explicitAttributes[MMLAltImageHeightAttributeName]);
 		id altImgAlignAttr = [self.explicitAttributes objectForKey:MMLVertAlignAttributeName];
 		NSString *altTextAttr = [self.explicitAttributes objectForKey:MMLAltTextAttributeName];
-		NSURL *cdGroupAttr = [self.explicitAttributes objectForKey:MMLcdGroupAttributeName];
+		NSURL *cdGroupAttr = [self resolvedURLForAttribute:MMLcdGroupAttributeName];
 		
-		if(displayAttr != nil)
-		{
-			if([displayAttr isEqualToString:MMLBlockValueString])
-				{[self setDisplay:MML3BlockDisplay];}
-				else {[self setDisplay:MML3InlineDisplay];}
-		}
-		
+		[self setDisplay:[displayAttr isEqual:MMLBlockValueString] ? MML3BlockDisplay : MML3InlineDisplay];
+		if ([overflowAttr isKindOfClass:NSString.class])
+			overflowAttr = [MMLHelper.summon convertOverflowStringToValue:overflowAttr];
+
 		[self setLength:(lengthAttr != nil ? lengthAttr.unsignedIntegerValue :
 											 NSNotFound)];
-		[self setOverflow:(overflowAttr != nil ? overflowAttr.MML3OverflowValue :
+		[self setOverflow:([overflowAttr isKindOfClass:NSValue.class] ? [overflowAttr MML3OverflowValue] :
 												 MMLpLinebreakOverflow)];
 		[self setAltImg:altImgAttr];
 		[self setAltImgWidth:(altImgWidthAttr != nil ? altImgWidthAttr.unsignedIntegerValue :
@@ -74,7 +72,7 @@
 		
 		if(altImgAlignAttr != nil && classCheck)
 		{
-			[self setAltImgVAlign:altImgAttr];
+			[self setAltImgVAlign:MMLNumberFromAttributeValue(altImgAlignAttr) ?: altImgAlignAttr];
 		}
 		else {[self setAltImgVAlign:@(0)];}
 		

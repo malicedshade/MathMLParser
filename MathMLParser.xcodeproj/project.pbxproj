@@ -243,7 +243,21 @@
 		00FD5EC12C05B3D10045163A /* MMLcPartialDifferential.m in Sources */ = {isa = PBXBuildFile; fileRef = 00FD5EBF2C05B3D10045163A /* MMLcPartialDifferential.m */; };
 		00FD5EC42C05B4020045163A /* MMLcUnaryVec.h in Headers */ = {isa = PBXBuildFile; fileRef = 00FD5EC22C05B4020045163A /* MMLcUnaryVec.h */; };
 		00FD5EC52C05B4020045163A /* MMLcUnaryVec.m in Sources */ = {isa = PBXBuildFile; fileRef = 00FD5EC32C05B4020045163A /* MMLcUnaryVec.m */; };
+		7B1480012E02841600C67C51 /* Milestone1Tests.m in Sources */ = {isa = PBXBuildFile; fileRef = 7B1480072E02841600C67C51 /* Milestone1Tests.m */; };
+		7B1480022E02841600C67C51 /* Milestone2Tests.m in Sources */ = {isa = PBXBuildFile; fileRef = 7B1480082E02841600C67C51 /* Milestone2Tests.m */; };
+		7B1480032E02841600C67C51 /* Milestone3Tests.m in Sources */ = {isa = PBXBuildFile; fileRef = 7B1480092E02841600C67C51 /* Milestone3Tests.m */; };
+		7B1480042E02841600C67C51 /* libMathMLParser.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 0059B3122B2AC93F005BC52F /* libMathMLParser.a */; };
 /* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		7B14800F2E02841600C67C51 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 0059B30A2B2AC93F005BC52F /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 0059B3112B2AC93F005BC52F;
+			remoteInfo = MathMLParser;
+		};
+/* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
 		00044A9A2BE4D5C300D59A79 /* MMLpText.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MMLpText.h; sourceTree = "<group>"; };
@@ -346,6 +360,7 @@
 		00AAD2662BD7A9A400F3D12F /* NSValue+MML3Common.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "NSValue+MML3Common.h"; sourceTree = "<group>"; };
 		00AAD2672BD7A9A400F3D12F /* NSValue+MML3Common.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = "NSValue+MML3Common.m"; sourceTree = "<group>"; };
 		00AB3FE32BE374650071EBEC /* MMLpToken.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MMLpToken.h; sourceTree = "<group>"; };
+		7B1470DC2E02841500C67C51 /* MMLpToken+Internal.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "MMLpToken+Internal.h"; sourceTree = "<group>"; };
 		00AB3FE42BE374650071EBEC /* MMLpToken.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = MMLpToken.m; sourceTree = "<group>"; };
 		00AB3FE82BE377830071EBEC /* NSValue+MML3Presentation.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "NSValue+MML3Presentation.h"; sourceTree = "<group>"; };
 		00AB3FE92BE377830071EBEC /* NSValue+MML3Presentation.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = "NSValue+MML3Presentation.m"; sourceTree = "<group>"; };
@@ -491,6 +506,10 @@
 		00FD5EBF2C05B3D10045163A /* MMLcPartialDifferential.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = MMLcPartialDifferential.m; sourceTree = "<group>"; };
 		00FD5EC22C05B4020045163A /* MMLcUnaryVec.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MMLcUnaryVec.h; sourceTree = "<group>"; };
 		00FD5EC32C05B4020045163A /* MMLcUnaryVec.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = MMLcUnaryVec.m; sourceTree = "<group>"; };
+		7B1480072E02841600C67C51 /* Milestone1Tests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = Milestone1Tests.m; sourceTree = "<group>"; };
+		7B1480082E02841600C67C51 /* Milestone2Tests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = Milestone2Tests.m; sourceTree = "<group>"; };
+		7B1480092E02841600C67C51 /* Milestone3Tests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = Milestone3Tests.m; sourceTree = "<group>"; };
+		7B14800A2E02841600C67C51 /* MathMLParserTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = MathMLParserTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -498,6 +517,14 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		7B14800B2E02841600C67C51 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				7B1480042E02841600C67C51 /* libMathMLParser.a in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -642,6 +669,7 @@
 			isa = PBXGroup;
 			children = (
 				0059B3142B2AC93F005BC52F /* MathMLParser */,
+				7B14800C2E02841600C67C51 /* Tests */,
 				0059B3132B2AC93F005BC52F /* Products */,
 			);
 			sourceTree = "<group>";
@@ -650,6 +678,7 @@
 			isa = PBXGroup;
 			children = (
 				0059B3122B2AC93F005BC52F /* libMathMLParser.a */,
+				7B14800A2E02841600C67C51 /* MathMLParserTests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -753,6 +782,7 @@
 				00A55AF92BE57C6400D6E935 /* MMLPresentationNode.h */,
 				00A55AFA2BE57C6400D6E935 /* MMLPresentationNode.m */,
 				00AB3FE32BE374650071EBEC /* MMLpToken.h */,
+				7B1470DC2E02841500C67C51 /* MMLpToken+Internal.h */,
 				00AB3FE42BE374650071EBEC /* MMLpToken.m */,
 				00AB3FEC2BE393140071EBEC /* MMLpIdentifier.h */,
 				00AB3FED2BE393140071EBEC /* MMLpIdentifier.m */,
@@ -857,6 +887,16 @@
 				00AAD2572BD79EEE00F3D12F /* MMLSemantics.m */,
 			);
 			path = "Common Nodes";
+			sourceTree = "<group>";
+		};
+		7B14800C2E02841600C67C51 /* Tests */ = {
+			isa = PBXGroup;
+			children = (
+				7B1480072E02841600C67C51 /* Milestone1Tests.m */,
+				7B1480082E02841600C67C51 /* Milestone2Tests.m */,
+				7B1480092E02841600C67C51 /* Milestone3Tests.m */,
+			);
+			path = Tests;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -1010,6 +1050,23 @@
 			productReference = 0059B3122B2AC93F005BC52F /* libMathMLParser.a */;
 			productType = "com.apple.product-type.library.static";
 		};
+		7B14800D2E02841600C67C51 /* MathMLParserTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 7B1480132E02841600C67C51 /* Build configuration list for PBXNativeTarget "MathMLParserTests" */;
+			buildPhases = (
+				7B14800E2E02841600C67C51 /* Sources */,
+				7B14800B2E02841600C67C51 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				7B1480102E02841600C67C51 /* PBXTargetDependency */,
+			);
+			name = MathMLParserTests;
+			productName = MathMLParserTests;
+			productReference = 7B14800A2E02841600C67C51 /* MathMLParserTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -1038,6 +1095,7 @@
 			projectRoot = "";
 			targets = (
 				0059B3112B2AC93F005BC52F /* MathMLParser */,
+				7B14800D2E02841600C67C51 /* MathMLParserTests */,
 			);
 		};
 /* End PBXProject section */
@@ -1165,7 +1223,25 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		7B14800E2E02841600C67C51 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				7B1480012E02841600C67C51 /* Milestone1Tests.m in Sources */,
+				7B1480022E02841600C67C51 /* Milestone2Tests.m in Sources */,
+				7B1480032E02841600C67C51 /* Milestone3Tests.m in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		7B1480102E02841600C67C51 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 0059B3112B2AC93F005BC52F /* MathMLParser */;
+			targetProxy = 7B14800F2E02841600C67C51 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		0059B3192B2AC93F005BC52F /* Debug */ = {
@@ -1303,6 +1379,72 @@
 			};
 			name = Release;
 		};
+		7B1480112E02841600C67C51 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				FRAMEWORK_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(PLATFORM_DIR)/Developer/Library/Frameworks",
+				);
+				GENERATE_INFOPLIST_FILE = YES;
+				HEADER_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(SRCROOT)/MathMLParser",
+					"$(SRCROOT)/MathMLParser/Common Nodes",
+					"$(SRCROOT)/MathMLParser/Content Nodes",
+					"$(SRCROOT)/MathMLParser/Presentation Nodes",
+					"$(SRCROOT)/MathMLParser/Version 3",
+				);
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-ObjC",
+					"-framework",
+					XCTest,
+					"-framework",
+					Foundation,
+					"-framework",
+					AppKit,
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = org.mathmlparser.MathMLParserTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+			};
+			name = Debug;
+		};
+		7B1480122E02841600C67C51 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				FRAMEWORK_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(PLATFORM_DIR)/Developer/Library/Frameworks",
+				);
+				GENERATE_INFOPLIST_FILE = YES;
+				HEADER_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(SRCROOT)/MathMLParser",
+					"$(SRCROOT)/MathMLParser/Common Nodes",
+					"$(SRCROOT)/MathMLParser/Content Nodes",
+					"$(SRCROOT)/MathMLParser/Presentation Nodes",
+					"$(SRCROOT)/MathMLParser/Version 3",
+				);
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-ObjC",
+					"-framework",
+					XCTest,
+					"-framework",
+					Foundation,
+					"-framework",
+					AppKit,
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = org.mathmlparser.MathMLParserTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -1320,6 +1462,15 @@
 			buildConfigurations = (
 				0059B31C2B2AC93F005BC52F /* Debug */,
 				0059B31D2B2AC93F005BC52F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		7B1480132E02841600C67C51 /* Build configuration list for PBXNativeTarget "MathMLParserTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				7B1480112E02841600C67C51 /* Debug */,
+				7B1480122E02841600C67C51 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

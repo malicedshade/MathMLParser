@@ -6,8 +6,13 @@
 //
 
 #import "MML3Parser.h"
-#import "MMLMathNode.h"
-#import "MMLHelper.h"
+#import "MMLNode+Internal.h"
+#import "MMLpFrac.h"
+#import "MMLpIdentifier.h"
+#import "MMLpNumber.h"
+#import "MMLpOperator.h"
+#import "MMLpRow.h"
+#import "MMLpSup.h"
 
 static NSError *MML3ParseError(NSInteger code, NSString *description, NSError *underlyingError)
 {
@@ -17,14 +22,57 @@ static NSError *MML3ParseError(NSInteger code, NSString *description, NSError *u
 	return [NSError errorWithDomain:MMLParseErrorDomain code:code userInfo:details];
 }
 
-@interface MML3Parser()
+@interface MML3ParseFrame : NSObject
 
-@property (readwrite) MML3ParsingOptions options;
-@property (readwrite) MMLParsingMode mode;
-@property (readwrite) NSURL *relativeLocation;
-@property (strong) NSXMLParser *parser;
+@property (readonly) Class nodeClass;
 /// This just keeps track of what element name we're at.
-@property (strong) NSMutableArray<NSString *> *tagStack;
+// NOTE: The name now lives alongside the attributes and contents of the open element.
+@property (copy, readonly) NSString *name;
+@property (copy, readonly) NSDictionary<NSString *, id> *attributes;
+@property (strong, readonly) NSMutableArray *contents;
+@property (readonly, getter=isToken) BOOL token;
+
+- (instancetype)initWithNodeClass:(Class)nodeClass
+							 name:(NSString *)name
+					   attributes:(NSDictionary<NSString *, id> *)attributes;
+- (void)appendText:(NSString *)text;
+
+@end
+
+@implementation MML3ParseFrame
+
+- (instancetype)initWithNodeClass:(Class)nodeClass
+							 name:(NSString *)name
+					   attributes:(NSDictionary<NSString *, id> *)attributes
+{
+	self = [super init];
+	if (self)
+	{
+		_nodeClass = nodeClass;
+		_name = [name copy];
+		_attributes = [attributes copy];
+		_contents = [NSMutableArray new];
+		_token = [nodeClass isSubclassOfClass:MMLpToken.class];
+	}
+	return self;
+}
+
+- (void)appendText:(NSString *)text
+{
+	if (!text.length)
+		return;
+
+	NSMutableString *lastText = self.contents.lastObject;
+	if ([lastText isKindOfClass:NSMutableString.class])
+		[lastText appendString:text];
+	else
+		[self.contents addObject:[text mutableCopy]];
+}
+
+@end
+
+@interface MML3ParseSession : NSObject <NSXMLParserDelegate>
+
 /*
  These stacks are part of the building process. Since built nodes cannot be changed, we can only build at the end phase
  of data read.
@@ -46,9 +94,146 @@ e.g.:
  FIXME: I'm not sure if this will work the more I think about it. Take another look at it.
  The buildStack in particular may not be correct.
  */
-@property (strong) NSMutableArray<NSDictionary *> *attrStack;
-@property (strong) NSMutableArray<NSMutableArray *> *dataStack;
-@property (strong) NSMutableArray<__kindof MMLNode *> *buildStack;
+// NOTE: A single stack of frames replaces the synchronized stacks described above.
+@property (strong, readonly) NSMutableArray<MML3ParseFrame *> *frames;
+@property (copy, readonly) NSDictionary<NSString *, Class> *nodeClasses;
+@property (strong, readonly) NSCharacterSet *xmlWhitespace;
+@property (copy, readonly) NSURL *baseURL;
+@property (strong) MMLMathNode *root;
+@property (strong) NSError *error;
+
+- (instancetype)initWithBaseURL:(NSURL *)baseURL;
+
+@end
+
+@implementation MML3ParseSession
+
+- (instancetype)initWithBaseURL:(NSURL *)baseURL
+{
+	self = [super init];
+	if (self)
+	{
+		_baseURL = [baseURL copy];
+		_frames = [NSMutableArray new];
+		_xmlWhitespace = [NSCharacterSet characterSetWithCharactersInString:@" \t\r\n"];
+		_nodeClasses = @{
+			MMLMathElementName: MMLMathNode.class,
+			MMLRowElementName: MMLpRow.class,
+			MMLpIdentifierElementName: MMLpIdentifier.class,
+			MMLNumberElementName: MMLpNumber.class,
+			MMLOperatorElementName: MMLpOperator.class,
+			MMLFracElementName: MMLpFrac.class,
+			MMLSuperscriptElementName: MMLpSup.class
+		};
+	}
+	return self;
+}
+
+#pragma mark - NSXMLParserDelegate
+
+- (void)parser:(NSXMLParser *)parser
+didStartElement:(NSString *)elementName
+   namespaceURI:(NSString *)namespaceURI
+  qualifiedName:(NSString *)qName
+	 attributes:(NSDictionary<NSString *, NSString *> *)attributes
+{
+	if (self.error)
+		return;
+
+	BOOL isRoot = self.frames.count == 0;
+	BOOL isMath = [elementName isEqualToString:MMLMathElementName];
+	if (![namespaceURI isEqualToString:MMLNamespaceValueString] || isRoot != isMath)
+	{
+		NSString *description = [NSString stringWithFormat:@"Unexpected element <%@> at line %ld. The root must be <math> in the MathML namespace, and descendants must use that namespace.",
+			qName ?: elementName, (long)parser.lineNumber];
+		self.error = MML3ParseError(MMLParseErrorUnexpectedElement, description, nil);
+		return;
+	}
+
+	Class nodeClass = self.nodeClasses[elementName];
+	if (!nodeClass)
+	{
+		NSString *description = [NSString stringWithFormat:@"MathML element <%@> at line %ld is outside the supported subset.",
+			elementName, (long)parser.lineNumber];
+		self.error = MML3ParseError(MMLParseErrorUnsupportedMarkup, description, nil);
+		return;
+	}
+
+	NSMutableDictionary<NSString *, id> *constructionAttributes = [attributes mutableCopy];
+	constructionAttributes[MMLNodeSourceNamespaceKey] = namespaceURI;
+	constructionAttributes[MMLNodeBaseURLKey] = self.baseURL;
+	MML3ParseFrame *frame = [[MML3ParseFrame alloc] initWithNodeClass:nodeClass
+															 name:elementName
+													   attributes:constructionAttributes];
+	[self.frames addObject:frame];
+}
+
+- (void)parser:(NSXMLParser *)parser foundCharacters:(NSString *)string
+{
+	if (self.error)
+		return;
+
+	MML3ParseFrame *frame = self.frames.lastObject;
+	if (frame.isToken)
+		[frame appendText:string];
+	else if (frame && [string stringByTrimmingCharactersInSet:self.xmlWhitespace].length)
+	{
+		NSString *description = [NSString stringWithFormat:@"Unexpected text in <%@> at line %ld.",
+			frame.name, (long)parser.lineNumber];
+		self.error = MML3ParseError(MMLParseErrorVerificationFailed, description, nil);
+	}
+}
+
+- (void)parser:(NSXMLParser *)parser foundIgnorableWhitespace:(NSString *)whitespaceString
+{
+	[self parser:parser foundCharacters:whitespaceString];
+}
+
+- (void)parser:(NSXMLParser *)parser foundCDATA:(NSData *)CDATABlock
+{
+	if (self.error)
+		return;
+
+	NSString *text = [[NSString alloc] initWithData:CDATABlock encoding:NSUTF8StringEncoding];
+	if (text)
+		[self parser:parser foundCharacters:text];
+	else
+		self.error = MML3ParseError(MMLParseErrorMalformedXML, @"The parser could not decode a CDATA section.", nil);
+}
+
+- (void)parser:(NSXMLParser *)parser
+  didEndElement:(NSString *)elementName
+   namespaceURI:(NSString *)namespaceURI
+  qualifiedName:(NSString *)qName
+{
+	if (self.error)
+		return;
+
+	MML3ParseFrame *frame = self.frames.lastObject;
+	id<MMLNodeCommonMethods> allocatedNode = [frame.nodeClass alloc];
+	MMLNode *node = [allocatedNode initWithExpressions:frame.contents andAttributes:frame.attributes];
+	if (!node)
+	{
+		NSString *description = [NSString stringWithFormat:@"Invalid contents in <%@> at line %ld.",
+			frame.name, (long)parser.lineNumber];
+		self.error = MML3ParseError(MMLParseErrorVerificationFailed, description, nil);
+		return;
+	}
+
+	[self.frames removeLastObject];
+	MML3ParseFrame *parent = self.frames.lastObject;
+	if (parent)
+		[parent.contents addObject:node];
+	else
+		self.root = (MMLMathNode *)node;
+}
+
+@end
+
+@interface MML3Parser ()
+
+@property (readwrite) MML3ParsingOptions options;
+@property (readwrite) NSURL *relativeLocation;
 
 @end
 
@@ -57,13 +242,13 @@ e.g.:
 - (instancetype) initWithOptions:(MML3ParsingOptions)opts atLocation:(nullable NSURL *)relLoc
 {
 	self = [super init];
-	
+
 	if(self)
 	{
 		[self setOptions:opts];
 		[self setRelativeLocation:relLoc];
 	}
-	
+
 	return self;
 }
 
@@ -72,194 +257,46 @@ e.g.:
 	return [[MML3Parser alloc] initWithOptions:opts atLocation:relLoc];
 }
 
-# pragma mark - Parsing
+#pragma mark - Parsing
 
 - (nullable MMLMathNode *)parse:(NSData *)xmlData
 						   mode:(MMLParsingMode)mode
 						  error:(NSError * _Nullable * _Nullable)err
 {
+	if (mode != MMLParsingModeDefault)
+	{
+		if (err)
+			*err = MML3ParseError(MMLParseErrorValidationUnavailable, @"Only the default validation mode is implemented for this subset.", nil);
+		return nil;
+	}
+
 	// Setup for a new parse.
-	[self setParser:[[NSXMLParser alloc] initWithData:xmlData]];
-	[self.parser setDelegate:self];
-	[self setMode:mode];
-	[self setTagStack:[NSMutableArray new]];
-	[self setAttrStack:[NSMutableArray new]];
-	[self setDataStack:[NSMutableArray new]];
-	[self setBuildStack:[NSMutableArray new]];
-	
+	MML3ParseSession *session = [[MML3ParseSession alloc] initWithBaseURL:self.relativeLocation];
+	NSXMLParser *parser = [[NSXMLParser alloc] initWithData:xmlData];
+	parser.delegate = session;
+	parser.shouldProcessNamespaces = YES;
+	parser.shouldResolveExternalEntities = NO;
+
 	// Parse the XML before checking for the validation resource so malformed input
 	// can be reported even when the host app has not supplied a DTD.
-	NSError *xmlError = nil;
-	NSXMLNodeOptions opts = NSXMLNodeCompactEmptyElement | NSXMLNodeLoadExternalEntitiesNever;
-	NSXMLDocument *mathml3Doc = [[NSXMLDocument alloc] initWithData:xmlData
-														   options:opts
-															 error:&xmlError];
-	if (!mathml3Doc)
+	// NOTE: A DTD is no longer required. XML failures take precedence over the subset's structural errors.
+	if (![parser parse] || parser.parserError)
 	{
 		if (err)
-			*err = MML3ParseError(MMLParseErrorMalformedXML, @"The input is not well-formed XML.", xmlError);
+			*err = MML3ParseError(MMLParseErrorMalformedXML, @"The input is not well-formed XML.", parser.parserError);
 		return nil;
 	}
 
-	NSURL *mathmlDTDurl = [NSBundle.mainBundle URLForResource:@"mathml3" withExtension:@"dtd"];
-	NSError *dtdError = nil;
-	NSXMLDTD *mathml3DTD = mathmlDTDurl
-		? [[NSXMLDTD alloc] initWithContentsOfURL:mathmlDTDurl options:NSXMLNodeOptionsNone error:&dtdError]
-		: nil;
-	if (!mathml3DTD)
+	if (session.error || !session.root)
 	{
 		if (err)
-			*err = MML3ParseError(MMLParseErrorValidationUnavailable, @"Could not load the MathML 3 DTD.", dtdError);
-		return nil;
-	}
-
-	[mathml3Doc setDTD:mathml3DTD];
-	NSError *validationError = nil;
-	if (![mathml3Doc validateAndReturnError:&validationError])
-	{
-		if (err)
-			*err = MML3ParseError(MMLParseErrorVerificationFailed, @"The input failed MathML 3 DTD validation.", validationError);
-		return nil;
-	}
-
-	if (![self.parser parse])
-	{
-		if (err)
-			*err = MML3ParseError(MMLParseErrorMalformedXML, @"The input is not well-formed XML.", self.parser.parserError);
+			*err = session.error ?: MML3ParseError(MMLParseErrorUnexpectedElement, @"The document has no MathML root.", nil);
 		return nil;
 	}
 
 	// Building and returning a populated AST is a later milestone.
-	if (err)
-		*err = MML3ParseError(MMLParseErrorUnsupportedMarkup, @"MathML tree construction is not implemented yet.", nil);
-	return nil;
-}
-
-#pragma mark - NSXMLParserDelegate
-
-- (void) parserDidStartDocument:(NSXMLParser *)parser
-{
-	
-}
-
-- (void) parser:(NSXMLParser *)parser
-didStartElement:(NSString *)elementName
-   namespaceURI:(NSString *)namespaceURI
-  qualifiedName:(NSString *)qName
-	 attributes:(NSDictionary<NSString *, NSString *> *)attributeDict
-{
-	[_tagStack addObject:elementName];
-	
-	NSMutableDictionary *fixedAttrs = [NSMutableDictionary new];
-	NSString *hrefAttr = [attributeDict objectForKey:MMLHReferenceAttributeName];
-	
-	fixedAttrs[MMLIdentifierAttributeName] = attributeDict[MMLIdentifierAttributeName];
-	fixedAttrs[MMLXReferenceAttributeName] = attributeDict[MMLXReferenceAttributeName];
-	fixedAttrs[MMLClassAttributeName] = attributeDict[MMLClassAttributeName];
-	fixedAttrs[MMLStyleAttributeName] = attributeDict[MMLStyleAttributeName];
-	fixedAttrs[MMLHReferenceAttributeName] = hrefAttr
-		? [NSURL URLWithString:hrefAttr relativeToURL:_relativeLocation] : nil;
-	fixedAttrs[MMLNamespaceURIAttributeName] = namespaceURI;
-
-	if ([elementName isEqualToString:MMLMathElementName])
-	{
-		NSString *length = attributeDict[MMLLengthAttributeName];
-		NSString *overflow = attributeDict[MMLOverflowAttributeName];
-		NSString *altImage = attributeDict[MMLAltImageAttributeName];
-		NSString *altImageWidth = attributeDict[MMLAltImageWidthAttributeName];
-		NSString *altImageHeight = attributeDict[MMLAltImageHeightAttributeName];
-		NSString *altImageAlign = attributeDict[MMLVertAlignAttributeName];
-		NSString *cdGroup = attributeDict[MMLcdGroupAttributeName];
-		MMLHelper *helper = MMLHelper.summon;
-
-		fixedAttrs[MMLDisplayAttributeName] = attributeDict[MMLDisplayAttributeName] ?: MMLInlineValueString;
-		fixedAttrs[MMLLengthAttributeName] = length ? [helper.numFormatter numberFromString:length] : nil;
-		fixedAttrs[MMLOverflowAttributeName] = overflow ? [helper convertOverflowStringToValue:overflow] : nil;
-		fixedAttrs[MMLAltImageAttributeName] = altImage ? [NSURL URLWithString:altImage relativeToURL:_relativeLocation] : nil;
-		fixedAttrs[MMLAltImageWidthAttributeName] = altImageWidth ? [helper.numFormatter numberFromString:altImageWidth] : nil;
-		fixedAttrs[MMLAltImageHeightAttributeName] = altImageHeight ? [helper.numFormatter numberFromString:altImageHeight] : nil;
-		fixedAttrs[MMLVertAlignAttributeName] = altImageAlign ? [helper convertAltImageAlignValueToObject:altImageAlign] : nil;
-		fixedAttrs[MMLAltTextAttributeName] = attributeDict[MMLAltTextAttributeName];
-		fixedAttrs[MMLcdGroupAttributeName] = cdGroup ? [NSURL URLWithString:cdGroup relativeToURL:_relativeLocation] : nil;
-	}
-	else if ([elementName isEqualToString:MMLSemanticsElementName] ||
-			 [elementName isEqualToString:MMLAnnotationElementName] ||
-			 [elementName isEqualToString:MMLAnnotationXMLElementName])
-	{
-		NSString *encoding = attributeDict[MMLEncodingAttributeName];
-		NSString *definitionURL = attributeDict[MMLDefURLAttributeName];
-		NSString *source = attributeDict[MMLSourceAttributeName];
-
-		fixedAttrs[MMLNameAttributeName] = attributeDict[MMLNameAttributeName];
-		fixedAttrs[MMLcdGroupAttributeName] = attributeDict[MMLcdGroupAttributeName];
-		fixedAttrs[MMLEncodingAttributeName] = encoding
-			? @([MMLHelper.summon convertEncodingStringToStringEncoding:encoding]) : nil;
-		fixedAttrs[MMLDefURLAttributeName] = definitionURL ? [NSURL URLWithString:definitionURL] : nil;
-		if (![elementName isEqualToString:MMLSemanticsElementName] && source)
-			fixedAttrs[MMLSourceAttributeName] = [NSURL URLWithString:source relativeToURL:_relativeLocation];
-	}
-
-	[_attrStack addObject:fixedAttrs];
-	[_dataStack addObject:[NSMutableArray new]];
-}
-
-- (void) parser:(NSXMLParser *)parser foundCharacters:(NSString *)string
-{
-	if([_tagStack.lastObject isEqualToString:MMLNumberElementName] ||
-	   [_tagStack.lastObject isEqualToString:MMLOperatorElementName] ||
-	   [_tagStack.lastObject isEqualToString:MMLIdentifierElementName])
-	{
-		[_dataStack.lastObject addObject:string.copy];
-	}
-}
-
-- (void) parser:(NSXMLParser *)parser
-  didEndElement:(NSString *)elementName
-   namespaceURI:(NSString *)namespaceURI
-  qualifiedName:(NSString *)qName
-{
-	if([_tagStack.lastObject isEqualToString:MMLMathElementName])
-	{
-		MMLMathNode *root = [MMLMathNode createWithExpressions:[_dataStack.lastObject copy]
-												 andAttributes:[_attrStack.lastObject copy]];
-		
-		[_buildStack addObject:root];
-	}
-	
-	[_dataStack removeLastObject];
-	[_attrStack removeLastObject];
-	[_tagStack removeLastObject];
-}
-
-
-
-#pragma mark - Helper Methods
-
-- (BOOL) isCurrentlyWithinNode:(NSString *)nodeName
-{
-	for(NSUInteger currentNodeIndex = (_tagStack.count - 1);
-		currentNodeIndex >= 0;
-		currentNodeIndex--)
-	{
-		NSString *currentNodeStr = [_tagStack objectAtIndex:currentNodeIndex];
-		
-		if([currentNodeStr isEqualToString:nodeName])
-		{
-			return YES;
-		}
-	}
-	
-	return NO;
-}
-
-- (BOOL) parserOptionIsOn:(MML3ParsingOptions)option
-{
-	if((_options & option) == option)
-	{
-		return YES;
-	}
-	
-	return NO;
+	// NOTE: The initial Presentation subset now returns its populated AST.
+	return session.root;
 }
 
 @end

@@ -11,6 +11,28 @@
 #import "MMLPresentationNode.h"
 #import "MMLSemantics.h"
 
+NSString * const MMLNodeSourceNamespaceKey = @"#mmlSourceNamespace";
+NSString * const MMLNodeBaseURLKey = @"#mmlBaseURL";
+
+@interface MMLNode ()
+
+@property (copy, nullable) NSURL *baseURL;
+
+@end
+
+NSNumber *MMLNumberFromAttributeValue(id value)
+{
+	if ([value isKindOfClass:NSNumber.class])
+		return value;
+	if (![value isKindOfClass:NSString.class])
+		return nil;
+
+	NSScanner *scanner = [NSScanner scannerWithString:value];
+	scanner.locale = [NSLocale localeWithLocaleIdentifier:@"en_US_POSIX"];
+	double number;
+	return [scanner scanDouble:&number] && scanner.isAtEnd ? @(number) : nil;
+}
+
 static id MMLCopyAttributeValue(id value)
 {
 	if ([value isKindOfClass:NSArray.class])
@@ -88,20 +110,26 @@ BOOL MMLContentsAreMathExpressions(NSArray *contents)
 
 		_localName = [localName copy];
 		_contents = [orderedContents copy];
-		_namespaceURI = [attributes[MMLNamespaceURIAttributeName] copy] ?: MMLNamespaceValueString;
+		NSString *sourceNamespace = attributes[MMLNodeSourceNamespaceKey];
+		NSString *namespaceURI = sourceNamespace ?: attributes[MMLNamespaceURIAttributeName];
+		_namespaceURI = [namespaceURI copy] ?: MMLNamespaceValueString;
+		_baseURL = [attributes[MMLNodeBaseURLKey] copy];
 
 		NSMutableDictionary *sourceAttributes = [NSMutableDictionary new];
 		for (NSString *key in attributes)
 		{
-			if (![key isEqualToString:MMLNamespaceURIAttributeName])
-				sourceAttributes[key] = MMLCopyAttributeValue(attributes[key]);
+			if ([key isEqualToString:MMLNodeSourceNamespaceKey] ||
+				[key isEqualToString:MMLNodeBaseURLKey] ||
+				(!sourceNamespace && [key isEqualToString:MMLNamespaceURIAttributeName]))
+				continue;
+			sourceAttributes[key] = MMLCopyAttributeValue(attributes[key]);
 		}
 		_explicitAttributes = [sourceAttributes copy];
 		_ID = _explicitAttributes[MMLIdentifierAttributeName];
 		_xref = _explicitAttributes[MMLXReferenceAttributeName];
 		_xmlClass = _explicitAttributes[MMLClassAttributeName];
 		_style = _explicitAttributes[MMLStyleAttributeName];
-		_href = _explicitAttributes[MMLHReferenceAttributeName];
+		_href = [self resolvedURLForAttribute:MMLHReferenceAttributeName];
 	}
 	return self;
 }
@@ -130,8 +158,17 @@ BOOL MMLContentsAreMathExpressions(NSArray *contents)
 - (NSDictionary<NSString *, id> *)constructionAttributes
 {
 	NSMutableDictionary *attributes = [self.explicitAttributes mutableCopy];
-	attributes[MMLNamespaceURIAttributeName] = self.namespaceURI;
+	attributes[MMLNodeSourceNamespaceKey] = self.namespaceURI;
+	attributes[MMLNodeBaseURLKey] = self.baseURL;
 	return attributes;
+}
+
+- (NSURL *)resolvedURLForAttribute:(NSString *)key
+{
+	id value = self.explicitAttributes[key];
+	if ([value isKindOfClass:NSURL.class])
+		return value;
+	return [value isKindOfClass:NSString.class] ? [NSURL URLWithString:value relativeToURL:self.baseURL] : nil;
 }
 
 @end

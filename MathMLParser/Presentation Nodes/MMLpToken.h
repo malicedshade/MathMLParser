@@ -6,6 +6,7 @@
 //
 
 #import "MMLPresentationNode.h"
+#import "MMLNodeCommonMethods.h"
 
 typedef NS_ENUM(NSUInteger, MMLpOperatorForm) {
 	MMLpOperatorFormPrefix,
@@ -37,11 +38,12 @@ typedef NS_ENUM(NSUInteger, MMLpIndentAlignment) {
 };
 
 /// Abstract class for certain MML Presentation nodes.
-@interface MMLpToken : MMLPresentationNode
+@interface MMLpToken : MMLPresentationNode <MMLNodeCommonMethods>
 
-@property MMLpMathVariant variant;
-@property MMLpMathSize size;
-@property MMLpMathDirection direction;
-@property (strong, nullable) NSArray<__kindof MMLNode *> *content;
+@property (readonly) MMLpMathVariant variant;
+@property (readonly) MMLpMathSize size;
+@property (readonly) MMLpMathDirection direction;
+@property (strong, nonnull, readonly) NSArray *content;
+@property (copy, nonnull, readonly) NSString *text;
 
 @end

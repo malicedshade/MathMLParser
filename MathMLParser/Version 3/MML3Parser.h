@@ -55,6 +55,8 @@ NS_ASSUME_NONNULL_BEGIN
  
  If all goes well you'll get a tree starting with `MMLMathNode` as the root; otherwise nil.
  */
+// NOTE: The default mode currently checks XML and the implemented Presentation subset.
+// Strict Content validation will be added separately.
 - (nullable MMLMathNode *)parse:(NSData *)xmlData
 						   mode:(MMLParsingMode)mode
 						  error:(NSError * _Nullable * _Nullable)err;

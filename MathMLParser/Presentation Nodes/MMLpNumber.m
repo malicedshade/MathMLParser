@@ -6,7 +6,13 @@
 //
 
 #import "MMLpNumber.h"
+#import "MMLpToken+Internal.h"
 
 @implementation MMLpNumber
+
++ (NSString *)tokenElementName
+{
+	return MMLNumberElementName;
+}
 
 @end

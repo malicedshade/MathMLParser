@@ -2,9 +2,9 @@
 
 ## Resume here
 
-- **Current milestone** — 2. Define the shared tree and construction model.
-- **Next action** — On macOS, run the milestone 1 and 2 build, link, and smoke checks below. Record the results before starting milestone 3.
-- **Last verified** — Milestones 1 and 2 have source changes in place. Clang checked 117 translation units, including both smoke callers, against temporary Foundation and AppKit declarations on Linux. The negative compile check diagnosed both unavailable initializers. All 457 shared declarations match single definitions. Xcode and the macOS runtime checks are pending.
+- **Current milestone** — 3. Return a real tree for a small Presentation subset.
+- **Next action** — On macOS, run the `MathMLParser` scheme’s XCTest suite. Record the results before starting milestone 4.
+- **Last verified** — Milestones 1 through 3 have source changes in place. Their runtime checks are now XCTest cases in `MathMLParserTests`. Linux Clang syntax and project wiring checks passed. Running XCTest on macOS is pending.
 - **Open decisions** — Which valid MathML documents to use as fixtures and how to package schema and entity resources for offline use.
 
 Check off a task when its acceptance check passes. Before pausing, update this section with the next concrete action, the last check and result, and any blocker. Record the relevant commit or fixture beside the milestone when it is available.
@@ -19,27 +19,33 @@ Treat existing source comments as documentation. Preserve their wording and keep
 
 Fidelity is measured after XML parsing. Equivalent entity spellings, namespace prefix choices, and attribute order can vary. The work ends at the AST and its validation and editing APIs. Text transliteration, visual layout, extraction from host HTML, evaluation of the mathematics, and conversion from Full to Strict Content are separate work.
 
+## Test workflow
+
+Use Objective-C XCTest cases in the `MathMLParserTests` target for runtime checks and regressions at every milestone. Keep fixture coverage for the public parser API, including both validation modes when they are available. Run the suite from the repository root on macOS with:
+
+```bash
+xcodebuild test -project MathMLParser.xcodeproj -scheme MathMLParser -destination 'platform=macOS'
+```
+
 ## 1. Establish the build and parser baseline
 
-- [ ] Build the existing Xcode static library and link a small caller against the public headers. Record the commands and results. Resolve build or link issues exposed by that check, including how shared constants are declared and defined.
+- [ ] Build the existing Xcode static library and link the XCTest target against the library using its public headers. Record the commands and results. Resolve build or link issues exposed by that check, including how shared constants are declared and defined.
 - [ ] Keep `MMLNode` abstract and mark its public `init` and `new` unavailable. Declare a designated initializer in a library-only header to initialize shared node state. Have concrete subclasses call it from their designated initializers. Start with `MMLMathNode`, the concrete class for the `<math>` root, whose current `[super init]` reaches the unconditional exception in `MMLNode`.
 - [ ] Make the parser's optional `NSError **` safe to omit and avoid inserting absent attributes into dictionary literals. Establish error categories for malformed XML, invalid MathML, and markup outside the implemented subset during development.
 
-**Acceptance check** — A caller links against the library and constructs an `MMLMathNode` through its public initializer. Direct calls to `MMLNode`'s `init` and `new` produce a compile-time diagnostic. The parser reports an input error with or without an error pointer.
+**Acceptance check** — XCTest links against the library and constructs an `MMLMathNode` through its public initializer. Direct calls to `MMLNode`'s `init` and `new` produce a compile-time diagnostic. The parser reports an input error with or without an error pointer.
 
-The macOS build attempt on Linux reported `xcodebuild: command not found`. Run these commands from the repository root on macOS. The final command is expected to fail with diagnostics for both unavailable initializers.
+The compile-time check below is expected to report both `init` and `new` as unavailable. The runtime behavior is covered by `Milestone1Tests`.
 
 ```bash
-stage1_build="$(mktemp -d)"
-stage1_headers=(-I MathMLParser -I "MathMLParser/Common Nodes" -I "MathMLParser/Version 3")
-xcodebuild -project MathMLParser.xcodeproj -target MathMLParser \
-  -configuration Debug CONFIGURATION_BUILD_DIR="$stage1_build" build
-xcrun clang -fobjc-arc "${stage1_headers[@]}" Tests/Milestone1Smoke.m \
-  -ObjC "$stage1_build/libMathMLParser.a" -framework Foundation -framework AppKit \
-  -o "$stage1_build/milestone1-smoke"
-"$stage1_build/milestone1-smoke"
-xcrun clang -fobjc-arc -fsyntax-only "${stage1_headers[@]}" \
-  -DMML_CHECK_UNAVAILABLE_INITIALIZERS Tests/Milestone1Smoke.m
+xcrun --sdk macosx clang -fobjc-arc -fsyntax-only -I "MathMLParser/Common Nodes" -x objective-c - <<'EOF'
+#import "MMLNode.h"
+void CheckUnavailableInitializers(void)
+{
+    (void)[[MMLNode alloc] init];
+    (void)[MMLNode new];
+}
+EOF
 ```
 
 ## 2. Define the shared tree and construction model
@@ -52,15 +58,7 @@ xcrun clang -fobjc-arc -fsyntax-only "${stage1_headers[@]}" \
 
 **Acceptance check** — A manually constructed fraction exposes the same two child objects through its named accessors and generic traversal. Replacing the numerator preserves the denominator and leaves the original tree available.
 
-After the milestone 1 build, use the same temporary build directory and header arguments to run the milestone 2 smoke check:
-
-```bash
-xcrun clang -fobjc-arc "${stage1_headers[@]}" \
-  -I "MathMLParser/Content Nodes" -I "MathMLParser/Presentation Nodes" \
-  Tests/Milestone2Smoke.m -ObjC "$stage1_build/libMathMLParser.a" \
-  -framework Foundation -framework AppKit -o "$stage1_build/milestone2-smoke"
-"$stage1_build/milestone2-smoke"
-```
+Run `Milestone2Tests` in the shared XCTest suite.
 
 ## 3. Return a real tree for a small Presentation subset
 
@@ -70,6 +68,8 @@ xcrun clang -fobjc-arc "${stage1_headers[@]}" \
 - [ ] Remove the mandatory DTD preflight from the basic parse path. Use XML well-formedness and the subset's structural checks here, then complete the validation and entity policy in milestone 7.
 
 **Acceptance check** — Parse the stacked fraction for `(x² + 1)/3`. Verify both fraction slots, the superscript slot, and traversal order. Replace the exponent and traverse the resulting tree. Check malformed XML, a fraction with a missing denominator, and a successful parse after a failure on the same parser instance.
+
+The `Milestone3Tests` XCTest cases also cover default and prefixed namespaces, Unicode and invisible operators, CDATA, whitespace, raw attribute preservation, and error categories. Strict Content validation remains scheduled for milestone 5.
 
 ## 4. Complete Presentation MathML
 
@@ -113,7 +113,7 @@ xcrun clang -fobjc-arc "${stage1_headers[@]}" \
 
 - [ ] Pin the source version and inventory every numbered formula in [Mozilla’s MathML Torture Test](https://www-archive.mozilla.org/projects/mathml/) using the [available test page](https://fred-wang.github.io/MathFonts/mozilla_mathml_test/). Track each case by its upstream number so omissions and failures are visible.
 - [ ] Extract each formula as a standalone MathML XML fixture. Preserve the formula's structure and record any changes needed to carry it out of the demo page, such as adding the MathML namespace or resolving named entities.
-- [ ] Run each fixture offline through `MML3Parser` in the Objective-C test target. Check expected node kinds, child order, significant text, and explicit attributes. Add case-specific assertions for structures such as nested fraction slots, prescripts, radical nesting, and table rows and cells.
+- [ ] Run each fixture offline through `MML3Parser` in the `MathMLParserTests` XCTest target. Check expected node kinds, child order, significant text, and explicit attributes. Add case-specific assertions for structures such as nested fraction slots, prescripts, radical nesting, and table rows and cells.
 - [ ] Record passes and outstanding cases in the fixture inventory. Keep the Full and Strict Content and mixed-markup checks from milestone 7 as part of the same regression run.
 
 **Acceptance check** — Every numbered formula is accounted for and every applicable MathML 3 case passes its AST assertions through the public parser API. Any excluded case has a recorded reason.

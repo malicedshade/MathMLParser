@@ -1,5 +1,8 @@
 #import "MMLNode.h"
 
+FOUNDATION_EXPORT NSString * const MMLNodeSourceNamespaceKey;
+FOUNDATION_EXPORT NSString * const MMLNodeBaseURLKey;
+
 @interface MMLNode ()
 
 - (nullable instancetype)initWithElementName:(nonnull NSString *)localName
@@ -8,7 +11,9 @@
 
 - (nullable instancetype)nodeWithReplacementContents:(nonnull NSArray *)contents;
 - (nonnull NSDictionary<NSString *, id> *)constructionAttributes;
+- (nullable NSURL *)resolvedURLForAttribute:(nonnull NSString *)key;
 
 @end
 
 BOOL MMLContentsAreMathExpressions(NSArray * _Nonnull contents);
+NSNumber * _Nullable MMLNumberFromAttributeValue(id _Nullable value);

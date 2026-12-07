@@ -21,6 +21,7 @@
  @warning The nodes do not provide default values if you fail to provide them in the attribute dictionary. This is due to the fact that most attributes that are not explicitly given defaults are supposed to be implied/inherited from the surrounding environment which the nodes do not have the ability to read. There is also the fact that depending on the standard version, certain attributes and data values are not accessible; putting the onus upon the parser.
  */
 // NOTE: Mixed-content elements can also accept NSString entries in source order.
+// NOTE: The initial Presentation constructors also accept explicit XML attribute strings.
 - (nullable instancetype)initWithExpressions:(nonnull NSArray *)exprs
 							   andAttributes:(nonnull NSDictionary<NSString *, id> *)attrDict;
 // Easier call to `initWithExpressions:andAttributes:`.

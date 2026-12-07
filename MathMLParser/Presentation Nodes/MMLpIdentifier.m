@@ -6,7 +6,13 @@
 //
 
 #import "MMLpIdentifier.h"
+#import "MMLpToken+Internal.h"
 
 @implementation MMLpIdentifier
+
++ (NSString *)tokenElementName
+{
+	return MMLpIdentifierElementName;
+}
 
 @end

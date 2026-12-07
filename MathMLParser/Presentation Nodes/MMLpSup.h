@@ -6,13 +6,14 @@
 //
 
 #import "MMLPresentationNode.h"
+#import "MMLNodeCommonMethods.h"
 
-@interface MMLpSup : MMLPresentationNode
+@interface MMLpSup : MMLPresentationNode <MMLNodeCommonMethods>
 
 @property (strong, nullable, readonly) NSNumber *shift;
 
-@property (strong, nullable, readonly) __kindof MMLPresentationNode *base;
-@property (strong, nullable, readonly) __kindof MMLPresentationNode *superscript;
+@property (strong, nonnull, readonly) MMLNode *base;
+@property (strong, nonnull, readonly) MMLNode *superscript;
 
 @end
 
