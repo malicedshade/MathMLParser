@@ -16,4 +16,5 @@ FOUNDATION_EXPORT NSString * const MMLNodeBaseURLKey;
 @end
 
 BOOL MMLContentsAreMathExpressions(NSArray * _Nonnull contents);
+BOOL MMLIsMathExpression(id _Nonnull item);
 NSNumber * _Nullable MMLNumberFromAttributeValue(id _Nullable value);

@@ -9,7 +9,7 @@
 
 @interface MMLpStackCarry : MMLPresentationNode
 
-@property MMLpCardinalDirection location;
+@property (readonly) MMLpCardinalDirection location;
 /**
  Follows the rule:
  @code

@@ -11,8 +11,8 @@
 
 /// Is either an `NSString` or an `NSValue` holding `MMLpVerticalAlign`.
 @property (strong, nullable, readonly) id align;
-@property MMLpGroupAlignment stackAlign;
-@property MMLpAlign charAlign;
+@property (readonly) MMLpGroupAlignment stackAlign;
+@property (readonly) MMLpAlign charAlign;
 /// Is either an `NSNumber` or an `NSValue` holding `MMLpCharSpacing`.
 @property (strong, nullable, readonly) __kindof NSValue *charSpacing;
 

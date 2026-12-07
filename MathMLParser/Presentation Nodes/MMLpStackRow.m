@@ -6,7 +6,18 @@
 //
 
 #import "MMLpStackRow.h"
+#import "MMLPresentationNode+Internal.h"
 
 @implementation MMLpStackRow
+
+- (NSInteger)position
+{
+	return [self numberForAttribute:MMLPositionAttributeName].integerValue;
+}
+
+- (NSArray *)stackExpression
+{
+	return self.contents;
+}
 
 @end

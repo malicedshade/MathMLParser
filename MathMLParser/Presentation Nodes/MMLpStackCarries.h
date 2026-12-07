@@ -14,8 +14,8 @@
  */
 @interface MMLpStackCarries : MMLPresentationNode
 
-@property NSInteger position;
-@property MMLpCardinalDirection location;
+@property (readonly) NSInteger position;
+@property (readonly) MMLpCardinalDirection location;
 /**
  Follows the rule:
  @code

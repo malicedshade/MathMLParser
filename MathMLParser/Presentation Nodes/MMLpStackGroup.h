@@ -9,8 +9,8 @@
 
 @interface MMLpStackGroup : MMLPresentationNode
 
-@property NSInteger position;
-@property NSInteger shift;
+@property (readonly) NSInteger position;
+@property (readonly) NSInteger shift;
 
 @property (strong, nullable, readonly) NSArray *stackExpression;
 

@@ -9,7 +9,7 @@
 
 @interface MMLpRoot : MMLPresentationNode
 
-@property (strong, nullable, readonly) NSArray<__kindof MMLPresentationNode *> *index;
-@property (strong, nullable, readonly) NSArray<__kindof MMLPresentationNode *> *radicand;
+@property (strong, nullable, readonly) NSArray<MMLNode *> *index;
+@property (strong, nullable, readonly) NSArray<MMLNode *> *radicand;
 
 @end

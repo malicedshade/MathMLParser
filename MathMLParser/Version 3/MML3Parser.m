@@ -7,12 +7,8 @@
 
 #import "MML3Parser.h"
 #import "MMLNode+Internal.h"
-#import "MMLpFrac.h"
-#import "MMLpIdentifier.h"
-#import "MMLpNumber.h"
-#import "MMLpOperator.h"
-#import "MMLpRow.h"
-#import "MMLpSup.h"
+#import "MMLPresentationNode+Internal.h"
+#import "MMLpToken.h"
 
 static NSError *MML3ParseError(NSInteger code, NSString *description, NSError *underlyingError)
 {
@@ -52,7 +48,7 @@ static NSError *MML3ParseError(NSInteger code, NSString *description, NSError *u
 		_name = [name copy];
 		_attributes = [attributes copy];
 		_contents = [NSMutableArray new];
-		_token = [nodeClass isSubclassOfClass:MMLpToken.class];
+		_token = [nodeClass isSubclassOfClass:MMLpToken.class] && ![name isEqualToString:MMLSpaceElementName];
 	}
 	return self;
 }
@@ -96,7 +92,6 @@ e.g.:
  */
 // NOTE: A single stack of frames replaces the synchronized stacks described above.
 @property (strong, readonly) NSMutableArray<MML3ParseFrame *> *frames;
-@property (copy, readonly) NSDictionary<NSString *, Class> *nodeClasses;
 @property (strong, readonly) NSCharacterSet *xmlWhitespace;
 @property (copy, readonly) NSURL *baseURL;
 @property (strong) MMLMathNode *root;
@@ -116,15 +111,6 @@ e.g.:
 		_baseURL = [baseURL copy];
 		_frames = [NSMutableArray new];
 		_xmlWhitespace = [NSCharacterSet characterSetWithCharactersInString:@" \t\r\n"];
-		_nodeClasses = @{
-			MMLMathElementName: MMLMathNode.class,
-			MMLRowElementName: MMLpRow.class,
-			MMLpIdentifierElementName: MMLpIdentifier.class,
-			MMLNumberElementName: MMLpNumber.class,
-			MMLOperatorElementName: MMLpOperator.class,
-			MMLFracElementName: MMLpFrac.class,
-			MMLSuperscriptElementName: MMLpSup.class
-		};
 	}
 	return self;
 }
@@ -150,7 +136,7 @@ didStartElement:(NSString *)elementName
 		return;
 	}
 
-	Class nodeClass = self.nodeClasses[elementName];
+	Class nodeClass = isRoot ? MMLMathNode.class : MMLPresentationNodeClasses()[elementName];
 	if (!nodeClass)
 	{
 		NSString *description = [NSString stringWithFormat:@"MathML element <%@> at line %ld is outside the supported subset.",
@@ -296,6 +282,7 @@ didStartElement:(NSString *)elementName
 
 	// Building and returning a populated AST is a later milestone.
 	// NOTE: The initial Presentation subset now returns its populated AST.
+	// NOTE: The constructor registry now covers the Presentation grammar.
 	return session.root;
 }
 

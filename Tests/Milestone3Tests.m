@@ -128,7 +128,7 @@ static NSString *FractionXML(void)
 	[self assertParser:parser rejectsXML:[prefix stringByAppendingString:@"<m:msup><m:mi>x</m:mi></m:msup></m:math>"] errorCode:MMLParseErrorVerificationFailed];
 	[self assertParser:parser rejectsXML:[prefix stringByAppendingString:@"<m:mi><m:mn>1</m:mn></m:mi></m:math>"] errorCode:MMLParseErrorVerificationFailed];
 	[self assertParser:parser rejectsXML:[prefix stringByAppendingString:@"<m:mrow>text</m:mrow></m:math>"] errorCode:MMLParseErrorVerificationFailed];
-	[self assertParser:parser rejectsXML:[prefix stringByAppendingString:@"<m:msqrt/></m:math>"] errorCode:MMLParseErrorUnsupportedMarkup];
+	[self assertParser:parser rejectsXML:[prefix stringByAppendingString:@"<m:cn>1</m:cn></m:math>"] errorCode:MMLParseErrorUnsupportedMarkup];
 	[self assertParser:parser rejectsXML:[prefix stringByAppendingString:@"<mi xmlns='urn:other'>x</mi></m:math>"] errorCode:MMLParseErrorUnexpectedElement];
 	[self assertParser:parser rejectsXML:@"<mi xmlns='http://www.w3.org/1998/Math/MathML'>x</mi>" errorCode:MMLParseErrorUnexpectedElement];
 	XCTAssertNotNil(Parse(parser, FractionXML(), NULL));

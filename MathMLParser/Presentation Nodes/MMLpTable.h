@@ -76,13 +76,13 @@
  */
 @property (strong, nullable, readonly) NSArray<NSValue *> *columnLines;
 /// Is attribute `frame` in RelaxNG rules. Renamed for clarity.
-@property MMLpLinestyle frameStyle;
+@property (readonly) MMLpLinestyle frameStyle;
 /// This array contains arrays that hold exactly 2`NSNumbers`.
 @property (strong, nullable, readonly) NSArray<NSArray<NSNumber *> *> *frameSpacing;
-@property BOOL equalRows;
-@property BOOL equalColumns;
-@property BOOL displayStyle;
-@property MMLpSide side;
+@property (readonly) BOOL equalRows;
+@property (readonly) BOOL equalColumns;
+@property (readonly) BOOL displayStyle;
+@property (readonly) MMLpSide side;
 @property (strong, nullable, readonly) NSNumber *minLabelSpacing;
 
 /// Either `MMLpTableRow` or `MMLpLabeledTableRow`.

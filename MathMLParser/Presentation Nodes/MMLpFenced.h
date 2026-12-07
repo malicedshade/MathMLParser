@@ -15,5 +15,7 @@
 
 @property (strong, nullable, readonly) NSArray<__kindof MMLNode *> *expressions;
 
+- (nullable NSString *)separatorAfterExpressionAtIndex:(NSUInteger)index;
+
 @end
 

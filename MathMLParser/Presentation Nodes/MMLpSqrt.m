@@ -6,7 +6,13 @@
 //
 
 #import "MMLpSqrt.h"
+#import "MMLPresentationNode+Internal.h"
 
 @implementation MMLpSqrt
+
+- (NSArray<MMLNode *> *)impliedMrow
+{
+	return self.contents;
+}
 
 @end

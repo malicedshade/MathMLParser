@@ -11,7 +11,7 @@
 
 @property (strong, nullable, readonly) NSString *notation;
 
-@property (strong, nullable, readonly) NSArray<__kindof MMLNode *> *impliedMrow;
+@property (strong, nullable, readonly) NSArray<MMLNode *> *impliedMrow;
 
 @end
 

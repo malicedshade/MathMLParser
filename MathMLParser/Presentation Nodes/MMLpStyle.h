@@ -238,6 +238,6 @@ attribute rowspacing {list {(length) +}}?
 @property (strong, nullable, readonly) NSNumber *width;
 
 #pragma mark - Children
-@property (strong, nullable, readonly) NSArray<__kindof MMLPresentationNode *> *impliedMrow;
+@property (strong, nullable, readonly) NSArray<MMLNode *> *impliedMrow;
 
 @end

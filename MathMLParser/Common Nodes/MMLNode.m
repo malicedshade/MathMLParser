@@ -10,6 +10,7 @@
 #import "MMLContentNode.h"
 #import "MMLPresentationNode.h"
 #import "MMLSemantics.h"
+#import <dispatch/dispatch.h>
 
 NSString * const MMLNodeSourceNamespaceKey = @"#mmlSourceNamespace";
 NSString * const MMLNodeBaseURLKey = @"#mmlBaseURL";
@@ -52,28 +53,38 @@ static id MMLCopyAttributeValue(id value)
 	return [value copy];
 }
 
+BOOL MMLIsMathExpression(id item)
+{
+	if (![item isKindOfClass:MMLPresentationNode.class] &&
+		![item isKindOfClass:MMLContentNode.class] &&
+		![item isKindOfClass:MMLSemantics.class])
+		return NO;
+
+	static NSArray<NSString *> *structuralElements;
+	static dispatch_once_t onceToken;
+	dispatch_once(&onceToken, ^{
+		structuralElements = @[
+			MMLcBoundVariableElementName, MMLConditionElementName, MMLDegreeElementName,
+			MMLDomainOfAppElementName, MMLLogBaseElementName, MMLLowerLimitElementName,
+			MMLUpperLimitElementName, MMLMomentAboutElementName, MMLSeparatorElementName,
+			MMLPieceElementName, MMLOtherwiseElementName, MMLMatrixRowElementName,
+			MMLGlyphElementName, MMLNoneElementName, MMLPrescriptElementName,
+			MMLTableRowElementName, MMLLabeledTableRowElementName, MMLTableEntryElementName,
+			MMLSimiliarGroupElementName, MMLSimpleRowElementName, MMLCarryElementName,
+			MMLCarriesElementName, MMLHorizontalLineElementName
+		];
+	});
+
+	MMLNode *node = item;
+	return [node.namespaceURI isEqualToString:MMLNamespaceValueString] &&
+		![structuralElements containsObject:node.localName];
+}
+
 BOOL MMLContentsAreMathExpressions(NSArray *contents)
 {
-	NSArray *structuralElements = @[
-		MMLcBoundVariableElementName, MMLConditionElementName, MMLDegreeElementName,
-		MMLDomainOfAppElementName, MMLLogBaseElementName, MMLLowerLimitElementName,
-		MMLUpperLimitElementName, MMLMomentAboutElementName, MMLSeparatorElementName,
-		MMLPieceElementName, MMLOtherwiseElementName, MMLMatrixRowElementName,
-		MMLGlyphElementName, MMLNoneElementName, MMLPrescriptElementName,
-		MMLTableRowElementName, MMLLabeledTableRowElementName, MMLTableEntryElementName,
-		MMLSimiliarGroupElementName, MMLSimpleRowElementName, MMLCarryElementName,
-		@"mscarries", @"msline"
-	];
 	for (id item in contents)
 	{
-		if (![item isKindOfClass:MMLPresentationNode.class] &&
-			![item isKindOfClass:MMLContentNode.class] &&
-			![item isKindOfClass:MMLSemantics.class])
-			return NO;
-
-		MMLNode *node = item;
-		if (![node.namespaceURI isEqualToString:MMLNamespaceValueString] ||
-			[structuralElements containsObject:node.localName])
+		if (!MMLIsMathExpression(item))
 			return NO;
 	}
 	return YES;

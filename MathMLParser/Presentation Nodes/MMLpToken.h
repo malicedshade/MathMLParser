@@ -19,7 +19,8 @@ typedef NS_ENUM(NSUInteger, MMLpLinebreak) {
 	MMLpLinebreakNewline,
 	MMLpLinebreakNo,
 	MMLpLinebreakGood,
-	MMLpLinebreakBad
+	MMLpLinebreakBad,
+	MMLpLinebreakIndentingNewline
 };
 
 typedef NS_ENUM(NSUInteger, MMLpLinebreakStyle) {
@@ -45,5 +46,8 @@ typedef NS_ENUM(NSUInteger, MMLpIndentAlignment) {
 @property (readonly) MMLpMathDirection direction;
 @property (strong, nonnull, readonly) NSArray *content;
 @property (copy, nonnull, readonly) NSString *text;
+
+/// Resolve an explicit or inherited mathvariant before applying the token default.
+- (MMLpMathVariant)variantWithAncestors:(nonnull NSArray<MMLNode *> *)ancestors;
 
 @end

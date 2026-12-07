@@ -13,4 +13,7 @@
  */
 @interface MMLpLabeledTableRow : MMLpTableRow
 
+@property (strong, readonly, nonnull) MMLpTableData *label;
+@property (strong, readonly, nonnull) NSArray<MMLpTableData *> *dataCells;
+
 @end

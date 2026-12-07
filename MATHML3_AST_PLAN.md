@@ -2,9 +2,9 @@
 
 ## Resume here
 
-- **Current milestone** — 3. Return a real tree for a small Presentation subset.
-- **Next action** — On macOS, run the `MathMLParser` scheme’s XCTest suite. Record the results before starting milestone 4.
-- **Last verified** — Milestones 1 through 3 have source changes in place. Their runtime checks are now XCTest cases in `MathMLParserTests`. Linux Clang syntax and project wiring checks passed. Running XCTest on macOS is pending.
+- **Current milestone** — 4. Complete Presentation MathML.
+- **Next action** — On macOS, run the `MathMLParser` scheme’s XCTest suite. Record the results before starting milestone 5.
+- **Last verified** — Milestones 1 through 4 have source changes in place. Linux Clang syntax and Xcode project wiring checks passed. The Presentation registry and the fixtures cover the same 40 tags. Running XCTest on macOS is pending.
 - **Open decisions** — Which valid MathML documents to use as fixtures and how to package schema and entity resources for offline use.
 
 Check off a task when its acceptance check passes. Before pausing, update this section with the next concrete action, the last check and result, and any blocker. Record the relevant commit or fixture beside the milestone when it is available.
@@ -79,6 +79,8 @@ The `Milestone3Tests` XCTest cases also cover default and prefixed namespaces, U
 - [ ] Preserve explicit attributes and handle defaults or inherited values where a caller needs them to interpret notation. Include cases such as `mathvariant`, fence separators, and operator form. Keep source attributes available even when there is no specialized accessor.
 
 **Acceptance check** — Parse a fixture for every Presentation element and assert the relevant child roles, explicit attributes, or token data. Check invalid child counts, script pairing, and misplaced structural markers.
+
+The `Milestone4Tests` cases cover all 40 Presentation tags, contextual mathvariant and operator form, and invalid shapes. Unit-bearing lengths remain available as explicit XML strings. The AST exposes notation and structural defaults for transcription. Operator-dictionary layout defaults and complete attribute grammar validation are outside the checks in this milestone.
 
 ## 5. Complete Full and Strict Content MathML
 

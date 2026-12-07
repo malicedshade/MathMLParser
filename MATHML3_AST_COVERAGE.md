@@ -96,59 +96,59 @@ A named class here means that its constructor populates the shared tree. **Snaps
 | `logbase` | Full Content | — | — | — | — |
 | `lowlimit` | Full Content | — | — | — | — |
 | `lt` | Full Content | — | — | — | — |
-| `maction` | Presentation | — | — | — | — |
-| `maligngroup` | Presentation | — | — | — | — |
-| `malignmark` | Presentation | — | — | — | — |
+| `maction` | Presentation | `MMLpAction` | XML strings retained | Expression sequence with a valid selection | `Milestone4Tests` |
+| `maligngroup` | Presentation | `MMLpAlignGroup` | XML strings retained | Empty | `Milestone4Tests` |
+| `malignmark` | Presentation | `MMLpAlignMark` | XML strings retained | Empty | `Milestone4Tests` |
 | `math` | Shared | `MMLMathNode` | XML strings retained | Expression sequence and document root | `Milestone2Tests` and `Milestone3Tests` |
 | `matrix` | Full Content | — | — | — | — |
 | `matrixrow` | Full Content | — | — | — | — |
 | `max` | Full Content | — | — | — | — |
 | `mean` | Full Content | — | — | — | — |
 | `median` | Full Content | — | — | — | — |
-| `menclose` | Presentation | — | — | — | — |
-| `merror` | Presentation | — | — | — | — |
-| `mfenced` | Presentation | — | — | — | — |
-| `mfrac` | Presentation | `MMLpFrac` | XML strings retained | Two expression slots | `Milestone2Tests` and `Milestone3Tests` |
-| `mglyph` | Presentation | — | — | — | — |
-| `mi` | Presentation | `MMLpIdentifier` | XML strings retained | Text; glyph and alignment children pending | `Milestone3Tests` |
+| `menclose` | Presentation | `MMLpEnclose` | XML strings retained | Implied row | `Milestone4Tests` |
+| `merror` | Presentation | `MMLpError` | XML strings retained | Implied row | `Milestone4Tests` |
+| `mfenced` | Presentation | `MMLpFenced` | XML strings retained | Expression sequence with independent delimiters | `Milestone4Tests` |
+| `mfrac` | Presentation | `MMLpFrac` | XML strings retained | Two expression slots | `Milestone4Tests` |
+| `mglyph` | Presentation | `MMLpGlyph` | XML strings retained | Empty | `Milestone4Tests` |
+| `mi` | Presentation | `MMLpIdentifier` | XML strings retained | Ordered text, glyphs, and alignment markers | `Milestone4Tests` |
 | `min` | Full Content | — | — | — | — |
 | `minus` | Full Content | — | — | — | — |
-| `mlabeledtr` | Presentation | — | — | — | — |
-| `mlongdiv` | Presentation | — | — | — | — |
-| `mmultiscripts` | Presentation | — | — | — | — |
-| `mn` | Presentation | `MMLpNumber` | XML strings retained | Text; glyph and alignment children pending | `Milestone3Tests` |
-| `mo` | Presentation | `MMLpOperator` | XML strings retained | Text; glyph and alignment children pending | `Milestone3Tests` |
+| `mlabeledtr` | Presentation | `MMLpLabeledTableRow` | XML strings retained | Label cell and data cells | `Milestone4Tests` |
+| `mlongdiv` | Presentation | `MMLpLongDiv` | XML strings retained | Divisor, result, and stack | `Milestone4Tests` |
+| `mmultiscripts` | Presentation | `MMLpMultiscripts` | XML strings retained | Base, paired scripts, optional prescripts marker | `Milestone4Tests` |
+| `mn` | Presentation | `MMLpNumber` | XML strings retained | Ordered text, glyphs, and alignment markers | `Milestone4Tests` |
+| `mo` | Presentation | `MMLpOperator` | XML strings retained | Ordered text, glyphs, and alignment markers | `Milestone4Tests` |
 | `mode` | Full Content | — | — | — | — |
 | `moment` | Full Content | — | — | — | — |
 | `momentabout` | Full Content | — | — | — | — |
-| `mover` | Presentation | — | — | — | — |
-| `mpadded` | Presentation | — | — | — | — |
-| `mphantom` | Presentation | — | — | — | — |
-| `mprescripts` | Presentation | — | — | — | — |
-| `mroot` | Presentation | — | — | — | — |
-| `mrow` | Presentation | `MMLpRow` | XML strings retained | Expression sequence | `Milestone2Tests` and `Milestone3Tests` |
-| `ms` | Presentation | — | — | — | — |
-| `mscarries` | Presentation | — | — | — | — |
-| `mscarry` | Presentation | — | — | — | — |
-| `msgroup` | Presentation | — | — | — | — |
-| `msline` | Presentation | — | — | — | — |
-| `mspace` | Presentation | — | — | — | — |
-| `msqrt` | Presentation | — | — | — | — |
-| `msrow` | Presentation | — | — | — | — |
-| `mstack` | Presentation | — | — | — | — |
-| `mstyle` | Presentation | — | — | — | — |
-| `msub` | Presentation | — | — | — | — |
-| `msubsup` | Presentation | — | — | — | — |
-| `msup` | Presentation | `MMLpSup` | XML strings retained | Two expression slots | `Milestone3Tests` |
-| `mtable` | Presentation | — | — | — | — |
-| `mtd` | Presentation | — | — | — | — |
-| `mtext` | Presentation | — | — | — | — |
-| `mtr` | Presentation | — | — | — | — |
-| `munder` | Presentation | — | — | — | — |
-| `munderover` | Presentation | — | — | — | — |
+| `mover` | Presentation | `MMLpOver` | XML strings retained | Base and overscript | `Milestone4Tests` |
+| `mpadded` | Presentation | `MMLpPadded` | XML strings retained | Implied row | `Milestone4Tests` |
+| `mphantom` | Presentation | `MMLpPhantom` | XML strings retained | Implied row | `Milestone4Tests` |
+| `mprescripts` | Presentation | `MMLpPrescripts` | XML strings retained | Empty marker | `Milestone4Tests` |
+| `mroot` | Presentation | `MMLpRoot` | XML strings retained | Radicand and index | `Milestone4Tests` |
+| `mrow` | Presentation | `MMLpRow` | XML strings retained | Expression sequence | `Milestone4Tests` |
+| `ms` | Presentation | `MMLpString` | XML strings retained | Ordered text, glyphs, and alignment markers | `Milestone4Tests` |
+| `mscarries` | Presentation | `MMLpStackCarries` | XML strings retained | Carry cells, expressions, and placeholders | `Milestone4Tests` |
+| `mscarry` | Presentation | `MMLpStackCarry` | XML strings retained | Expressions and placeholders | `Milestone4Tests` |
+| `msgroup` | Presentation | `MMLpStackGroup` | XML strings retained | Stack rows and expressions | `Milestone4Tests` |
+| `msline` | Presentation | `MMLpSLine` | XML strings retained | Empty | `Milestone4Tests` |
+| `mspace` | Presentation | `MMLpSpace` | XML strings retained | Empty | `Milestone4Tests` |
+| `msqrt` | Presentation | `MMLpSqrt` | XML strings retained | Implied row | `Milestone4Tests` |
+| `msrow` | Presentation | `MMLpStackRow` | XML strings retained | Expressions and placeholders | `Milestone4Tests` |
+| `mstack` | Presentation | `MMLpStack` | XML strings retained | Stack rows and expressions; no trailing carries | `Milestone4Tests` |
+| `mstyle` | Presentation | `MMLpStyle` | XML strings retained | Implied row | `Milestone4Tests` |
+| `msub` | Presentation | `MMLpSub` | XML strings retained | Base and subscript | `Milestone4Tests` |
+| `msubsup` | Presentation | `MMLpSubSup` | XML strings retained | Base and two scripts | `Milestone4Tests` |
+| `msup` | Presentation | `MMLpSup` | XML strings retained | Base and superscript | `Milestone4Tests` |
+| `mtable` | Presentation | `MMLpTable` | XML strings retained | Table rows | `Milestone4Tests` |
+| `mtd` | Presentation | `MMLpTableData` | XML strings retained | Implied row | `Milestone4Tests` |
+| `mtext` | Presentation | `MMLpText` | XML strings retained | Ordered text, glyphs, and alignment markers | `Milestone4Tests` |
+| `mtr` | Presentation | `MMLpTableRow` | XML strings retained | Table cells | `Milestone4Tests` |
+| `munder` | Presentation | `MMLpUnder` | XML strings retained | Base and underscript | `Milestone4Tests` |
+| `munderover` | Presentation | `MMLpUnderOver` | XML strings retained | Base and two limit scripts | `Milestone4Tests` |
 | `naturalnumbers` | Full Content | — | — | — | — |
 | `neq` | Full Content | — | — | — | — |
-| `none` | Presentation | — | — | — | — |
+| `none` | Presentation | `MMLpNone` | XML strings retained | Empty marker | `Milestone4Tests` |
 | `not` | Full Content | — | — | — | — |
 | `notanumber` | Full Content | — | — | — | — |
 | `notin` | Full Content | — | — | — | — |

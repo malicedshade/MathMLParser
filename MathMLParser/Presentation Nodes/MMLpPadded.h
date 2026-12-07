@@ -15,6 +15,6 @@
 @property (strong, nullable, readonly) NSNumber *lSpace;
 @property (strong, nullable, readonly) NSNumber *vOffset;
 
-@property (strong, nullable, readonly) NSArray<__kindof MMLNode *> *impliedMrow;
+@property (strong, nullable, readonly) NSArray<MMLNode *> *impliedMrow;
 
 @end

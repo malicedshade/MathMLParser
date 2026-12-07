@@ -12,9 +12,9 @@
 @property (strong, nullable, readonly) NSNumber *subShift;
 @property (strong, nullable, readonly) NSNumber *supShift;
 
-@property (strong, nullable, readonly) __kindof MMLPresentationNode *base;
-@property (strong, nullable, readonly) __kindof MMLPresentationNode *subscript;
-@property (strong, nullable, readonly) __kindof MMLPresentationNode *superscript;
+@property (strong, nullable, readonly) MMLNode *base;
+@property (strong, nullable, readonly) MMLNode *subscript;
+@property (strong, nullable, readonly) MMLNode *superscript;
 
 @end
 

@@ -7,6 +7,7 @@
 
 #import "MMLpFrac.h"
 #import "MMLNode+Internal.h"
+#import "MMLPresentationNode+Internal.h"
 
 static MMLpAlign MMLFractionAlignment(id alignment)
 {
@@ -47,8 +48,7 @@ static MMLpAlign MMLFractionAlignment(id alignment)
 - (id)lineThickness
 {
 	// NOTE: The explicit attribute also retains length strings with units.
-	id thickness = self.explicitAttributes[MMLLineThicknessAttributeName];
-	return [thickness isKindOfClass:NSValue.class] ? thickness : nil;
+	return MMLPresentationLineThickness(self.explicitAttributes[MMLLineThicknessAttributeName] ?: MMLMediumValueString);
 }
 
 - (MMLpAlign)numAlign

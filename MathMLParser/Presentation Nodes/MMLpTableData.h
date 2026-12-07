@@ -9,8 +9,8 @@
 
 @interface MMLpTableData : MMLPresentationNode
 
-@property NSUInteger rowSpan;
-@property NSUInteger columnSpan;
+@property (readonly) NSUInteger rowSpan;
+@property (readonly) NSUInteger columnSpan;
 /// Stores `NSValue`'s that hold `MMLpVerticalAlign`.
 @property (strong, nullable, readonly) NSArray<NSValue *> *rowAlign;
 /// Stores `NSValue`'s that hold `MMLpColumnAlign`.
@@ -27,6 +27,6 @@
  */
 @property (strong, nullable, readonly) NSArray<NSArray<NSValue *> *> *groupAlign;
 
-@property (strong, nullable, readonly) NSArray<__kindof MMLPresentationNode *> *impliedMrow;
+@property (strong, nullable, readonly) NSArray<MMLNode *> *impliedMrow;
 
 @end

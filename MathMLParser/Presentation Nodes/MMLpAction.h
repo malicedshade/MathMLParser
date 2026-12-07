@@ -10,7 +10,7 @@
 @interface MMLpAction : MMLPresentationNode
 
 @property (strong, nullable, readonly) NSString *actionType;
-@property NSUInteger selection;
+@property (readonly) NSUInteger selection;
 
 /// This array must have at least 1 element.
 @property (strong, nullable, readonly) NSArray *subExpressions;

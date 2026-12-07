@@ -6,7 +6,23 @@
 //
 
 #import "MMLpSub.h"
+#import "MMLPresentationNode+Internal.h"
 
 @implementation MMLpSub
+
+- (MMLNode *)base
+{
+	return self.contents[0];
+}
+
+- (MMLNode *)subscript
+{
+	return self.contents[1];
+}
+
+- (NSNumber *)shift
+{
+	return [self numberForAttribute:MMLSubscriptShiftAttributeName];
+}
 
 @end

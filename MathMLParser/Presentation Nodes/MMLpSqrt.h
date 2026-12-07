@@ -9,6 +9,6 @@
 
 @interface MMLpSqrt : MMLPresentationNode
 
-@property (strong, nullable, readonly) NSArray<__kindof MMLPresentationNode *> *impliedMrow;
+@property (strong, nullable, readonly) NSArray<MMLNode *> *impliedMrow;
 
 @end

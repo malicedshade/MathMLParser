@@ -9,7 +9,7 @@
 
 @interface MMLpStackRow : MMLPresentationNode
 
-@property NSInteger position;
+@property (readonly) NSInteger position;
 
 @property (strong, nullable, readonly) NSArray *stackExpression;
 

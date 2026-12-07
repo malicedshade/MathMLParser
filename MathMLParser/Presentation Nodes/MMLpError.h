@@ -11,7 +11,7 @@ NS_ASSUME_NONNULL_BEGIN
 
 @interface MMLpError : MMLPresentationNode
 
-@property (strong, nullable, readonly) NSArray<__kindof MMLNode *> *impliedMrow;
+@property (strong, nullable, readonly) NSArray<MMLNode *> *impliedMrow;
 
 @end
 

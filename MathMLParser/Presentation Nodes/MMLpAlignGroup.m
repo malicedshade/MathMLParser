@@ -6,7 +6,13 @@
 //
 
 #import "MMLpAlignGroup.h"
+#import "MMLPresentationNode+Internal.h"
 
 @implementation MMLpAlignGroup
+
+- (MMLpGroupAlignment)groupAlign
+{
+	return MMLPresentationGroupAlignment(self.explicitAttributes[MMLGroupAlignAttributeName], MMLpGroupAlignmentLeft);
+}
 
 @end

@@ -9,12 +9,12 @@
 
 @interface MMLpUnderOver : MMLPresentationNode
 
-@property BOOL accent;
-@property BOOL accentUnder;
-@property MMLpAlign align;
+@property (readonly) BOOL accent;
+@property (readonly) BOOL accentUnder;
+@property (readonly) MMLpAlign align;
 
-@property (strong, nullable, readonly) __kindof MMLPresentationNode *base;
-@property (strong, nullable, readonly) __kindof MMLPresentationNode *underscript;
-@property (strong, nullable, readonly) __kindof MMLPresentationNode *overscript;
+@property (strong, nullable, readonly) MMLNode *base;
+@property (strong, nullable, readonly) MMLNode *underscript;
+@property (strong, nullable, readonly) MMLNode *overscript;
 
 @end

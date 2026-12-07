@@ -6,7 +6,13 @@
 //
 
 #import "MMLpAlignMark.h"
+#import "MMLPresentationNode+Internal.h"
 
 @implementation MMLpAlignMark
+
+- (MMLEdge)edge
+{
+	return [self.explicitAttributes[MMLEdgeAttributeName] isEqual:MMLRightValueString] ? MMLEdgeRight : MMLEdgeLeft;
+}
 
 @end

@@ -6,7 +6,18 @@
 //
 
 #import "MMLpString.h"
+#import "MMLPresentationNode+Internal.h"
 
 @implementation MMLpString
+
+- (NSString *)lQuote
+{
+	return self.explicitAttributes[MMLLeftQuoteAttributeName] ?: @"\"";
+}
+
+- (NSString *)rQuote
+{
+	return self.explicitAttributes[MMLRightQuoteAttributeName] ?: @"\"";
+}
 
 @end

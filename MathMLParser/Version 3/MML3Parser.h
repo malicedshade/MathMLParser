@@ -57,6 +57,7 @@ NS_ASSUME_NONNULL_BEGIN
  */
 // NOTE: The default mode currently checks XML and the implemented Presentation subset.
 // Strict Content validation will be added separately.
+// NOTE: Presentation element construction is available for all Presentation tags.
 - (nullable MMLMathNode *)parse:(NSData *)xmlData
 						   mode:(MMLParsingMode)mode
 						  error:(NSError * _Nullable * _Nullable)err;

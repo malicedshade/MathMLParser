@@ -41,5 +41,9 @@ typedef NS_ENUM(NSUInteger, MMLpIndentAlignmentMeta) {
 /// If `nil`, this is equal to `indentshift`.
 @property (strong, nullable, readonly) NSNumber *indentShiftLast;
 
+/// Resolve the operator's role using its ancestors in root-to-parent order.
+/// Use a path where each node occurs only once among its siblings.
+- (MMLpOperatorForm)formWithAncestors:(nonnull NSArray<MMLNode *> *)ancestors;
+
 @end
 

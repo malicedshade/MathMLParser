@@ -6,7 +6,13 @@
 //
 
 #import "MMLpPhantom.h"
+#import "MMLPresentationNode+Internal.h"
 
 @implementation MMLpPhantom
+
+- (NSArray<MMLNode *> *)impliedMrow
+{
+	return self.contents;
+}
 
 @end

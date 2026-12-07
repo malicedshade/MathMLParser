@@ -7,12 +7,30 @@
 
 #import "MMLpToken+Internal.h"
 #import "MMLNode+Internal.h"
+#import "MMLPresentationNode+Internal.h"
+
+static void MMLAppendTokenText(NSMutableArray *contents, NSString *text, BOOL last)
+{
+	if (!text.length)
+		return;
+
+	NSString *normalized = [text stringByReplacingOccurrencesOfString:@"[ \t\r\n]+"
+													  withString:@" "
+														 options:NSRegularExpressionSearch
+														   range:NSMakeRange(0, text.length)];
+	if (!contents.count && [normalized hasPrefix:@" "])
+		normalized = [normalized substringFromIndex:1];
+	if (last && [normalized hasSuffix:@" "])
+		normalized = [normalized substringToIndex:normalized.length - 1];
+	if (normalized.length)
+		[contents addObject:normalized];
+}
 
 @implementation MMLpToken
 
 + (NSString *)tokenElementName
 {
-	return nil;
+	return [self presentationElementName];
 }
 
 - (instancetype)initWithExpressions:(NSArray *)expressions
@@ -22,26 +40,30 @@
 	if (!name || !expressions)
 		return nil;
 
+	if ([name isEqualToString:MMLSpaceElementName] && expressions.count)
+		return nil;
+
+	NSMutableArray *contents = [NSMutableArray new];
 	NSMutableString *text = [NSMutableString new];
 	// NOTE: This subset handles text-only tokens. Glyphs and alignment markers are covered later.
+	// NOTE: Tokens now retain glyph and alignment children in source order.
 	for (id item in expressions)
 	{
-		if (![item isKindOfClass:NSString.class])
+		if ([item isKindOfClass:NSString.class])
+			[text appendString:item];
+		else if (MMLPresentationNodeHasName(item, MMLGlyphElementName) ||
+				 MMLPresentationNodeHasName(item, MMLAlignMarkElementName))
+		{
+			MMLAppendTokenText(contents, text, NO);
+			[contents addObject:item];
+			[text setString:@""];
+		}
+		else
 			return nil;
-		[text appendString:item];
 	}
 
-	NSCharacterSet *whitespace = [NSCharacterSet characterSetWithCharactersInString:@" \t\r\n"];
-	NSMutableArray<NSString *> *words = [NSMutableArray new];
-	for (NSString *word in [text componentsSeparatedByCharactersInSet:whitespace])
-	{
-		if (word.length)
-			[words addObject:word];
-	}
-	NSString *normalizedText = [words componentsJoinedByString:@" "];
-	return [super initWithElementName:name
-							 contents:normalizedText.length ? @[normalizedText] : @[]
-						   attributes:attributes];
+	MMLAppendTokenText(contents, text, YES);
+	return [super initWithElementName:name contents:contents attributes:attributes];
 }
 
 + (instancetype)createWithExpressions:(NSArray *)expressions
@@ -57,23 +79,46 @@
 
 - (NSString *)text
 {
-	return self.contents.firstObject ?: @"";
+	NSMutableString *text = [NSMutableString new];
+
+	for (id item in self.contents)
+	{
+		if ([item isKindOfClass:NSString.class])
+			[text appendString:item];
+	}
+
+	return [text copy];
 }
 
 - (MMLpMathVariant)variant
 {
-	NSArray<NSString *> *variants = @[
-		MMLNormalValueString, MMLBoldValueString, MMLItalicValueString,
-		MMLBoldItalicValueString, MMLDoubleStruckValueString, MMLBoldFrakturValueString,
-		MMLScriptValueString, MMLBoldScriptValueString, MMLFrakturValueString,
-		MMLSansSerifValueString, MMLBoldSansSerifValueString, MMLSansSerifItalicValueString,
-		MMLSansSerifBoldItalicValueString, MMLMonospaceValueString, MMLInitialValueString,
-		MMLTailedValueString, MMLLoopedValueString, MMLStretchedValueString
-	];
-	id explicitVariant = self.explicitAttributes[MMLMathVariantAttributeName];
-	NSUInteger index = explicitVariant ? [variants indexOfObject:explicitVariant] : NSNotFound;
+	return [self variantWithAncestors:@[]];
+}
+
+- (MMLpMathVariant)variantWithAncestors:(NSArray<MMLNode *> *)ancestors
+{
+	NSValue *variant = MMLPresentationMathVariant([self presentationAttribute:MMLMathVariantAttributeName
+																		  withAncestors:ancestors]);
 	// NOTE: Contextual defaults and inheritance are part of later Presentation coverage.
-	return index == NSNotFound ? MMLpMathVariantNormal : (MMLpMathVariant)index;
+	// NOTE: Resolve the inherited value through the supplied ancestor path.
+	if (variant)
+		return variant.MMLpMathVariant;
+
+	if ([self.localName isEqualToString:MMLpIdentifierElementName])
+	{
+		NSString *text = self.text;
+		BOOL oneCharacter = text.length == 1 ||
+			(text.length == 2 && [text characterAtIndex:0] >= 0xD800 && [text characterAtIndex:0] <= 0xDBFF);
+		NSUInteger glyphCount = 0;
+		for (id item in self.contents)
+		{
+			if (MMLPresentationNodeHasName(item, MMLGlyphElementName))
+				glyphCount++;
+		}
+		if ((oneCharacter && glyphCount == 0) || (!text.length && glyphCount == 1))
+			return MMLpMathVariantItalic;
+	}
+	return MMLpMathVariantNormal;
 }
 
 - (MMLpMathSize)size
