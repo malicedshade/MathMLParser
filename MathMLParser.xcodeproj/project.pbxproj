@@ -260,6 +260,7 @@
 		7B1520052E02842000C67C51 /* MMLForeignXMLNode.m in Sources */ = {isa = PBXBuildFile; fileRef = 7B1520022E02842000C67C51 /* MMLForeignXMLNode.m */; };
 		7B1520062E02842000C67C51 /* Milestone6Tests.m in Sources */ = {isa = PBXBuildFile; fileRef = 7B1520032E02842000C67C51 /* Milestone6Tests.m */; };
 		7B1530012E02842100C67C51 /* Milestone7Tests.m in Sources */ = {isa = PBXBuildFile; fileRef = 7B1530022E02842100C67C51 /* Milestone7Tests.m */; };
+		7B1540012E02842200C67C51 /* Milestone8Tests.m in Sources */ = {isa = PBXBuildFile; fileRef = 7B1540022E02842200C67C51 /* Milestone8Tests.m */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -540,6 +541,7 @@
 		7B1520022E02842000C67C51 /* MMLForeignXMLNode.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = MMLForeignXMLNode.m; sourceTree = "<group>"; };
 		7B1520032E02842000C67C51 /* Milestone6Tests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = Milestone6Tests.m; sourceTree = "<group>"; };
 		7B1530022E02842100C67C51 /* Milestone7Tests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = Milestone7Tests.m; sourceTree = "<group>"; };
+		7B1540022E02842200C67C51 /* Milestone8Tests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = Milestone8Tests.m; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -941,6 +943,7 @@
 				7B1510092E02841900C67C51 /* Milestone5aTests.m */,
 				7B1520032E02842000C67C51 /* Milestone6Tests.m */,
 				7B1530022E02842100C67C51 /* Milestone7Tests.m */,
+				7B1540022E02842200C67C51 /* Milestone8Tests.m */,
 				7B1510062E02841900C67C51 /* MathML3 */,
 			);
 			path = Tests;
@@ -1301,6 +1304,7 @@
 				7B1510082E02841900C67C51 /* Milestone5aTests.m in Sources */,
 				7B1520062E02842000C67C51 /* Milestone6Tests.m in Sources */,
 				7B1530012E02842100C67C51 /* Milestone7Tests.m in Sources */,
+				7B1540012E02842200C67C51 /* Milestone8Tests.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

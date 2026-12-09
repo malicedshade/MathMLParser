@@ -67,6 +67,8 @@ The runtime covers the element inventory and the implemented AST rules. Relax NG
 
 Run `python3 Tests/check-mathml3-grammar.py` with `xmllint` installed to check the shared element and rule fixtures offline. The macOS `MathMLParser` XCTest scheme exercises the same fixtures through the public static-library API. See the [implementation plan](MATHML3_AST_PLAN.md#test-workflow) for the test command.
 
+The same command checks the Mozilla Torture Test and selected W3C corpus fixtures against both schemas. `Milestone8Tests` checks the resulting ASTs through the public parser. The [corpus inventory](Tests/Resources/MathML3/Corpora/INVENTORY.md) records case numbers, profiles, source versions, and adaptations.
+
 ## Why only versions 2 and 3?
 No one uses version 1 at this point and its not even an XML specification anyway. Version 2 is practically in the grave but I imagine some books are old enough that they were never updated. Version 3 is what's currently recommended so that obvious. Version 4 is still in working draft, though that's looking to be the superior version when it releases.
 

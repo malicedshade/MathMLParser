@@ -2,10 +2,9 @@
 
 ## Resume here
 
-- **Current milestone** — 7. Verify full input coverage and update the public contract.
-- **Next action** — Run the `MathMLParser` scheme’s XCTest suite on macOS. Record native results for milestones 5a through 7, including the consumer test for named entities and the mixed AST.
-- **Last verified** — The element inventory and expected AST classes cover all 193 named elements in the pinned Relax NG grammar. The offline Full and Strict comparison covers the element witnesses and supplemental rule fixtures. Clang syntax and Xcode wiring checks ran on Linux. Running the XCTest suite against Apple Foundation is pending.
-- **Open decisions** — Which W3C test cases to import for milestone 8.
+- **Current milestone** — 8. Build AST regression tests from the Mozilla and W3C suites.
+- **Next action** — Run the `MathMLParser` scheme’s XCTest suite on macOS. Record native results for milestones 5a through 8, including the per-case corpus results.
+- **Last verified** — The offline Full and Strict checks cover all 193 named elements, 65 local rule fixtures, 33 Mozilla fixtures covering 30 numbered formulas, and 52 reviewed W3C fixtures. A GNUstep XML probe reproduced the stored tree projections, and Clang and project wiring checks passed. Running the XCTest suite against Apple Foundation is pending.
 
 Check off a task when its acceptance check passes. Before pausing, update this section with the next concrete action, the last check and result, and any blocker. Record the relevant commit or fixture beside the milestone when it is available.
 
@@ -134,14 +133,16 @@ The `Milestone5Tests` cases exercise the Content inventory, run profile fixtures
 
 ## 8. Build AST regression tests from the Mozilla and W3C suites
 
-- [ ] Pin the source version and inventory every numbered formula in [Mozilla’s MathML Torture Test](https://www-archive.mozilla.org/projects/mathml/) using the [available test page](https://fred-wang.github.io/MathFonts/mozilla_mathml_test/). Track each case by its upstream number so omissions and failures are visible.
-- [ ] Extract each formula as a standalone MathML XML fixture. Preserve the formula's structure and record any changes needed to carry it out of the demo page, such as adding the MathML namespace or resolving named entities.
+- [x] Pin the source version and inventory every numbered formula in [Mozilla’s MathML Torture Test](https://www-archive.mozilla.org/projects/mathml/) using the [available test page](https://fred-wang.github.io/MathFonts/mozilla_mathml_test/). Track each case by its upstream number so omissions and failures are visible.
+- [x] Extract each archived formula as a standalone MathML XML fixture. Preserve the formula’s structure and record namespace, entity, and legacy markup adaptations. Include project-authored MathML for the two equations added in the later mirror.
 - [ ] Run each fixture offline through `MML3Parser` in the `MathMLParserTests` XCTest target. Check expected node kinds, child order, significant text, and explicit attributes. Add case-specific assertions for structures such as nested fraction slots, prescripts, radical nesting, and table rows and cells.
-- [ ] Pin the [W3C MathML 3 test suite](https://www.w3.org/Math/testsuite/build/main/) and inventory applicable cases for Full and Strict Content, mixed markup, and annotations. Preserve upstream IDs, source links, and license notices. Record any fixture adaptations and why any case was excluded, such as a case that only checks browser layout.
+- [x] Pin the [W3C MathML 3 test suite](https://www.w3.org/Math/testsuite/build/main/) and inventory applicable cases for Full and Strict Content, mixed markup, and annotations. Preserve upstream IDs, source links, and license notices. Record the import scope and fixture adaptations.
 - [ ] Run applicable W3C fixtures offline in the same XCTest target. Assert AST structure and set explicit Full and Strict expectations for the same inputs using the milestone 5a grammar checks. Keep project fixtures for rules the upstream suites leave uncovered, including missing or cyclic `share` targets.
 - [ ] Record passes and outstanding cases in the fixture inventory for both corpora.
 
 **Acceptance check** — The inventory accounts for every numbered Mozilla formula and the reviewed W3C cases. The selected fixtures run through the public parser API in XCTest with AST and profile assertions as applicable. Every excluded case has a recorded reason.
+
+The [corpus inventory](Tests/Resources/MathML3/Corpora/INVENTORY.md) records upstream IDs, adaptations, and Full and Strict expectations. `Milestone8Tests` checks each case through the public parser and separately exercises named child roles for Mozilla prescripts, continued fractions, nested radicals, and a determinant table. Offline Relax NG verification is complete. Native XCTest acceptance is pending.
 
 ## Optional follow-up for AST editing
 

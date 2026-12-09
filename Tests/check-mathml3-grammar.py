@@ -14,6 +14,19 @@ resources = tests / "Resources" / "MathML3"
 with (resources / "GrammarFixtures.plist").open("rb") as fixture_file:
     grammar_fixtures = plistlib.load(fixture_file)
 element_fixtures = json.loads((resources / "ElementFixtures.json").read_text(encoding="utf-8"))
+corpus_directory = resources / "Corpora"
+mozilla = json.loads((corpus_directory / "MozillaFixtures.json").read_text(encoding="utf-8"))
+w3c = json.loads((corpus_directory / "W3CFixtures.json").read_text(encoding="utf-8"))
+corpus_fixtures = mozilla["cases"] + w3c["cases"]
+if {case["formula"] for case in mozilla["cases"]} != set(range(1, mozilla["numberedFormulaCount"] + 1)):
+    raise SystemExit("Mozilla numbered formula inventory is incomplete")
+if len(w3c["cases"]) != w3c["reviewedCaseCount"]:
+    raise SystemExit("W3C review inventory does not match the fixture count")
+if len({case["id"] for case in corpus_fixtures}) != len(corpus_fixtures):
+    raise SystemExit("Duplicate corpus fixture IDs")
+for case in corpus_fixtures:
+    if any(case.get("parser", case["schema"])) and "tree" not in case:
+        raise SystemExit(f"Missing expected AST for {case['id']}")
 
 namespace = {"rng": "http://relaxng.org/ns/structure/1.0"}
 schema_elements = {
@@ -56,8 +69,9 @@ def check_fixture(fixture):
 
 
 with ThreadPoolExecutor(max_workers=8) as pool:
-    failures = [failure for results in pool.map(check_fixture, grammar_fixtures + element_fixtures)
+    failures = [failure for results in pool.map(check_fixture, grammar_fixtures + element_fixtures + corpus_fixtures)
                 for failure in results]
 if failures:
     raise SystemExit("\n".join(failures))
 print(f"{len(element_fixtures)} named elements and {len(grammar_fixtures)} rule fixtures matched both offline schemas.")
+print(f"{len(mozilla['cases'])} Mozilla and {len(w3c['cases'])} W3C corpus fixtures matched both offline schemas.")
