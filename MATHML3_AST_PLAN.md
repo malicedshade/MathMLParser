@@ -108,7 +108,7 @@ The `Milestone5Tests` cases exercise the Content inventory, run profile fixtures
 
 **Acceptance check** — Compare representative valid and invalid Full and Strict fixtures with the local schemas. Verify that literal U+2062, `&#x2062;`, and `&InvisibleTimes;` with a supported MathML 3 declaration produce the same token text. Verify that the named reference without its declaration fails and that unrecognized external declarations and internal subsets are rejected without opening files or making network requests. Check that entity-like text in comments and CDATA keeps its normal XML meaning.
 
-`Milestone5aTests` exercises the public parser, and `python3 Tests/check-mathml3-grammar.py` checks the same grammar fixtures offline with `xmllint`. See the [coverage notes](MATHML3_AST_COVERAGE.md#milestone-5a-grammar-comparison) for the documented schema differences. Native XCTest acceptance is pending.
+`Milestone5aTests` exercises the public parser. The fixtures retain the results from the offline Relax NG comparison, and the [README](README.md#inspect-and-validate-the-mathml-3-tree) shows how to check an individual document with `xmllint`. See the [coverage notes](MATHML3_AST_COVERAGE.md#milestone-5a-grammar-comparison) for the documented schema differences. Native XCTest acceptance is pending.
 
 ## 6. Complete mixed and parallel markup
 

@@ -6,7 +6,7 @@ A named class here means that its constructor populates the shared tree. **Snaps
 
 ## Milestone 5a grammar comparison
 
-`Milestone5aTests` checks the AST results for the same inputs that `Tests/check-mathml3-grammar.py` checks against the pinned Full and Strict Content Relax NG schemas. The schema accepts fractional text in an integer `cn`, digits outside a declared base, and a rational `cn` without `sep`. The AST applies the Content number rules and rejects all three. Milestone 7 reconciles the previously permissive `mathvariant` case by checking its vocabulary in `MML3Validator`.
+`Milestone5aTests` checks the AST results for inputs with recorded Full and Strict Content Relax NG results. The schema accepts fractional text in an integer `cn`, digits outside a declared base, and a rational `cn` without `sep`. The AST applies the Content number rules and rejects all three. Milestone 7 reconciles the previously permissive `mathvariant` case by checking its vocabulary in `MML3Validator`.
 
 The shared rule fixtures cover missing and cyclic same-document `share` targets. These pass local schema checks, and `MML3Validator` checks the links across the AST. Both the schema and the validator reject duplicate IDs. `Milestone5Tests` separately checks reference behavior after reconstruction.
 
@@ -26,7 +26,7 @@ The parser follows MathML 3 Chapter 5 for Presentation expressions embedded in C
 
 ## Element inventory
 
-Each row has a contextual witness in [ElementFixtures.json](Tests/Resources/MathML3/ElementFixtures.json). `Milestone7Tests` checks its element name, namespace, and AST class through the public parser in both modes. The offline command checks the same inputs against the Full and Strict schemas. These witnesses establish tag coverage. The rule fixtures exercise additional positive and negative cases, and the earlier milestones still cover specialized accessors and child arrangements.
+Each row has a contextual witness in [ElementFixtures.json](Tests/Resources/MathML3/ElementFixtures.json). `Milestone7Tests` checks its element name, namespace, and AST class through the public parser in both modes. The fixture data records the offline Full and Strict schema results. These witnesses establish tag coverage. The rule fixtures exercise additional positive and negative cases, and the earlier milestones still cover specialized accessors and child arrangements.
 
 | Element | Profile | Constructed representation | Explicit attributes | Child rules | Fixture |
 | --- | --- | --- | --- | --- | --- |
