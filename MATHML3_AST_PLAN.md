@@ -2,9 +2,9 @@
 
 ## Resume here
 
-- **Current milestone** — 6. Complete mixed and parallel markup.
-- **Next action** — Run the `MathMLParser` scheme’s XCTest suite on macOS. Record native results for milestones 5a and 6 before closing their acceptance checks.
-- **Last verified** — Stage 6 has source changes and XCTest fixtures for mixed markup, semantic annotations, and Strict validation of alternates. Linux checks cover the shared Relax NG fixtures and XML namespace events. Stage 5a's Linux checks verified the Foundation prolog and all 2,125 character names. Running the XCTest suite against Apple Foundation is pending.
+- **Current milestone** — 7. Verify full input coverage and update the public contract.
+- **Next action** — Run the `MathMLParser` scheme’s XCTest suite on macOS. Record native results for milestones 5a through 7, including the consumer test for named entities and the mixed AST.
+- **Last verified** — The element inventory and expected AST classes cover all 193 named elements in the pinned Relax NG grammar. The offline Full and Strict comparison covers the element witnesses and supplemental rule fixtures. Clang syntax and Xcode wiring checks ran on Linux. Running the XCTest suite against Apple Foundation is pending.
 - **Open decisions** — Which W3C test cases to import for milestone 8.
 
 Check off a task when its acceptance check passes. Before pausing, update this section with the next concrete action, the last check and result, and any blocker. Record the relevant commit or fixture beside the milestone when it is available.
@@ -129,6 +129,8 @@ The `Milestone5Tests` cases exercise the Content inventory, run profile fixtures
 - [ ] Update the README and headers to describe the supported input and entity declarations, Full and Strict behavior for annotations, traversal, validation of caller-constructed trees, and errors. Document the verified scope and any remaining conformance gaps.
 
 **Acceptance check** — The coverage checklist has a passing end-to-end check for each supported grammar case, with negative checks for the placement and profile rules. A fresh caller can build, parse, inspect, and validate mixed MathML 3 trees using the documented Objective-C API.
+
+`Milestone7Tests` runs the element inventory in both modes and uses the existing XCTest consumer target to check the public static-library API, embedded entities, mixed traversal, direct child replacement, and validation of a caller-constructed root. The [coverage checklist](MATHML3_AST_COVERAGE.md#milestone-7-runtime-coverage-and-remaining-gaps) lists the remaining differences. Native acceptance is pending.
 
 ## 8. Build AST regression tests from the Mozilla and W3C suites
 

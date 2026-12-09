@@ -1,7 +1,7 @@
 #import "MML3Validator.h"
 #import "MMLContentNode+Internal.h"
 #import "MMLNode+Internal.h"
-#import "MMLPresentationNode.h"
+#import "MMLPresentationNode+Internal.h"
 #import "MMLSemantics.h"
 #import "MMLcShare.h"
 
@@ -21,6 +21,54 @@ static NSError *MMLValidationError(MMLNode *node, NSString *rule, MMLParsingMode
 	}];
 }
 
+static BOOL MMLInvalidAttributeToken(id value, NSArray<NSString *> *choices)
+{
+	return [value isKindOfClass:NSString.class] && ![choices containsObject:MMLTrimXMLWhitespace(value)];
+}
+
+static NSString *MMLCommonNodeAttributeViolation(MMLNode *node, MMLParsingMode mode)
+{
+	NSDictionary<NSString *, id> *attributes = node.explicitAttributes;
+	NSArray<NSString *> *allowedStrictAttributes = nil;
+	if ([node isKindOfClass:MMLMathNode.class])
+	{
+		if (MMLInvalidAttributeToken(attributes[MMLDisplayAttributeName], @[MMLBlockValueString, MMLInlineValueString]))
+			return @"math display must be block or inline.";
+		if (MMLInvalidAttributeToken(attributes[MMLOverflowAttributeName], @[MMLLinebreakValueString,
+			MMLScrollValueString, MMLElideValueString, MMLTruncateValueString, MMLScaleValueString]))
+			return @"math overflow is outside the allowed vocabulary.";
+		allowedStrictAttributes = @[MMLDisplayAttributeName, MMLMaxWidthAttributeName, MMLOverflowAttributeName,
+			MMLAltImageAttributeName, MMLAltImageWidthAttributeName, MMLAltImageHeightAttributeName,
+			MMLAltImageVertAlignAttributeName, MMLAltTextAttributeName, MMLcdGroupAttributeName, @"mode", @"macros"];
+	}
+	else if ([node isKindOfClass:MMLSemantics.class] || [node isKindOfClass:MMLAnnotationNode.class])
+	{
+		for (NSString *name in @[@"cd", MMLNameAttributeName])
+		{
+			id value = attributes[name];
+			if (value && (![value isKindOfClass:NSString.class] || !MMLIsXMLNCName(MMLTrimXMLWhitespace(value))))
+				return [NSString stringWithFormat:@"The %@ attribute must be an XML NCName.", name];
+		}
+		allowedStrictAttributes = @[@"cd", MMLNameAttributeName, MMLEncodingAttributeName, MMLDefURLAttributeName];
+		if ([node isKindOfClass:MMLAnnotationNode.class])
+			allowedStrictAttributes = [allowedStrictAttributes arrayByAddingObject:MMLSourceAttributeName];
+	}
+
+	if (mode == MMLParsingModeStrict && allowedStrictAttributes)
+		for (NSString *name in attributes)
+			if (!MMLIsCommonMathMLAttribute(name) && ![allowedStrictAttributes containsObject:name])
+				return [NSString stringWithFormat:@"The %@ attribute is outside this Strict Content production.", name];
+
+	id variant = attributes[MMLMathVariantAttributeName];
+	if (([node isKindOfClass:MMLPresentationNode.class] || [node isKindOfClass:MMLMathNode.class]) &&
+		variant && !MMLPresentationMathVariant(variant))
+		return @"The mathvariant attribute is outside the allowed vocabulary.";
+	if ([node.localName isEqualToString:MMLOperatorElementName] && MMLInvalidAttributeToken(attributes[MMLFormAttributeName],
+		@[MMLPrefixValueString, @"infix", MMLPostfixValueString]))
+		return @"mo form must be prefix, infix, or postfix.";
+	return nil;
+}
+
 static NSError *MMLCheckTree(MMLNode *node, MMLParsingMode mode, NSMutableDictionary<NSString *, MMLNode *> *identifiers,
 							NSMutableArray<MMLcShare *> *shares)
 {
@@ -30,18 +78,26 @@ static NSError *MMLCheckTree(MMLNode *node, MMLParsingMode mode, NSMutableDictio
 	if (![node.namespaceURI isEqualToString:MMLNamespaceValueString])
 		return MMLValidationError(node, @"Expected the MathML namespace.", mode);
 
-	if (node.ID.length)
+	NSString *rule = MMLCommonNodeAttributeViolation(node, mode);
+	if (rule)
+		return MMLValidationError(node, rule, mode);
+
+	id rawID = node.explicitAttributes[MMLIdentifierAttributeName];
+	if (rawID)
 	{
-		if (identifiers[node.ID])
+		NSString *identifier = [rawID isKindOfClass:NSString.class] ? MMLTrimXMLWhitespace(rawID) : nil;
+		if (!MMLIsXMLNCName(identifier))
+			return MMLValidationError(node, @"The id attribute must be an XML NCName.", mode);
+		if (identifiers[identifier])
 			return MMLValidationError(node, @"The id occurs more than once in this math tree.", mode);
-		identifiers[node.ID] = node;
+		identifiers[identifier] = node;
 	}
 
 	if ([node isKindOfClass:MMLContentNode.class])
 	{
-		NSString *rule = [(MMLContentNode *)node validationRuleViolationForMode:mode];
-		if (rule)
-			return MMLValidationError(node, rule, mode);
+		NSString *contentRule = [(MMLContentNode *)node validationRuleViolationForMode:mode];
+		if (contentRule)
+			return MMLValidationError(node, contentRule, mode);
 		if ([node isKindOfClass:MMLcShare.class])
 			[shares addObject:(MMLcShare *)node];
 	}

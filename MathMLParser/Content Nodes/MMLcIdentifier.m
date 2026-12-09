@@ -7,6 +7,7 @@
 
 #import "MMLcIdentifier.h"
 #import "MMLContentNode+Internal.h"
+#import "MMLNode+Internal.h"
 
 @implementation MMLcIdentifier
 
@@ -34,6 +35,8 @@
 			return @"A Strict Content token accepts text only.";
 
 		id type = self.explicitAttributes[MMLcTypeAttributeName];
+		if ([type isKindOfClass:NSString.class])
+			type = MMLTrimXMLWhitespace(type);
 		if (type && ![@[@"integer", @"rational", @"real", @"complex", @"complex-polar",
 			@"complex-cartesian", @"constant", @"function", @"vector", @"list", @"set", @"matrix"] containsObject:type])
 			return @"The ci type is outside the Strict Content vocabulary.";

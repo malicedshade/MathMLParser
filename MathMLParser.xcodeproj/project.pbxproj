@@ -259,6 +259,7 @@
 		7B1520042E02842000C67C51 /* MMLForeignXMLNode.h in Headers */ = {isa = PBXBuildFile; fileRef = 7B1520012E02842000C67C51 /* MMLForeignXMLNode.h */; };
 		7B1520052E02842000C67C51 /* MMLForeignXMLNode.m in Sources */ = {isa = PBXBuildFile; fileRef = 7B1520022E02842000C67C51 /* MMLForeignXMLNode.m */; };
 		7B1520062E02842000C67C51 /* Milestone6Tests.m in Sources */ = {isa = PBXBuildFile; fileRef = 7B1520032E02842000C67C51 /* Milestone6Tests.m */; };
+		7B1530012E02842100C67C51 /* Milestone7Tests.m in Sources */ = {isa = PBXBuildFile; fileRef = 7B1530022E02842100C67C51 /* Milestone7Tests.m */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -538,6 +539,7 @@
 		7B1520012E02842000C67C51 /* MMLForeignXMLNode.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MMLForeignXMLNode.h; sourceTree = "<group>"; };
 		7B1520022E02842000C67C51 /* MMLForeignXMLNode.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = MMLForeignXMLNode.m; sourceTree = "<group>"; };
 		7B1520032E02842000C67C51 /* Milestone6Tests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = Milestone6Tests.m; sourceTree = "<group>"; };
+		7B1530022E02842100C67C51 /* Milestone7Tests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = Milestone7Tests.m; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -938,6 +940,7 @@
 				7B1500092E02841800C67C51 /* Milestone5Tests.m */,
 				7B1510092E02841900C67C51 /* Milestone5aTests.m */,
 				7B1520032E02842000C67C51 /* Milestone6Tests.m */,
+				7B1530022E02842100C67C51 /* Milestone7Tests.m */,
 				7B1510062E02841900C67C51 /* MathML3 */,
 			);
 			path = Tests;
@@ -1297,6 +1300,7 @@
 				7B1500082E02841800C67C51 /* Milestone5Tests.m in Sources */,
 				7B1510082E02841900C67C51 /* Milestone5aTests.m in Sources */,
 				7B1520062E02842000C67C51 /* Milestone6Tests.m in Sources */,
+				7B1530012E02842100C67C51 /* Milestone7Tests.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

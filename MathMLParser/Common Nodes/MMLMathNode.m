@@ -43,19 +43,22 @@
 	
 	if(self)
 	{
-		NSString *displayAttr = [self.explicitAttributes objectForKey:MMLDisplayAttributeName];
-		NSNumber *lengthAttr = MMLNumberFromAttributeValue(self.explicitAttributes[MMLLengthAttributeName]);
+		id displayAttr = self.explicitAttributes[MMLDisplayAttributeName];
+		id maxWidth = self.explicitAttributes[MMLMaxWidthAttributeName] ?: self.explicitAttributes[MMLLengthAttributeName];
+		NSNumber *lengthAttr = MMLNumberFromAttributeValue(maxWidth);
 		id overflowAttr = self.explicitAttributes[MMLOverflowAttributeName];
 		NSURL *altImgAttr = [self resolvedURLForAttribute:MMLAltImageAttributeName];
 		NSNumber *altImgWidthAttr = MMLNumberFromAttributeValue(self.explicitAttributes[MMLAltImageWidthAttributeName]);
 		NSNumber *altImgHeightAttr = MMLNumberFromAttributeValue(self.explicitAttributes[MMLAltImageHeightAttributeName]);
-		id altImgAlignAttr = [self.explicitAttributes objectForKey:MMLVertAlignAttributeName];
+		id altImgAlignAttr = self.explicitAttributes[MMLAltImageVertAlignAttributeName] ?: self.explicitAttributes[MMLVertAlignAttributeName];
 		NSString *altTextAttr = [self.explicitAttributes objectForKey:MMLAltTextAttributeName];
 		NSURL *cdGroupAttr = [self resolvedURLForAttribute:MMLcdGroupAttributeName];
 		
+		if ([displayAttr isKindOfClass:NSString.class])
+			displayAttr = MMLTrimXMLWhitespace(displayAttr);
 		[self setDisplay:[displayAttr isEqual:MMLBlockValueString] ? MML3BlockDisplay : MML3InlineDisplay];
 		if ([overflowAttr isKindOfClass:NSString.class])
-			overflowAttr = [MMLHelper.summon convertOverflowStringToValue:overflowAttr];
+			overflowAttr = [MMLHelper.summon convertOverflowStringToValue:MMLTrimXMLWhitespace(overflowAttr)];
 
 		[self setLength:(lengthAttr != nil ? lengthAttr.unsignedIntegerValue :
 											 NSNotFound)];

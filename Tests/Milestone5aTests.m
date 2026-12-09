@@ -1,5 +1,6 @@
 #import <XCTest/XCTest.h>
 #import "MML3Parser.h"
+#import "MML3Validator.h"
 #import "MMLcString.h"
 #import "MMLpOperator.h"
 
@@ -26,17 +27,21 @@ static NSString *MathDocument(NSString *body)
 	MML3Parser *parser = [[MML3Parser alloc] initWithOptions:0 atLocation:nil];
 	for (NSDictionary *fixture in fixtures)
 	{
-		NSString *body = fixture[@"body"];
-		NSData *source = [MathDocument(body) dataUsingEncoding:NSUTF8StringEncoding];
+		NSString *document = fixture[@"xml"] ?: MathDocument(fixture[@"body"]);
+		NSData *source = [document dataUsingEncoding:NSUTF8StringEncoding];
 		NSArray<NSNumber *> *expectations = fixture[@"parser"] ?: fixture[@"schema"];
 		for (MMLParsingMode mode = MMLParsingModeDefault; mode <= MMLParsingModeStrict; mode++)
 		{
 			NSError *error = nil;
 			MMLMathNode *root = [parser parse:source mode:mode error:&error];
 			BOOL accepted = expectations[mode].boolValue;
-			XCTAssertEqual(root != nil, accepted, @"%@ in mode %lu: %@", body, (unsigned long)mode, error);
+			XCTAssertEqual(root != nil, accepted, @"%@ in mode %lu: %@", document, (unsigned long)mode, error);
 			if (!accepted)
+			{
 				XCTAssertEqual(error.code, MMLParseErrorVerificationFailed);
+				XCTAssertNotNil(error.userInfo[MMLParseErrorElementNameKey]);
+				XCTAssertNotNil(error.userInfo[MMLParseErrorRuleKey]);
+			}
 		}
 	}
 }

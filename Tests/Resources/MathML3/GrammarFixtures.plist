@@ -133,11 +133,6 @@
 			<false/>
 			<false/>
 		</array>
-		<key>parser</key>
-		<array>
-			<true/>
-			<false/>
-		</array>
 	</dict>
 	<dict>
 		<key>body</key>
@@ -224,6 +219,427 @@
 		<array>
 			<false/>
 			<false/>
+		</array>
+	</dict>
+	<dict>
+		<key>body</key>
+		<string>&lt;mi mathvariant=' bold '&gt;x&lt;/mi&gt;&lt;mo form=' postfix '&gt;!&lt;/mo&gt;</string>
+		<key>schema</key>
+		<array>
+			<true/>
+			<false/>
+		</array>
+	</dict>
+	<dict>
+		<key>body</key>
+		<string>&lt;mo form='middle'&gt;!&lt;/mo&gt;</string>
+		<key>schema</key>
+		<array>
+			<false/>
+			<false/>
+		</array>
+	</dict>
+	<dict>
+		<key>body</key>
+		<string>&lt;ci id='two names'&gt;x&lt;/ci&gt;</string>
+		<key>schema</key>
+		<array>
+			<false/>
+			<false/>
+		</array>
+	</dict>
+	<dict>
+		<key>body</key>
+		<string>&lt;ci id=' name '&gt;x&lt;/ci&gt;&lt;share src='#name'/&gt;</string>
+		<key>schema</key>
+		<array>
+			<true/>
+			<true/>
+		</array>
+	</dict>
+	<dict>
+		<key>body</key>
+		<string>&lt;ci id=' name '&gt;x&lt;/ci&gt;&lt;ci id='name'&gt;y&lt;/ci&gt;</string>
+		<key>schema</key>
+		<array>
+			<false/>
+			<false/>
+		</array>
+	</dict>
+	<dict>
+		<key>body</key>
+		<string>&lt;semantics&gt;&lt;ci&gt;x&lt;/ci&gt;&lt;annotation name='two names'&gt;label&lt;/annotation&gt;&lt;/semantics&gt;</string>
+		<key>schema</key>
+		<array>
+			<false/>
+			<false/>
+		</array>
+	</dict>
+	<dict>
+		<key>body</key>
+		<string>&lt;semantics&gt;&lt;ci&gt;x&lt;/ci&gt;&lt;annotation mathvariant='bold'&gt;label&lt;/annotation&gt;&lt;/semantics&gt;</string>
+		<key>schema</key>
+		<array>
+			<false/>
+			<false/>
+		</array>
+		<key>parser</key>
+		<array>
+			<true/>
+			<false/>
+		</array>
+	</dict>
+	<dict>
+		<key>xml</key>
+		<string>&lt;m:math xmlns:m='http://www.w3.org/1998/Math/MathML' display=' block ' maxwidth='12' overflow=' scroll ' altimg-valign='top'&gt;&lt;m:ci&gt;x&lt;/m:ci&gt;&lt;/m:math&gt;</string>
+		<key>schema</key>
+		<array>
+			<true/>
+			<true/>
+		</array>
+	</dict>
+	<dict>
+		<key>xml</key>
+		<string>&lt;math xmlns='http://www.w3.org/1998/Math/MathML' display='page'&gt;&lt;ci&gt;x&lt;/ci&gt;&lt;/math&gt;</string>
+		<key>schema</key>
+		<array>
+			<false/>
+			<false/>
+		</array>
+	</dict>
+	<dict>
+		<key>xml</key>
+		<string>&lt;math xmlns='http://www.w3.org/1998/Math/MathML' overflow='unknown'&gt;&lt;ci&gt;x&lt;/ci&gt;&lt;/math&gt;</string>
+		<key>schema</key>
+		<array>
+			<false/>
+			<false/>
+		</array>
+	</dict>
+	<dict>
+		<key>xml</key>
+		<string>&lt;math xmlns='http://www.w3.org/1998/Math/MathML' mathvariant='bold'&gt;&lt;ci&gt;x&lt;/ci&gt;&lt;/math&gt;</string>
+		<key>schema</key>
+		<array>
+			<true/>
+			<false/>
+		</array>
+	</dict>
+	<dict>
+		<key>body</key>
+		<string>&lt;cn type='real'&gt;-12.50&lt;/cn&gt;</string>
+		<key>schema</key>
+		<array>
+			<true/>
+			<true/>
+		</array>
+	</dict>
+	<dict>
+		<key>body</key>
+		<string>&lt;cn type='double'&gt;1.25e+2&lt;/cn&gt;</string>
+		<key>schema</key>
+		<array>
+			<true/>
+			<true/>
+		</array>
+	</dict>
+	<dict>
+		<key>body</key>
+		<string>&lt;cn type='double'&gt;NaN&lt;/cn&gt;</string>
+		<key>schema</key>
+		<array>
+			<true/>
+			<true/>
+		</array>
+	</dict>
+	<dict>
+		<key>body</key>
+		<string>&lt;cn type='hexdouble'&gt;000000000000F07F&lt;/cn&gt;</string>
+		<key>schema</key>
+		<array>
+			<true/>
+			<true/>
+		</array>
+	</dict>
+	<dict>
+		<key>body</key>
+		<string>&lt;csymbol cd='arith1'&gt;plus&lt;/csymbol&gt;</string>
+		<key>schema</key>
+		<array>
+			<true/>
+			<true/>
+		</array>
+	</dict>
+	<dict>
+		<key>body</key>
+		<string>&lt;cerror&gt;&lt;csymbol cd='aritherror'&gt;DivisionByZero&lt;/csymbol&gt;&lt;ci&gt;x&lt;/ci&gt;&lt;/cerror&gt;</string>
+		<key>schema</key>
+		<array>
+			<true/>
+			<true/>
+		</array>
+	</dict>
+	<dict>
+		<key>body</key>
+		<string>&lt;cs&gt;  text  &lt;/cs&gt;&lt;cbytes&gt;AAEC AwQF BgcI CQoL&lt;/cbytes&gt;</string>
+		<key>schema</key>
+		<array>
+			<true/>
+			<true/>
+		</array>
+	</dict>
+	<dict>
+		<key>body</key>
+		<string>&lt;ci id='operand'&gt;x&lt;/ci&gt;&lt;share src='#operand'/&gt;</string>
+		<key>schema</key>
+		<array>
+			<true/>
+			<true/>
+		</array>
+	</dict>
+	<dict>
+		<key>body</key>
+		<string>&lt;ci id='operand'&gt;x&lt;/ci&gt;&lt;share href='#operand'/&gt;</string>
+		<key>schema</key>
+		<array>
+			<true/>
+			<true/>
+		</array>
+	</dict>
+	<dict>
+		<key>body</key>
+		<string>&lt;share src='other.xml#operand'/&gt;</string>
+		<key>schema</key>
+		<array>
+			<true/>
+			<true/>
+		</array>
+	</dict>
+	<dict>
+		<key>body</key>
+		<string>&lt;cn type='e-notation'&gt;1.3&lt;sep/&gt;4&lt;/cn&gt;</string>
+		<key>schema</key>
+		<array>
+			<true/>
+			<false/>
+		</array>
+	</dict>
+	<dict>
+		<key>body</key>
+		<string>&lt;cn type='complex-cartesian'&gt;3&lt;sep/&gt;4&lt;/cn&gt;</string>
+		<key>schema</key>
+		<array>
+			<true/>
+			<false/>
+		</array>
+	</dict>
+	<dict>
+		<key>body</key>
+		<string>&lt;cn type='integer' base='16'&gt;FF&lt;/cn&gt;</string>
+		<key>schema</key>
+		<array>
+			<true/>
+			<false/>
+		</array>
+	</dict>
+	<dict>
+		<key>body</key>
+		<string>&lt;cn&gt;2.5&lt;/cn&gt;</string>
+		<key>schema</key>
+		<array>
+			<true/>
+			<false/>
+		</array>
+	</dict>
+	<dict>
+		<key>body</key>
+		<string>&lt;apply&gt;&lt;csymbol cd='arith1'&gt;root&lt;/csymbol&gt;&lt;degree&gt;&lt;cn type='integer'&gt;3&lt;/cn&gt;&lt;/degree&gt;&lt;ci&gt;x&lt;/ci&gt;&lt;/apply&gt;</string>
+		<key>schema</key>
+		<array>
+			<true/>
+			<false/>
+		</array>
+	</dict>
+	<dict>
+		<key>body</key>
+		<string>&lt;bind&gt;&lt;csymbol cd='fns1'&gt;lambda&lt;/csymbol&gt;&lt;bvar&gt;&lt;degree&gt;&lt;cn type='integer'&gt;2&lt;/cn&gt;&lt;/degree&gt;&lt;ci&gt;x&lt;/ci&gt;&lt;/bvar&gt;&lt;ci&gt;x&lt;/ci&gt;&lt;/bind&gt;</string>
+		<key>schema</key>
+		<array>
+			<true/>
+			<false/>
+		</array>
+	</dict>
+	<dict>
+		<key>body</key>
+		<string>&lt;set&gt;&lt;bvar&gt;&lt;ci&gt;x&lt;/ci&gt;&lt;/bvar&gt;&lt;condition&gt;&lt;true/&gt;&lt;/condition&gt;&lt;ci&gt;x&lt;/ci&gt;&lt;/set&gt;</string>
+		<key>schema</key>
+		<array>
+			<true/>
+			<false/>
+		</array>
+	</dict>
+	<dict>
+		<key>body</key>
+		<string>&lt;matrix&gt;&lt;matrixrow&gt;&lt;cn&gt;1&lt;/cn&gt;&lt;cn&gt;2&lt;/cn&gt;&lt;/matrixrow&gt;&lt;/matrix&gt;</string>
+		<key>schema</key>
+		<array>
+			<true/>
+			<false/>
+		</array>
+	</dict>
+	<dict>
+		<key>body</key>
+		<string>&lt;naturalnumbers/&gt;</string>
+		<key>schema</key>
+		<array>
+			<true/>
+			<false/>
+		</array>
+	</dict>
+	<dict>
+		<key>body</key>
+		<string>&lt;bvar&gt;&lt;ci&gt;x&lt;/ci&gt;&lt;/bvar&gt;</string>
+		<key>schema</key>
+		<array>
+			<false/>
+			<false/>
+		</array>
+	</dict>
+	<dict>
+		<key>body</key>
+		<string>&lt;apply&gt;&lt;ci&gt;f&lt;/ci&gt;&lt;ci&gt;x&lt;/ci&gt;&lt;degree&gt;&lt;cn&gt;2&lt;/cn&gt;&lt;/degree&gt;&lt;/apply&gt;</string>
+		<key>schema</key>
+		<array>
+			<false/>
+			<false/>
+		</array>
+	</dict>
+	<dict>
+		<key>body</key>
+		<string>&lt;apply&gt;&lt;ci&gt;f&lt;/ci&gt;&lt;uplimit&gt;&lt;cn&gt;2&lt;/cn&gt;&lt;/uplimit&gt;&lt;ci&gt;x&lt;/ci&gt;&lt;/apply&gt;</string>
+		<key>schema</key>
+		<array>
+			<false/>
+			<false/>
+		</array>
+	</dict>
+	<dict>
+		<key>body</key>
+		<string>&lt;apply&gt;&lt;ci&gt;f&lt;/ci&gt;&lt;cn type='integer'&gt;1.2&lt;/cn&gt;&lt;/apply&gt;</string>
+		<key>schema</key>
+		<array>
+			<true/>
+			<true/>
+		</array>
+		<key>parser</key>
+		<array>
+			<false/>
+			<false/>
+		</array>
+	</dict>
+	<dict>
+		<key>body</key>
+		<string>&lt;ci&gt;&lt;cn&gt;1&lt;/cn&gt;&lt;/ci&gt;</string>
+		<key>schema</key>
+		<array>
+			<false/>
+			<false/>
+		</array>
+	</dict>
+	<dict>
+		<key>body</key>
+		<string>&lt;cerror&gt;&lt;cn&gt;1&lt;/cn&gt;&lt;/cerror&gt;</string>
+		<key>schema</key>
+		<array>
+			<false/>
+			<false/>
+		</array>
+	</dict>
+	<dict>
+		<key>body</key>
+		<string>&lt;cbytes&gt;this!is!invalid&lt;/cbytes&gt;</string>
+		<key>schema</key>
+		<array>
+			<false/>
+			<false/>
+		</array>
+	</dict>
+	<dict>
+		<key>body</key>
+		<string>&lt;piecewise&gt;&lt;piece&gt;&lt;ci&gt;x&lt;/ci&gt;&lt;/piece&gt;&lt;/piecewise&gt;</string>
+		<key>schema</key>
+		<array>
+			<false/>
+			<false/>
+		</array>
+	</dict>
+	<dict>
+		<key>body</key>
+		<string>&lt;piecewise&gt;&lt;otherwise&gt;&lt;ci&gt;x&lt;/ci&gt;&lt;/otherwise&gt;&lt;otherwise&gt;&lt;ci&gt;y&lt;/ci&gt;&lt;/otherwise&gt;&lt;/piecewise&gt;</string>
+		<key>schema</key>
+		<array>
+			<false/>
+			<false/>
+		</array>
+	</dict>
+	<dict>
+		<key>body</key>
+		<string>&lt;share src='#missing'/&gt;</string>
+		<key>schema</key>
+		<array>
+			<true/>
+			<true/>
+		</array>
+		<key>parser</key>
+		<array>
+			<false/>
+			<false/>
+		</array>
+	</dict>
+	<dict>
+		<key>body</key>
+		<string>&lt;ci id='same'&gt;x&lt;/ci&gt;&lt;ci id='same'&gt;y&lt;/ci&gt;</string>
+		<key>schema</key>
+		<array>
+			<false/>
+			<false/>
+		</array>
+	</dict>
+	<dict>
+		<key>body</key>
+		<string>&lt;apply id='loop'&gt;&lt;ci&gt;f&lt;/ci&gt;&lt;share src='#loop'/&gt;&lt;/apply&gt;</string>
+		<key>schema</key>
+		<array>
+			<true/>
+			<true/>
+		</array>
+		<key>parser</key>
+		<array>
+			<false/>
+			<false/>
+		</array>
+	</dict>
+	<dict>
+		<key>body</key>
+		<string>&lt;share id='left' src='#right'/&gt;&lt;share id='right' src='#left'/&gt;</string>
+		<key>schema</key>
+		<array>
+			<true/>
+			<true/>
+		</array>
+		<key>parser</key>
+		<array>
+			<false/>
+			<false/>
+		</array>
+	</dict>
+	<dict>
+		<key>body</key>
+		<string>&lt;ci type=' integer '&gt;x&lt;/ci&gt;&lt;cn type=' integer '&gt;2&lt;/cn&gt;&lt;csymbol cd=' arith1 '&gt;plus&lt;/csymbol&gt;</string>
+		<key>schema</key>
+		<array>
+			<true/>
+			<true/>
 		</array>
 	</dict>
 </array>

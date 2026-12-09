@@ -58,6 +58,8 @@ static BOOL MMLIsScriptContainer(NSString *name)
 - (MMLpOperatorForm)formWithAncestors:(NSArray<MMLNode *> *)ancestors
 {
 	id form = self.explicitAttributes[MMLFormAttributeName];
+	if ([form isKindOfClass:NSString.class])
+		form = MMLTrimXMLWhitespace(form);
 	if ([form isEqual:MMLPrefixValueString])
 		return MMLpOperatorFormPrefix;
 	if ([form isEqual:MMLPostfixValueString])

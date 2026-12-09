@@ -62,6 +62,11 @@ NS_ASSUME_NONNULL_BEGIN
 // NOTE: The parser checks XML well-formedness while building nodes, then validates the resulting tree.
 // NOTE: The W3C MathML 3 DOCTYPE enables the embedded named character entities in either mode.
 // Other DOCTYPEs and internal subsets are rejected. External identifiers are never fetched.
+// NOTE: Input is a standalone document with a math root in the MathML namespace.
+// Full mode accepts permitted Presentation, Content, and mixed markup. Strict mode checks
+// all MathML expressions, including alternatives in annotation-xml, against Strict Content.
+// Text annotations and foreign XML annotation payloads are supported in both modes.
+// On failure, error uses MMLParseErrorDomain. Structural errors include the element name and rule.
 - (nullable MMLMathNode *)parse:(NSData *)xmlData
 						   mode:(MMLParsingMode)mode
 						  error:(NSError * _Nullable * _Nullable)err;

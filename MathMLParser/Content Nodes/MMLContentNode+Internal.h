@@ -11,7 +11,6 @@ FOUNDATION_EXPORT BOOL MMLContentChildHasName(id _Nullable item, NSString * _Non
 FOUNDATION_EXPORT BOOL MMLContentChildrenAreExpressions(NSArray * _Nonnull contents);
 FOUNDATION_EXPORT BOOL MMLContentChildrenAreText(NSArray * _Nonnull contents);
 FOUNDATION_EXPORT BOOL MMLIsPresentationTokenChild(id _Nullable item);
-FOUNDATION_EXPORT NSString * _Nonnull MMLContentTrimXMLWhitespace(NSString * _Nonnull text);
 FOUNDATION_EXPORT BOOL MMLContentTextMatchesPattern(NSString * _Nullable text, NSString * _Nonnull pattern);
 FOUNDATION_EXPORT NSString * _Nullable MMLContentExpressionCountViolation(NSArray * _Nonnull contents, NSUInteger count);
 FOUNDATION_EXPORT NSString * _Nullable MMLContentSequenceRuleViolation(NSArray * _Nonnull contents,

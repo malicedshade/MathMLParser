@@ -271,14 +271,9 @@ BOOL MMLIsContentQualifier(id item, BOOL domainOnly)
 		if (self.explicitAttributes[MMLcTypeAttributeName] && ![elementAttributes containsObject:MMLcTypeAttributeName])
 			return @"Strict Content allows type only on ci and cn.";
 
-		NSArray<NSString *> *commonAttributes = @[
-			MMLIdentifierAttributeName, MMLXReferenceAttributeName, MMLClassAttributeName,
-			MMLStyleAttributeName, MMLHReferenceAttributeName, @"other"
-		];
 		for (NSString *attribute in self.explicitAttributes)
 		{
-			if (![commonAttributes containsObject:attribute] && ![elementAttributes containsObject:attribute] &&
-				![attribute containsString:@":"])
+			if (!MMLIsCommonMathMLAttribute(attribute) && ![elementAttributes containsObject:attribute])
 				return [NSString stringWithFormat:@"The %@ attribute is outside this Strict Content production.", attribute];
 		}
 	}

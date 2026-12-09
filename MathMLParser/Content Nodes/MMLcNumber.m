@@ -7,6 +7,7 @@
 
 #import "MMLcNumber.h"
 #import "MMLContentNode+Internal.h"
+#import "MMLNode+Internal.h"
 
 static BOOL MMLHasNumericDigits(NSString *text, NSUInteger radix, BOOL allowPoint)
 {
@@ -66,13 +67,15 @@ static BOOL MMLHasNumericDigits(NSString *text, NSUInteger radix, BOOL allowPoin
 {
 	BOOL strict = mode == MMLParsingModeStrict;
 	NSString *type = self.explicitAttributes[MMLcTypeAttributeName];
+	if ([type isKindOfClass:NSString.class])
+		type = MMLTrimXMLWhitespace(type);
 	NSArray *strictTypes = @[@"integer", @"real", @"double", @"hexdouble"];
 	if (strict && (!type || ![strictTypes containsObject:type]))
 		return @"Strict cn requires type integer, real, double, or hexdouble.";
 
 	type = type ?: @"real";
 	id base = self.explicitAttributes[MMLBaseAttributeName];
-	NSString *baseText = base ? MMLContentTrimXMLWhitespace([base description]) : @"10";
+	NSString *baseText = base ? MMLTrimXMLWhitespace([base description]) : @"10";
 	long long baseValue = baseText.longLongValue;
 	if (baseValue < 2 || !MMLContentTextMatchesPattern(baseText, @"\\A\\+?[0-9]+\\z"))
 		return @"cn base must be an integer of at least two.";
@@ -87,7 +90,7 @@ static BOOL MMLHasNumericDigits(NSString *text, NSUInteger radix, BOOL allowPoin
 			[text appendString:item];
 		else if (!strict && MMLContentChildHasName(item, @"sep"))
 		{
-			[parts addObject:MMLContentTrimXMLWhitespace(text)];
+			[parts addObject:MMLTrimXMLWhitespace(text)];
 			[text setString:@""];
 		}
 		else if (!strict && MMLIsPresentationTokenChild(item))
@@ -95,7 +98,7 @@ static BOOL MMLHasNumericDigits(NSString *text, NSUInteger radix, BOOL allowPoin
 		else
 			return strict ? @"Strict cn accepts text only." : @"cn accepts text, sep, or Presentation expressions.";
 	}
-	[parts addObject:MMLContentTrimXMLWhitespace(text)];
+	[parts addObject:MMLTrimXMLWhitespace(text)];
 
 	BOOL pair = [@[@"rational", @"e-notation", @"complex-cartesian", @"complex-polar"] containsObject:type];
 	if (pair && parts.count != 2)

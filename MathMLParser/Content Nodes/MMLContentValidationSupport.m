@@ -28,11 +28,6 @@ BOOL MMLContentChildrenAreText(NSArray *items)
 	return YES;
 }
 
-NSString *MMLContentTrimXMLWhitespace(NSString *text)
-{
-	return [text stringByTrimmingCharactersInSet:[NSCharacterSet characterSetWithCharactersInString:@" \t\r\n"]];
-}
-
 BOOL MMLContentTextMatchesPattern(NSString *text, NSString *pattern)
 {
 	return text && [text rangeOfString:pattern options:NSRegularExpressionSearch].location != NSNotFound;

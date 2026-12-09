@@ -54,59 +54,6 @@ static MMLNode *FindElement(MMLNode *node, NSString *name)
 	return root;
 }
 
-- (void)testParsesEveryPresentationElementIntoItsNodeClass
-{
-	NSArray<NSArray<NSString *> *> *fixtures = @[
-		@[@"mi", @"MMLpIdentifier", @"<mi>x</mi>"],
-		@[@"mn", @"MMLpNumber", @"<mn>2</mn>"],
-		@[@"mo", @"MMLpOperator", @"<mo>+</mo>"],
-		@[@"mtext", @"MMLpText", @"<mtext>word</mtext>"],
-		@[@"mspace", @"MMLpSpace", @"<mspace width='1em'/>"],
-		@[@"ms", @"MMLpString", @"<ms>quoted</ms>"],
-		@[@"mglyph", @"MMLpGlyph", @"<mi><mglyph src='glyph.svg' alt='symbol'/></mi>"],
-		@[@"mrow", @"MMLpRow", @"<mrow><mi>x</mi></mrow>"],
-		@[@"mfrac", @"MMLpFrac", @"<mfrac><mn>1</mn><mn>2</mn></mfrac>"],
-		@[@"msqrt", @"MMLpSqrt", @"<msqrt><mi>x</mi><mo>+</mo><mn>1</mn></msqrt>"],
-		@[@"mroot", @"MMLpRoot", @"<mroot><mi>x</mi><mn>3</mn></mroot>"],
-		@[@"mstyle", @"MMLpStyle", @"<mstyle mathvariant='bold'><mi>x</mi></mstyle>"],
-		@[@"merror", @"MMLpError", @"<merror><mtext>error</mtext></merror>"],
-		@[@"mpadded", @"MMLpPadded", @"<mpadded width='+1em'><mi>x</mi></mpadded>"],
-		@[@"mphantom", @"MMLpPhantom", @"<mphantom><mi>x</mi></mphantom>"],
-		@[@"mfenced", @"MMLpFenced", @"<mfenced><mi>x</mi><mi>y</mi></mfenced>"],
-		@[@"menclose", @"MMLpEnclose", @"<menclose notation='box'><mi>x</mi></menclose>"],
-		@[@"msub", @"MMLpSub", @"<msub><mi>x</mi><mn>1</mn></msub>"],
-		@[@"msup", @"MMLpSup", @"<msup><mi>x</mi><mn>2</mn></msup>"],
-		@[@"msubsup", @"MMLpSubSup", @"<msubsup><mi>x</mi><mn>1</mn><mn>2</mn></msubsup>"],
-		@[@"munder", @"MMLpUnder", @"<munder><mo>∑</mo><mi>i</mi></munder>"],
-		@[@"mover", @"MMLpOver", @"<mover><mi>x</mi><mo>¯</mo></mover>"],
-		@[@"munderover", @"MMLpUnderOver", @"<munderover><mo>∑</mo><mn>1</mn><mi>n</mi></munderover>"],
-		@[@"mmultiscripts", @"MMLpMultiscripts", @"<mmultiscripts><mi>x</mi><none/><mn>1</mn></mmultiscripts>"],
-		@[@"mprescripts", @"MMLpPrescripts", @"<mmultiscripts><mi>x</mi><mprescripts/><mn>1</mn><none/></mmultiscripts>"],
-		@[@"none", @"MMLpNone", @"<mmultiscripts><mi>x</mi><mn>1</mn><none/></mmultiscripts>"],
-		@[@"mtable", @"MMLpTable", @"<mtable><mtr><mtd><mi>x</mi></mtd></mtr></mtable>"],
-		@[@"mtr", @"MMLpTableRow", @"<mtable><mtr><mtd/></mtr></mtable>"],
-		@[@"mlabeledtr", @"MMLpLabeledTableRow", @"<mtable><mlabeledtr><mtd><mn>1</mn></mtd></mlabeledtr></mtable>"],
-		@[@"mtd", @"MMLpTableData", @"<mtable><mtr><mtd rowspan='2'/></mtr></mtable>"],
-		@[@"maligngroup", @"MMLpAlignGroup", @"<mtable><mtr><mtd><maligngroup/><mn>1</mn></mtd></mtr></mtable>"],
-		@[@"malignmark", @"MMLpAlignMark", @"<mn>1<malignmark edge='right'/>2</mn>"],
-		@[@"mstack", @"MMLpStack", @"<mstack><mn>31</mn><msline/><mn>4</mn></mstack>"],
-		@[@"mlongdiv", @"MMLpLongDiv", @"<mlongdiv><mn>3</mn><mn>4</mn><mn>12</mn></mlongdiv>"],
-		@[@"msgroup", @"MMLpStackGroup", @"<mstack><msgroup shift='1'><mn>31</mn></msgroup></mstack>"],
-		@[@"msrow", @"MMLpStackRow", @"<mstack><msrow><none/><mn>1</mn></msrow></mstack>"],
-		@[@"mscarries", @"MMLpStackCarries", @"<mstack><mscarries><mn>1</mn></mscarries><mn>23</mn></mstack>"],
-		@[@"mscarry", @"MMLpStackCarry", @"<mstack><mscarries><mscarry><none/></mscarry></mscarries><mn>1</mn></mstack>"],
-		@[@"msline", @"MMLpSLine", @"<mstack><mn>31</mn><msline length='2'/></mstack>"],
-		@[@"maction", @"MMLpAction", @"<maction actiontype='toggle'><mi>x</mi><mi>y</mi></maction>"]
-	];
-
-	for (NSArray<NSString *> *fixture in fixtures)
-	{
-		MMLNode *node = FindElement([self parseBody:fixture[2]], fixture[0]);
-		XCTAssertNotNil(node, @"Missing <%@>", fixture[0]);
-		XCTAssertEqualObjects(NSStringFromClass(node.class), fixture[1]);
-	}
-}
-
 - (void)testMixedTokenContentsAndContextualAttributes
 {
 	MMLMathNode *root = [self parseBody:@"<mstyle mathvariant='bold'><mrow><mspace/><mo>−</mo>"

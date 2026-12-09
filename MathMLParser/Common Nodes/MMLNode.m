@@ -34,6 +34,28 @@ NSNumber *MMLNumberFromAttributeValue(id value)
 	return [scanner scanDouble:&number] && scanner.isAtEnd ? @(number) : nil;
 }
 
+NSString *MMLTrimXMLWhitespace(NSString *text)
+{
+	return [text stringByTrimmingCharactersInSet:[NSCharacterSet characterSetWithCharactersInString:@" \t\r\n"]];
+}
+
+BOOL MMLIsXMLNCName(id value)
+{
+	NSString *nameStart = @"_A-Za-z\\x{C0}-\\x{D6}\\x{D8}-\\x{F6}\\x{F8}-\\x{2FF}"
+		@"\\x{370}-\\x{37D}\\x{37F}-\\x{1FFF}\\x{200C}-\\x{200D}\\x{2070}-\\x{218F}"
+		@"\\x{2C00}-\\x{2FEF}\\x{3001}-\\x{D7FF}\\x{F900}-\\x{FDCF}\\x{FDF0}-\\x{FFFD}\\x{10000}-\\x{EFFFF}";
+	NSString *nameCharacters = @"0-9.\\-\\x{B7}\\x{0300}-\\x{036F}\\x{203F}-\\x{2040}";
+	return [value isKindOfClass:NSString.class] &&
+		[value rangeOfString:[NSString stringWithFormat:@"\\A[%@][%@%@]*\\z", nameStart, nameStart, nameCharacters] options:NSRegularExpressionSearch].location != NSNotFound;
+}
+
+BOOL MMLIsCommonMathMLAttribute(NSString *name)
+{
+	return [name containsString:@":"] ||
+		[@[MMLIdentifierAttributeName, MMLXReferenceAttributeName, MMLClassAttributeName,
+			MMLStyleAttributeName, MMLHReferenceAttributeName, @"other"] containsObject:name];
+}
+
 static id MMLCopyAttributeValue(id value)
 {
 	if ([value isKindOfClass:NSArray.class])

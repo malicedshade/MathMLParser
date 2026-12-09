@@ -38,6 +38,7 @@ NS_ASSUME_NONNULL_BEGIN
 
 // Attributes
 @property (readonly) MML3DisplayValue display;
+/// Numeric maxwidth, or NSNotFound. Use explicitAttributes for dimensions with units.
 @property (readonly) NSUInteger length;
 @property (readonly) MML3OverflowValue overflow;
 @property (strong, nullable, readonly) NSURL *altImg;

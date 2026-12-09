@@ -221,6 +221,8 @@ NSValue *MMLPresentationMathVariant(id value)
 	}
 	if ([value isKindOfClass:NSValue.class])
 		return value;
+	if ([value isKindOfClass:NSString.class])
+		value = MMLTrimXMLWhitespace(value);
 	NSUInteger index = MMLAttributeIndex(value, @[
 		MMLNormalValueString, MMLBoldValueString, MMLItalicValueString,
 		MMLBoldItalicValueString, MMLDoubleStruckValueString, MMLBoldFrakturValueString,

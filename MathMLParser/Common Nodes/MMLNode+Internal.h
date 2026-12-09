@@ -18,3 +18,6 @@ FOUNDATION_EXPORT NSString * const MMLNodeBaseURLKey;
 BOOL MMLContentsAreMathExpressions(NSArray * _Nonnull contents);
 BOOL MMLIsMathExpression(id _Nonnull item);
 NSNumber * _Nullable MMLNumberFromAttributeValue(id _Nullable value);
+NSString * _Nonnull MMLTrimXMLWhitespace(NSString * _Nonnull text);
+BOOL MMLIsXMLNCName(id _Nullable value);
+BOOL MMLIsCommonMathMLAttribute(NSString * _Nonnull name);

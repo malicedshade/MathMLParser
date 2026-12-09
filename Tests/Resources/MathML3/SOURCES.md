@@ -10,4 +10,4 @@ Entity source SHA-256 `2386f81bddc8bc0afc2c76c4a181e255d10af100d952fddcba04c02e3
 
 The upstream materials are distributed under the [W3C Software Notice and License](W3C-LICENSE.txt).
 
-`GrammarFixtures.plist` holds test expressions with Full and Strict expectations for the schemas and, where they differ, for the parser. The XCTest target and `Tests/check-mathml3-grammar.py` read those same expressions.
+`ElementFixtures.json` holds a contextual example for every named MathML element, with its expected AST class. `GrammarFixtures.plist` covers positive and negative rules. Both files record Full and Strict schema expectations and any different parser expectations. The XCTest target and `Tests/check-mathml3-grammar.py` read these same fixtures.
