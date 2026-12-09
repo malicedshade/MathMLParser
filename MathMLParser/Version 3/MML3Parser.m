@@ -82,7 +82,7 @@ static NSError *MML3StructuralError(NSString *name, NSInteger line, NSString *ru
 
 @end
 
-@interface MML3ParseSession : NSObject
+@interface MML3ParseSession : NSObject <NSXMLParserDelegate>
 
 /*
  These stacks are part of the building process. Since built nodes cannot be changed, we can only build at the end phase
@@ -113,13 +113,6 @@ e.g.:
 @property (strong) NSError *error;
 
 - (instancetype)initWithBaseURL:(NSURL *)baseURL;
-- (void)startElement:(NSString *)elementName
-		namespaceURI:(NSString *)namespaceURI
-		qualifiedName:(NSString *)qName
-		attributes:(NSDictionary<NSString *, NSString *> *)attributes
-		line:(NSInteger)line;
-- (void)appendText:(NSString *)text line:(NSInteger)line;
-- (void)endElementAtLine:(NSInteger)line;
 
 @end
 
@@ -137,13 +130,13 @@ e.g.:
 	return self;
 }
 
-#pragma mark - AST construction
+#pragma mark - NSXMLParserDelegate
 
-- (void)startElement:(NSString *)elementName
-		namespaceURI:(NSString *)namespaceURI
-		qualifiedName:(NSString *)qName
-		attributes:(NSDictionary<NSString *, NSString *> *)attributes
-		line:(NSInteger)line
+- (void) parser:(NSXMLParser *)parser
+didStartElement:(NSString *)elementName
+   namespaceURI:(NSString *)namespaceURI
+  qualifiedName:(NSString *)qName
+	 attributes:(NSDictionary<NSString *, NSString *> *)attributes
 {
 	if (self.error)
 		return;
@@ -153,7 +146,7 @@ e.g.:
 	if (![namespaceURI isEqualToString:MMLNamespaceValueString] || isRoot != isMath)
 	{
 		NSString *description = [NSString stringWithFormat:@"Unexpected element <%@> at line %ld. The root must be <math> in the MathML namespace, and descendants must use that namespace.",
-			qName, (long)line];
+			qName ?: elementName, (long)parser.lineNumber];
 		self.error = MML3ParseError(MMLParseErrorUnexpectedElement, description, nil);
 		return;
 	}
@@ -163,7 +156,7 @@ e.g.:
 	if (!nodeClass)
 	{
 		NSString *description = [NSString stringWithFormat:@"MathML element <%@> at line %ld is outside the supported subset.",
-			elementName, (long)line];
+			elementName, (long)parser.lineNumber];
 		self.error = MML3ParseError(MMLParseErrorUnsupportedMarkup, description, nil);
 		return;
 	}
@@ -177,19 +170,39 @@ e.g.:
 	[self.frames addObject:frame];
 }
 
-- (void)appendText:(NSString *)text line:(NSInteger)line
+- (void)parser:(NSXMLParser *)parser foundCharacters:(NSString *)string
 {
 	if (self.error)
 		return;
 
 	MML3ParseFrame *frame = self.frames.lastObject;
 	if (frame.isToken)
-		[frame appendText:text];
-	else if (frame && [text stringByTrimmingCharactersInSet:self.xmlWhitespace].length)
-		self.error = MML3StructuralError(frame.name, line, @"This element does not accept text.");
+		[frame appendText:string];
+	else if (frame && [string stringByTrimmingCharactersInSet:self.xmlWhitespace].length)
+		self.error = MML3StructuralError(frame.name, parser.lineNumber, @"This element does not accept text.");
 }
 
-- (void)endElementAtLine:(NSInteger)line
+- (void)parser:(NSXMLParser *)parser foundIgnorableWhitespace:(NSString *)whitespaceString
+{
+	[self parser:parser foundCharacters:whitespaceString];
+}
+
+- (void)parser:(NSXMLParser *)parser foundCDATA:(NSData *)CDATABlock
+{
+	if (self.error)
+		return;
+
+	NSString *text = [[NSString alloc] initWithData:CDATABlock encoding:NSUTF8StringEncoding];
+	if (text)
+		[self parser:parser foundCharacters:text];
+	else
+		self.error = MML3ParseError(MMLParseErrorMalformedXML, @"The parser could not decode a CDATA section.", nil);
+}
+
+- (void) parser:(NSXMLParser *)parser
+  didEndElement:(NSString *)elementName
+   namespaceURI:(NSString *)namespaceURI
+  qualifiedName:(NSString *)qName
 {
 	if (self.error)
 		return;
@@ -211,13 +224,13 @@ e.g.:
 			{
 				if (!MMLIsMathExpression(child))
 				{
-					self.error = MML3StructuralError(child.localName, line,
+					self.error = MML3StructuralError(child.localName, parser.lineNumber,
 						@"Only complete MathML expressions may appear directly inside math.");
 					return;
 				}
 			}
 		}
-		self.error = MML3StructuralError(frame.name, line, @"Invalid child sequence or required attribute.");
+		self.error = MML3StructuralError(frame.name, parser.lineNumber, @"Invalid child sequence or required attribute.");
 		return;
 	}
 
@@ -230,72 +243,6 @@ e.g.:
 }
 
 @end
-
-static MML3ParseSession *MML3Session(xmlParserCtxtPtr parser)
-{
-	MML3XMLContext *context = parser->_private;
-	return (__bridge MML3ParseSession *)context->userData;
-}
-
-static NSString *MML3XMLString(const xmlChar *value)
-{
-	return value ? [NSString stringWithUTF8String:(const char *)value] : nil;
-}
-
-static NSString *MML3QualifiedName(const xmlChar *prefix, const xmlChar *localName)
-{
-	NSString *name = MML3XMLString(localName);
-	return prefix ? [NSString stringWithFormat:@"%@:%@", MML3XMLString(prefix), name] : name;
-}
-
-static void MML3StartElement(void *data, const xmlChar *localName, const xmlChar *prefix, const xmlChar *uri,
-	int namespaceCount, const xmlChar **namespaces, int attributeCount, int defaultedCount, const xmlChar **attributes)
-{
-	xmlParserCtxtPtr parser = data;
-	MML3ParseSession *session = MML3Session(parser);
-	if (session.error)
-		return;
-
-	NSString *qualifiedName = MML3QualifiedName(prefix, localName);
-	xmlDtdPtr doctype = xmlGetIntSubset(parser->myDoc);
-	if (session.frames.count == 0 && doctype && ![qualifiedName isEqualToString:MML3XMLString(doctype->name)])
-	{
-		session.error = MML3ParseError(MMLParseErrorMalformedXML, @"The DOCTYPE name must match the root element name.", nil);
-		return;
-	}
-
-	NSMutableDictionary *values = [NSMutableDictionary new];
-	// SAX2 provides five entries per attribute: local name, prefix, URI, value start, value end.
-	for (int i = 0; i < attributeCount - defaultedCount; i++)
-	{
-		const xmlChar **attribute = attributes + 5 * i;
-		NSString *name = MML3QualifiedName(attribute[1], attribute[0]);
-		values[name] = [[NSString alloc] initWithBytes:attribute[3]
-			length:(NSUInteger)(attribute[4] - attribute[3]) encoding:NSUTF8StringEncoding];
-	}
-	[session startElement:MML3XMLString(localName) namespaceURI:MML3XMLString(uri)
-		qualifiedName:qualifiedName attributes:values line:parser->input->line];
-}
-
-static void MML3EndElement(void *data, const xmlChar *localName, const xmlChar *prefix, const xmlChar *uri)
-{
-	xmlParserCtxtPtr parser = data;
-	[MML3Session(parser) endElementAtLine:parser->input->line];
-}
-
-static void MML3Characters(void *data, const xmlChar *bytes, int length)
-{
-	xmlParserCtxtPtr parser = data;
-	MML3ParseSession *session = MML3Session(parser);
-	if (session.error)
-		return;
-
-	NSString *text = [[NSString alloc] initWithBytes:bytes length:(NSUInteger)length encoding:NSUTF8StringEncoding];
-	if (text)
-		[session appendText:text line:parser->input->line];
-	else
-		session.error = MML3ParseError(MMLParseErrorMalformedXML, @"The parser could not decode XML text.", nil);
-}
 
 @interface MML3Parser ()
 
@@ -338,56 +285,30 @@ static void MML3Characters(void *data, const xmlChar *bytes, int length)
 	}
 
 	// Setup for a new parse.
-	MML3ParseSession *session = [[MML3ParseSession alloc] initWithBaseURL:self.relativeLocation];
-	MML3XMLContext context = { .userData = (__bridge void *)session };
-	xmlParserCtxtPtr parser = MML3CreateXMLParser(&context);
-	if (!parser)
+	NSString *sourceError = nil;
+	NSData *parserData = MML3PrepareXML(xmlData, &sourceError);
+	if (!parserData)
 	{
 		if (err)
-			*err = MML3ParseError(MMLParseErrorMalformedXML, @"Could not initialize the XML parser.", nil);
+			*err = MML3ParseError(MMLParseErrorMalformedXML, sourceError, nil);
 		return nil;
 	}
-	parser->sax->startElementNs = MML3StartElement;
-	parser->sax->endElementNs = MML3EndElement;
-	parser->sax->characters = MML3Characters;
-	parser->sax->ignorableWhitespace = MML3Characters;
-	parser->sax->cdataBlock = MML3Characters;
-	parser->sax->comment = NULL;
-	parser->sax->processingInstruction = NULL;
+
+	MML3ParseSession *session = [[MML3ParseSession alloc] initWithBaseURL:self.relativeLocation];
+	NSXMLParser *parser = [[NSXMLParser alloc] initWithData:parserData];
+	parser.delegate = session;
+	parser.shouldProcessNamespaces = YES;
+	parser.shouldResolveExternalEntities = NO;
+	parser.externalEntityResolvingPolicy = NSXMLParserResolveExternalEntitiesNever;
 
 	// Parse the XML before checking for the validation resource so malformed input
 	// can be reported even when the host app has not supplied a DTD.
 	// NOTE: A DTD is no longer required. XML failures take precedence over the subset's structural errors.
 	// NOTE: The XML backend accepts the W3C MathML 3 declaration using embedded character definitions.
-	const char *bytes = xmlData.bytes;
-	NSUInteger remaining = xmlData.length;
-	int status = 0;
-	while (remaining && status == 0)
-	{
-		int length = (int)MIN(remaining, 16 * 1024);
-		status = xmlParseChunk(parser, bytes, length, 0);
-		bytes += length;
-		remaining -= (NSUInteger)length;
-	}
-	if (status == 0)
-		status = xmlParseChunk(parser, NULL, 0, 1);
-	BOOL xmlIsValid = status == 0 && parser->wellFormed && parser->nsWellFormed && !context.doctypeError;
-	NSError *underlyingError = nil;
-	if (!xmlIsValid && err)
-	{
-		const xmlError *xmlError = xmlCtxtGetLastError(parser);
-		NSString *message = xmlError ? MML3XMLString(BAD_CAST xmlError->message) : nil;
-		if (message)
-			underlyingError = [NSError errorWithDomain:@"org.mathmlparser.libxml2" code:xmlError->code
-				userInfo:@{NSLocalizedDescriptionKey: message}];
-	}
-	MML3FreeXMLParser(parser);
-	if (!xmlIsValid)
+	if (![parser parse] || parser.parserError)
 	{
 		if (err)
-			*err = MML3ParseError(MMLParseErrorMalformedXML,
-				context.doctypeError ? [NSString stringWithUTF8String:context.doctypeError] : @"The input is not well-formed XML.",
-				underlyingError);
+			*err = MML3ParseError(MMLParseErrorMalformedXML, @"The input is not well-formed XML.", parser.parserError);
 		return nil;
 	}
 

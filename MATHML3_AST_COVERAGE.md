@@ -6,7 +6,7 @@ A named class here means that its constructor populates the shared tree. **Snaps
 
 ## Milestone 5a grammar comparison
 
-`Milestone5aTests` compares the same XML inputs using `MML3Parser` and the pinned Full and Strict Content Relax NG schemas. Three differences appeared in the existing milestone 5 fixtures. The schema accepts fractional text in an integer `cn`, digits outside a declared base, and a rational `cn` without `sep`. The AST applies the Content number rules and rejects all three. The comparison also records that the AST currently accepts a Presentation `mathvariant` value outside the schema’s enumeration. The attribute audit in milestone 7 will address that case.
+`Milestone5aTests` checks the AST results for the same inputs that `Tests/check-mathml3-grammar.py` checks against the pinned Full and Strict Content Relax NG schemas. Three differences appeared in the existing milestone 5 fixtures. The schema accepts fractional text in an integer `cn`, digits outside a declared base, and a rational `cn` without `sep`. The AST applies the Content number rules and rejects all three. The comparison also records that the AST currently accepts a Presentation `mathvariant` value outside the schema’s enumeration. The attribute audit in milestone 7 will address that case.
 
 Keep whole-tree reference checks in `Milestone5Tests`. A missing same-document `share` target, a `share` back to an ancestor, and two `share` nodes pointing at each other each pass the local schema checks. `MML3Validator` checks the links across the AST. Both the schema and the validator reject duplicate IDs in the existing fixture.
 

@@ -253,7 +253,7 @@
 		7B1500032E02841800C67C51 /* MML3Validator.m in Sources */ = {isa = PBXBuildFile; fileRef = 7B1500042E02841800C67C51 /* MML3Validator.m */; };
 		7B1500052E02841800C67C51 /* MML3Validator.h in Headers */ = {isa = PBXBuildFile; fileRef = 7B1500062E02841800C67C51 /* MML3Validator.h */; };
 		7B1500082E02841800C67C51 /* Milestone5Tests.m in Sources */ = {isa = PBXBuildFile; fileRef = 7B1500092E02841800C67C51 /* Milestone5Tests.m */; };
-		7B1510012E02841900C67C51 /* MML3XML.c in Sources */ = {isa = PBXBuildFile; fileRef = 7B1510022E02841900C67C51 /* MML3XML.c */; };
+		7B1510012E02841900C67C51 /* MML3XML.m in Sources */ = {isa = PBXBuildFile; fileRef = 7B1510022E02841900C67C51 /* MML3XML.m */; };
 		7B1510052E02841900C67C51 /* MathML3 in Resources */ = {isa = PBXBuildFile; fileRef = 7B1510062E02841900C67C51 /* MathML3 */; };
 		7B1510082E02841900C67C51 /* Milestone5aTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 7B1510092E02841900C67C51 /* Milestone5aTests.m */; };
 /* End PBXBuildFile section */
@@ -527,7 +527,7 @@
 		7B1500062E02841800C67C51 /* MML3Validator.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "MML3Validator.h"; sourceTree = "<group>"; };
 		7B1500072E02841800C67C51 /* MMLContentNode+Internal.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "MMLContentNode+Internal.h"; sourceTree = "<group>"; };
 		7B1500092E02841800C67C51 /* Milestone5Tests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = "Milestone5Tests.m"; sourceTree = "<group>"; };
-		7B1510022E02841900C67C51 /* MML3XML.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = MML3XML.c; sourceTree = "<group>"; };
+		7B1510022E02841900C67C51 /* MML3XML.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = MML3XML.m; sourceTree = "<group>"; };
 		7B1510032E02841900C67C51 /* MML3XML.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MML3XML.h; sourceTree = "<group>"; };
 		7B1510042E02841900C67C51 /* MML3NamedEntities.inc */ = {isa = PBXFileReference; lastKnownFileType = text; path = MML3NamedEntities.inc; sourceTree = "<group>"; };
 		7B1510062E02841900C67C51 /* MathML3 */ = {isa = PBXFileReference; lastKnownFileType = folder; name = MathML3; path = Resources/MathML3; sourceTree = "<group>"; };
@@ -735,7 +735,7 @@
 				7B1500062E02841800C67C51 /* MML3Validator.h */,
 				0059B3222B2AC960005BC52F /* MML3Parser.m */,
 				7B1500042E02841800C67C51 /* MML3Validator.m */,
-				7B1510022E02841900C67C51 /* MML3XML.c */,
+				7B1510022E02841900C67C51 /* MML3XML.m */,
 				7B1510032E02841900C67C51 /* MML3XML.h */,
 				7B1510042E02841900C67C51 /* MML3NamedEntities.inc */,
 				006C78232B2EF3A800456085 /* Element Names */,
@@ -1244,7 +1244,7 @@
 				00F633D22BFAD6FE00A4F7B3 /* MMLpFenced.m in Sources */,
 				00FD5E2D2C0513820045163A /* MMLcLowLimit.m in Sources */,
 				0059B32B2B2AC960005BC52F /* MML3Parser.m in Sources */,
-				7B1510012E02841900C67C51 /* MML3XML.c in Sources */,
+				7B1510012E02841900C67C51 /* MML3XML.m in Sources */,
 				7B1500032E02841800C67C51 /* MML3Validator.m in Sources */,
 				7B1470D92E02841500C67C51 /* MML3Constants.m in Sources */,
 				00A55AFC2BE57C6400D6E935 /* MMLPresentationNode.m in Sources */,
@@ -1419,7 +1419,6 @@
 			buildSettings = {
 				CODE_SIGN_STYLE = Automatic;
 				EXECUTABLE_PREFIX = lib;
-				HEADER_SEARCH_PATHS = ("$(inherited)", "$(SDKROOT)/usr/include/libxml2");
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SKIP_INSTALL = YES;
 			};
@@ -1430,7 +1429,6 @@
 			buildSettings = {
 				CODE_SIGN_STYLE = Automatic;
 				EXECUTABLE_PREFIX = lib;
-				HEADER_SEARCH_PATHS = ("$(inherited)", "$(SDKROOT)/usr/include/libxml2");
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SKIP_INSTALL = YES;
 			};
@@ -1453,12 +1451,10 @@
 					"$(SRCROOT)/MathMLParser/Presentation Nodes",
 					"$(SRCROOT)/MathMLParser/Version 2",
 					"$(SRCROOT)/MathMLParser/Version 3",
-					"$(SDKROOT)/usr/include/libxml2",
 				);
 				OTHER_LDFLAGS = (
 					"$(inherited)",
 					"-ObjC",
-					"-lxml2",
 					"-framework",
 					XCTest,
 					"-framework",
@@ -1489,12 +1485,10 @@
 					"$(SRCROOT)/MathMLParser/Presentation Nodes",
 					"$(SRCROOT)/MathMLParser/Version 2",
 					"$(SRCROOT)/MathMLParser/Version 3",
-					"$(SDKROOT)/usr/include/libxml2",
 				);
 				OTHER_LDFLAGS = (
 					"$(inherited)",
 					"-ObjC",
-					"-lxml2",
 					"-framework",
 					XCTest,
 					"-framework",

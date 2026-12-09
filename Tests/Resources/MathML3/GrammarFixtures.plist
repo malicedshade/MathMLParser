@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<array>
+	<dict>
+		<key>body</key>
+		<string>&lt;cn type='integer'&gt;+12&lt;/cn&gt;</string>
+		<key>schema</key>
+		<array>
+			<true/>
+			<true/>
+		</array>
+	</dict>
+	<dict>
+		<key>body</key>
+		<string>&lt;apply&gt;&lt;csymbol cd='arith1'&gt;plus&lt;/csymbol&gt;&lt;ci&gt;x&lt;/ci&gt;&lt;cn type='integer'&gt;1&lt;/cn&gt;&lt;/apply&gt;</string>
+		<key>schema</key>
+		<array>
+			<true/>
+			<true/>
+		</array>
+	</dict>
+	<dict>
+		<key>body</key>
+		<string>&lt;bind&gt;&lt;csymbol cd='fns1'&gt;lambda&lt;/csymbol&gt;&lt;bvar&gt;&lt;ci&gt;x&lt;/ci&gt;&lt;/bvar&gt;&lt;ci&gt;x&lt;/ci&gt;&lt;/bind&gt;</string>
+		<key>schema</key>
+		<array>
+			<true/>
+			<true/>
+		</array>
+	</dict>
+	<dict>
+		<key>body</key>
+		<string>&lt;cn type='rational'&gt;22&lt;sep/&gt;7&lt;/cn&gt;</string>
+		<key>schema</key>
+		<array>
+			<true/>
+			<false/>
+		</array>
+	</dict>
+	<dict>
+		<key>body</key>
+		<string>&lt;apply&gt;&lt;plus/&gt;&lt;cn type='integer'&gt;2&lt;/cn&gt;&lt;/apply&gt;</string>
+		<key>schema</key>
+		<array>
+			<true/>
+			<false/>
+		</array>
+	</dict>
+	<dict>
+		<key>body</key>
+		<string>&lt;mfrac&gt;&lt;mi&gt;x&lt;/mi&gt;&lt;mn&gt;2&lt;/mn&gt;&lt;/mfrac&gt;</string>
+		<key>schema</key>
+		<array>
+			<true/>
+			<false/>
+		</array>
+	</dict>
+	<dict>
+		<key>body</key>
+		<string>&lt;mrow&gt;&lt;mi&gt;x&lt;/mi&gt;&lt;apply&gt;&lt;plus/&gt;&lt;ci&gt;y&lt;/ci&gt;&lt;cn&gt;1&lt;/cn&gt;&lt;/apply&gt;&lt;/mrow&gt;</string>
+		<key>schema</key>
+		<array>
+			<true/>
+			<false/>
+		</array>
+	</dict>
+	<dict>
+		<key>body</key>
+		<string>&lt;apply&gt;&lt;bvar&gt;&lt;ci&gt;x&lt;/ci&gt;&lt;/bvar&gt;&lt;ci&gt;x&lt;/ci&gt;&lt;/apply&gt;</string>
+		<key>schema</key>
+		<array>
+			<false/>
+			<false/>
+		</array>
+	</dict>
+	<dict>
+		<key>body</key>
+		<string>&lt;mfrac&gt;&lt;mi&gt;x&lt;/mi&gt;&lt;/mfrac&gt;</string>
+		<key>schema</key>
+		<array>
+			<false/>
+			<false/>
+		</array>
+	</dict>
+	<dict>
+		<key>body</key>
+		<string>&lt;cn type='integer'&gt;1.2&lt;/cn&gt;</string>
+		<key>schema</key>
+		<array>
+			<true/>
+			<true/>
+		</array>
+		<key>parser</key>
+		<array>
+			<false/>
+			<false/>
+		</array>
+	</dict>
+	<dict>
+		<key>body</key>
+		<string>&lt;cn type='integer' base='2'&gt;102&lt;/cn&gt;</string>
+		<key>schema</key>
+		<array>
+			<true/>
+			<false/>
+		</array>
+		<key>parser</key>
+		<array>
+			<false/>
+			<false/>
+		</array>
+	</dict>
+	<dict>
+		<key>body</key>
+		<string>&lt;cn type='rational'&gt;22&lt;/cn&gt;</string>
+		<key>schema</key>
+		<array>
+			<true/>
+			<false/>
+		</array>
+		<key>parser</key>
+		<array>
+			<false/>
+			<false/>
+		</array>
+	</dict>
+	<dict>
+		<key>body</key>
+		<string>&lt;mi mathvariant='unknown'&gt;x&lt;/mi&gt;</string>
+		<key>schema</key>
+		<array>
+			<false/>
+			<false/>
+		</array>
+		<key>parser</key>
+		<array>
+			<true/>
+			<false/>
+		</array>
+	</dict>
+</array>
+</plist>

@@ -1,5 +1,5 @@
 /*
- * Generated from W3C htmlmathml-f.ent. See Tests/Resources/MathML3/SOURCES.md.
+ * Generated internal-subset declarations from W3C htmlmathml-f.ent. See Tests/Resources/MathML3/SOURCES.md.
  *
  * -
  * Copyright 1998 - 2011 W3C.
@@ -16,2123 +16,2123 @@
  * You are granted a license to use, reproduce and create derivative
  * works of this document.
  */
-	{"AElig", "\u00C6"},
-	{"AMP", "&#38;"},
-	{"Aacute", "\u00C1"},
-	{"Abreve", "\u0102"},
-	{"Acirc", "\u00C2"},
-	{"Acy", "\u0410"},
-	{"Afr", "\U0001D504"},
-	{"Agrave", "\u00C0"},
-	{"Alpha", "\u0391"},
-	{"Amacr", "\u0100"},
-	{"And", "\u2A53"},
-	{"Aogon", "\u0104"},
-	{"Aopf", "\U0001D538"},
-	{"ApplyFunction", "\u2061"},
-	{"Aring", "\u00C5"},
-	{"Ascr", "\U0001D49C"},
-	{"Assign", "\u2254"},
-	{"Atilde", "\u00C3"},
-	{"Auml", "\u00C4"},
-	{"Backslash", "\u2216"},
-	{"Barv", "\u2AE7"},
-	{"Barwed", "\u2306"},
-	{"Bcy", "\u0411"},
-	{"Because", "\u2235"},
-	{"Bernoullis", "\u212C"},
-	{"Beta", "\u0392"},
-	{"Bfr", "\U0001D505"},
-	{"Bopf", "\U0001D539"},
-	{"Breve", "\u02D8"},
-	{"Bscr", "\u212C"},
-	{"Bumpeq", "\u224E"},
-	{"CHcy", "\u0427"},
-	{"COPY", "\u00A9"},
-	{"Cacute", "\u0106"},
-	{"Cap", "\u22D2"},
-	{"CapitalDifferentialD", "\u2145"},
-	{"Cayleys", "\u212D"},
-	{"Ccaron", "\u010C"},
-	{"Ccedil", "\u00C7"},
-	{"Ccirc", "\u0108"},
-	{"Cconint", "\u2230"},
-	{"Cdot", "\u010A"},
-	{"Cedilla", "\u00B8"},
-	{"CenterDot", "\u00B7"},
-	{"Cfr", "\u212D"},
-	{"Chi", "\u03A7"},
-	{"CircleDot", "\u2299"},
-	{"CircleMinus", "\u2296"},
-	{"CirclePlus", "\u2295"},
-	{"CircleTimes", "\u2297"},
-	{"ClockwiseContourIntegral", "\u2232"},
-	{"CloseCurlyDoubleQuote", "\u201D"},
-	{"CloseCurlyQuote", "\u2019"},
-	{"Colon", "\u2237"},
-	{"Colone", "\u2A74"},
-	{"Congruent", "\u2261"},
-	{"Conint", "\u222F"},
-	{"ContourIntegral", "\u222E"},
-	{"Copf", "\u2102"},
-	{"Coproduct", "\u2210"},
-	{"CounterClockwiseContourIntegral", "\u2233"},
-	{"Cross", "\u2A2F"},
-	{"Cscr", "\U0001D49E"},
-	{"Cup", "\u22D3"},
-	{"CupCap", "\u224D"},
-	{"DD", "\u2145"},
-	{"DDotrahd", "\u2911"},
-	{"DJcy", "\u0402"},
-	{"DScy", "\u0405"},
-	{"DZcy", "\u040F"},
-	{"Dagger", "\u2021"},
-	{"Darr", "\u21A1"},
-	{"Dashv", "\u2AE4"},
-	{"Dcaron", "\u010E"},
-	{"Dcy", "\u0414"},
-	{"Del", "\u2207"},
-	{"Delta", "\u0394"},
-	{"Dfr", "\U0001D507"},
-	{"DiacriticalAcute", "\u00B4"},
-	{"DiacriticalDot", "\u02D9"},
-	{"DiacriticalDoubleAcute", "\u02DD"},
-	{"DiacriticalGrave", "`"},
-	{"DiacriticalTilde", "\u02DC"},
-	{"Diamond", "\u22C4"},
-	{"DifferentialD", "\u2146"},
-	{"Dopf", "\U0001D53B"},
-	{"Dot", "\u00A8"},
-	{"DotDot", " \u20DC"},
-	{"DotEqual", "\u2250"},
-	{"DoubleContourIntegral", "\u222F"},
-	{"DoubleDot", "\u00A8"},
-	{"DoubleDownArrow", "\u21D3"},
-	{"DoubleLeftArrow", "\u21D0"},
-	{"DoubleLeftRightArrow", "\u21D4"},
-	{"DoubleLeftTee", "\u2AE4"},
-	{"DoubleLongLeftArrow", "\u27F8"},
-	{"DoubleLongLeftRightArrow", "\u27FA"},
-	{"DoubleLongRightArrow", "\u27F9"},
-	{"DoubleRightArrow", "\u21D2"},
-	{"DoubleRightTee", "\u22A8"},
-	{"DoubleUpArrow", "\u21D1"},
-	{"DoubleUpDownArrow", "\u21D5"},
-	{"DoubleVerticalBar", "\u2225"},
-	{"DownArrow", "\u2193"},
-	{"DownArrowBar", "\u2913"},
-	{"DownArrowUpArrow", "\u21F5"},
-	{"DownBreve", " \u0311"},
-	{"DownLeftRightVector", "\u2950"},
-	{"DownLeftTeeVector", "\u295E"},
-	{"DownLeftVector", "\u21BD"},
-	{"DownLeftVectorBar", "\u2956"},
-	{"DownRightTeeVector", "\u295F"},
-	{"DownRightVector", "\u21C1"},
-	{"DownRightVectorBar", "\u2957"},
-	{"DownTee", "\u22A4"},
-	{"DownTeeArrow", "\u21A7"},
-	{"Downarrow", "\u21D3"},
-	{"Dscr", "\U0001D49F"},
-	{"Dstrok", "\u0110"},
-	{"ENG", "\u014A"},
-	{"ETH", "\u00D0"},
-	{"Eacute", "\u00C9"},
-	{"Ecaron", "\u011A"},
-	{"Ecirc", "\u00CA"},
-	{"Ecy", "\u042D"},
-	{"Edot", "\u0116"},
-	{"Efr", "\U0001D508"},
-	{"Egrave", "\u00C8"},
-	{"Element", "\u2208"},
-	{"Emacr", "\u0112"},
-	{"EmptySmallSquare", "\u25FB"},
-	{"EmptyVerySmallSquare", "\u25AB"},
-	{"Eogon", "\u0118"},
-	{"Eopf", "\U0001D53C"},
-	{"Epsilon", "\u0395"},
-	{"Equal", "\u2A75"},
-	{"EqualTilde", "\u2242"},
-	{"Equilibrium", "\u21CC"},
-	{"Escr", "\u2130"},
-	{"Esim", "\u2A73"},
-	{"Eta", "\u0397"},
-	{"Euml", "\u00CB"},
-	{"Exists", "\u2203"},
-	{"ExponentialE", "\u2147"},
-	{"Fcy", "\u0424"},
-	{"Ffr", "\U0001D509"},
-	{"FilledSmallSquare", "\u25FC"},
-	{"FilledVerySmallSquare", "\u25AA"},
-	{"Fopf", "\U0001D53D"},
-	{"ForAll", "\u2200"},
-	{"Fouriertrf", "\u2131"},
-	{"Fscr", "\u2131"},
-	{"GJcy", "\u0403"},
-	{"GT", ">"},
-	{"Gamma", "\u0393"},
-	{"Gammad", "\u03DC"},
-	{"Gbreve", "\u011E"},
-	{"Gcedil", "\u0122"},
-	{"Gcirc", "\u011C"},
-	{"Gcy", "\u0413"},
-	{"Gdot", "\u0120"},
-	{"Gfr", "\U0001D50A"},
-	{"Gg", "\u22D9"},
-	{"Gopf", "\U0001D53E"},
-	{"GreaterEqual", "\u2265"},
-	{"GreaterEqualLess", "\u22DB"},
-	{"GreaterFullEqual", "\u2267"},
-	{"GreaterGreater", "\u2AA2"},
-	{"GreaterLess", "\u2277"},
-	{"GreaterSlantEqual", "\u2A7E"},
-	{"GreaterTilde", "\u2273"},
-	{"Gscr", "\U0001D4A2"},
-	{"Gt", "\u226B"},
-	{"HARDcy", "\u042A"},
-	{"Hacek", "\u02C7"},
-	{"Hat", "^"},
-	{"Hcirc", "\u0124"},
-	{"Hfr", "\u210C"},
-	{"HilbertSpace", "\u210B"},
-	{"Hopf", "\u210D"},
-	{"HorizontalLine", "\u2500"},
-	{"Hscr", "\u210B"},
-	{"Hstrok", "\u0126"},
-	{"HumpDownHump", "\u224E"},
-	{"HumpEqual", "\u224F"},
-	{"IEcy", "\u0415"},
-	{"IJlig", "\u0132"},
-	{"IOcy", "\u0401"},
-	{"Iacute", "\u00CD"},
-	{"Icirc", "\u00CE"},
-	{"Icy", "\u0418"},
-	{"Idot", "\u0130"},
-	{"Ifr", "\u2111"},
-	{"Igrave", "\u00CC"},
-	{"Im", "\u2111"},
-	{"Imacr", "\u012A"},
-	{"ImaginaryI", "\u2148"},
-	{"Implies", "\u21D2"},
-	{"Int", "\u222C"},
-	{"Integral", "\u222B"},
-	{"Intersection", "\u22C2"},
-	{"InvisibleComma", "\u2063"},
-	{"InvisibleTimes", "\u2062"},
-	{"Iogon", "\u012E"},
-	{"Iopf", "\U0001D540"},
-	{"Iota", "\u0399"},
-	{"Iscr", "\u2110"},
-	{"Itilde", "\u0128"},
-	{"Iukcy", "\u0406"},
-	{"Iuml", "\u00CF"},
-	{"Jcirc", "\u0134"},
-	{"Jcy", "\u0419"},
-	{"Jfr", "\U0001D50D"},
-	{"Jopf", "\U0001D541"},
-	{"Jscr", "\U0001D4A5"},
-	{"Jsercy", "\u0408"},
-	{"Jukcy", "\u0404"},
-	{"KHcy", "\u0425"},
-	{"KJcy", "\u040C"},
-	{"Kappa", "\u039A"},
-	{"Kcedil", "\u0136"},
-	{"Kcy", "\u041A"},
-	{"Kfr", "\U0001D50E"},
-	{"Kopf", "\U0001D542"},
-	{"Kscr", "\U0001D4A6"},
-	{"LJcy", "\u0409"},
-	{"LT", "&#60;"},
-	{"Lacute", "\u0139"},
-	{"Lambda", "\u039B"},
-	{"Lang", "\u27EA"},
-	{"Laplacetrf", "\u2112"},
-	{"Larr", "\u219E"},
-	{"Lcaron", "\u013D"},
-	{"Lcedil", "\u013B"},
-	{"Lcy", "\u041B"},
-	{"LeftAngleBracket", "\u27E8"},
-	{"LeftArrow", "\u2190"},
-	{"LeftArrowBar", "\u21E4"},
-	{"LeftArrowRightArrow", "\u21C6"},
-	{"LeftCeiling", "\u2308"},
-	{"LeftDoubleBracket", "\u27E6"},
-	{"LeftDownTeeVector", "\u2961"},
-	{"LeftDownVector", "\u21C3"},
-	{"LeftDownVectorBar", "\u2959"},
-	{"LeftFloor", "\u230A"},
-	{"LeftRightArrow", "\u2194"},
-	{"LeftRightVector", "\u294E"},
-	{"LeftTee", "\u22A3"},
-	{"LeftTeeArrow", "\u21A4"},
-	{"LeftTeeVector", "\u295A"},
-	{"LeftTriangle", "\u22B2"},
-	{"LeftTriangleBar", "\u29CF"},
-	{"LeftTriangleEqual", "\u22B4"},
-	{"LeftUpDownVector", "\u2951"},
-	{"LeftUpTeeVector", "\u2960"},
-	{"LeftUpVector", "\u21BF"},
-	{"LeftUpVectorBar", "\u2958"},
-	{"LeftVector", "\u21BC"},
-	{"LeftVectorBar", "\u2952"},
-	{"Leftarrow", "\u21D0"},
-	{"Leftrightarrow", "\u21D4"},
-	{"LessEqualGreater", "\u22DA"},
-	{"LessFullEqual", "\u2266"},
-	{"LessGreater", "\u2276"},
-	{"LessLess", "\u2AA1"},
-	{"LessSlantEqual", "\u2A7D"},
-	{"LessTilde", "\u2272"},
-	{"Lfr", "\U0001D50F"},
-	{"Ll", "\u22D8"},
-	{"Lleftarrow", "\u21DA"},
-	{"Lmidot", "\u013F"},
-	{"LongLeftArrow", "\u27F5"},
-	{"LongLeftRightArrow", "\u27F7"},
-	{"LongRightArrow", "\u27F6"},
-	{"Longleftarrow", "\u27F8"},
-	{"Longleftrightarrow", "\u27FA"},
-	{"Longrightarrow", "\u27F9"},
-	{"Lopf", "\U0001D543"},
-	{"LowerLeftArrow", "\u2199"},
-	{"LowerRightArrow", "\u2198"},
-	{"Lscr", "\u2112"},
-	{"Lsh", "\u21B0"},
-	{"Lstrok", "\u0141"},
-	{"Lt", "\u226A"},
-	{"Map", "\u2905"},
-	{"Mcy", "\u041C"},
-	{"MediumSpace", "\u205F"},
-	{"Mellintrf", "\u2133"},
-	{"Mfr", "\U0001D510"},
-	{"MinusPlus", "\u2213"},
-	{"Mopf", "\U0001D544"},
-	{"Mscr", "\u2133"},
-	{"Mu", "\u039C"},
-	{"NJcy", "\u040A"},
-	{"Nacute", "\u0143"},
-	{"Ncaron", "\u0147"},
-	{"Ncedil", "\u0145"},
-	{"Ncy", "\u041D"},
-	{"NegativeMediumSpace", "\u200B"},
-	{"NegativeThickSpace", "\u200B"},
-	{"NegativeThinSpace", "\u200B"},
-	{"NegativeVeryThinSpace", "\u200B"},
-	{"NestedGreaterGreater", "\u226B"},
-	{"NestedLessLess", "\u226A"},
-	{"NewLine", "\n"},
-	{"Nfr", "\U0001D511"},
-	{"NoBreak", "\u2060"},
-	{"NonBreakingSpace", "\u00A0"},
-	{"Nopf", "\u2115"},
-	{"Not", "\u2AEC"},
-	{"NotCongruent", "\u2262"},
-	{"NotCupCap", "\u226D"},
-	{"NotDoubleVerticalBar", "\u2226"},
-	{"NotElement", "\u2209"},
-	{"NotEqual", "\u2260"},
-	{"NotEqualTilde", "\u2242\u0338"},
-	{"NotExists", "\u2204"},
-	{"NotGreater", "\u226F"},
-	{"NotGreaterEqual", "\u2271"},
-	{"NotGreaterFullEqual", "\u2267\u0338"},
-	{"NotGreaterGreater", "\u226B\u0338"},
-	{"NotGreaterLess", "\u2279"},
-	{"NotGreaterSlantEqual", "\u2A7E\u0338"},
-	{"NotGreaterTilde", "\u2275"},
-	{"NotHumpDownHump", "\u224E\u0338"},
-	{"NotHumpEqual", "\u224F\u0338"},
-	{"NotLeftTriangle", "\u22EA"},
-	{"NotLeftTriangleBar", "\u29CF\u0338"},
-	{"NotLeftTriangleEqual", "\u22EC"},
-	{"NotLess", "\u226E"},
-	{"NotLessEqual", "\u2270"},
-	{"NotLessGreater", "\u2278"},
-	{"NotLessLess", "\u226A\u0338"},
-	{"NotLessSlantEqual", "\u2A7D\u0338"},
-	{"NotLessTilde", "\u2274"},
-	{"NotNestedGreaterGreater", "\u2AA2\u0338"},
-	{"NotNestedLessLess", "\u2AA1\u0338"},
-	{"NotPrecedes", "\u2280"},
-	{"NotPrecedesEqual", "\u2AAF\u0338"},
-	{"NotPrecedesSlantEqual", "\u22E0"},
-	{"NotReverseElement", "\u220C"},
-	{"NotRightTriangle", "\u22EB"},
-	{"NotRightTriangleBar", "\u29D0\u0338"},
-	{"NotRightTriangleEqual", "\u22ED"},
-	{"NotSquareSubset", "\u228F\u0338"},
-	{"NotSquareSubsetEqual", "\u22E2"},
-	{"NotSquareSuperset", "\u2290\u0338"},
-	{"NotSquareSupersetEqual", "\u22E3"},
-	{"NotSubset", "\u2282\u20D2"},
-	{"NotSubsetEqual", "\u2288"},
-	{"NotSucceeds", "\u2281"},
-	{"NotSucceedsEqual", "\u2AB0\u0338"},
-	{"NotSucceedsSlantEqual", "\u22E1"},
-	{"NotSucceedsTilde", "\u227F\u0338"},
-	{"NotSuperset", "\u2283\u20D2"},
-	{"NotSupersetEqual", "\u2289"},
-	{"NotTilde", "\u2241"},
-	{"NotTildeEqual", "\u2244"},
-	{"NotTildeFullEqual", "\u2247"},
-	{"NotTildeTilde", "\u2249"},
-	{"NotVerticalBar", "\u2224"},
-	{"Nscr", "\U0001D4A9"},
-	{"Ntilde", "\u00D1"},
-	{"Nu", "\u039D"},
-	{"OElig", "\u0152"},
-	{"Oacute", "\u00D3"},
-	{"Ocirc", "\u00D4"},
-	{"Ocy", "\u041E"},
-	{"Odblac", "\u0150"},
-	{"Ofr", "\U0001D512"},
-	{"Ograve", "\u00D2"},
-	{"Omacr", "\u014C"},
-	{"Omega", "\u03A9"},
-	{"Omicron", "\u039F"},
-	{"Oopf", "\U0001D546"},
-	{"OpenCurlyDoubleQuote", "\u201C"},
-	{"OpenCurlyQuote", "\u2018"},
-	{"Or", "\u2A54"},
-	{"Oscr", "\U0001D4AA"},
-	{"Oslash", "\u00D8"},
-	{"Otilde", "\u00D5"},
-	{"Otimes", "\u2A37"},
-	{"Ouml", "\u00D6"},
-	{"OverBar", "\u203E"},
-	{"OverBrace", "\u23DE"},
-	{"OverBracket", "\u23B4"},
-	{"OverParenthesis", "\u23DC"},
-	{"PartialD", "\u2202"},
-	{"Pcy", "\u041F"},
-	{"Pfr", "\U0001D513"},
-	{"Phi", "\u03A6"},
-	{"Pi", "\u03A0"},
-	{"PlusMinus", "\u00B1"},
-	{"Poincareplane", "\u210C"},
-	{"Popf", "\u2119"},
-	{"Pr", "\u2ABB"},
-	{"Precedes", "\u227A"},
-	{"PrecedesEqual", "\u2AAF"},
-	{"PrecedesSlantEqual", "\u227C"},
-	{"PrecedesTilde", "\u227E"},
-	{"Prime", "\u2033"},
-	{"Product", "\u220F"},
-	{"Proportion", "\u2237"},
-	{"Proportional", "\u221D"},
-	{"Pscr", "\U0001D4AB"},
-	{"Psi", "\u03A8"},
-	{"QUOT", "\""},
-	{"Qfr", "\U0001D514"},
-	{"Qopf", "\u211A"},
-	{"Qscr", "\U0001D4AC"},
-	{"RBarr", "\u2910"},
-	{"REG", "\u00AE"},
-	{"Racute", "\u0154"},
-	{"Rang", "\u27EB"},
-	{"Rarr", "\u21A0"},
-	{"Rarrtl", "\u2916"},
-	{"Rcaron", "\u0158"},
-	{"Rcedil", "\u0156"},
-	{"Rcy", "\u0420"},
-	{"Re", "\u211C"},
-	{"ReverseElement", "\u220B"},
-	{"ReverseEquilibrium", "\u21CB"},
-	{"ReverseUpEquilibrium", "\u296F"},
-	{"Rfr", "\u211C"},
-	{"Rho", "\u03A1"},
-	{"RightAngleBracket", "\u27E9"},
-	{"RightArrow", "\u2192"},
-	{"RightArrowBar", "\u21E5"},
-	{"RightArrowLeftArrow", "\u21C4"},
-	{"RightCeiling", "\u2309"},
-	{"RightDoubleBracket", "\u27E7"},
-	{"RightDownTeeVector", "\u295D"},
-	{"RightDownVector", "\u21C2"},
-	{"RightDownVectorBar", "\u2955"},
-	{"RightFloor", "\u230B"},
-	{"RightTee", "\u22A2"},
-	{"RightTeeArrow", "\u21A6"},
-	{"RightTeeVector", "\u295B"},
-	{"RightTriangle", "\u22B3"},
-	{"RightTriangleBar", "\u29D0"},
-	{"RightTriangleEqual", "\u22B5"},
-	{"RightUpDownVector", "\u294F"},
-	{"RightUpTeeVector", "\u295C"},
-	{"RightUpVector", "\u21BE"},
-	{"RightUpVectorBar", "\u2954"},
-	{"RightVector", "\u21C0"},
-	{"RightVectorBar", "\u2953"},
-	{"Rightarrow", "\u21D2"},
-	{"Ropf", "\u211D"},
-	{"RoundImplies", "\u2970"},
-	{"Rrightarrow", "\u21DB"},
-	{"Rscr", "\u211B"},
-	{"Rsh", "\u21B1"},
-	{"RuleDelayed", "\u29F4"},
-	{"SHCHcy", "\u0429"},
-	{"SHcy", "\u0428"},
-	{"SOFTcy", "\u042C"},
-	{"Sacute", "\u015A"},
-	{"Sc", "\u2ABC"},
-	{"Scaron", "\u0160"},
-	{"Scedil", "\u015E"},
-	{"Scirc", "\u015C"},
-	{"Scy", "\u0421"},
-	{"Sfr", "\U0001D516"},
-	{"ShortDownArrow", "\u2193"},
-	{"ShortLeftArrow", "\u2190"},
-	{"ShortRightArrow", "\u2192"},
-	{"ShortUpArrow", "\u2191"},
-	{"Sigma", "\u03A3"},
-	{"SmallCircle", "\u2218"},
-	{"Sopf", "\U0001D54A"},
-	{"Sqrt", "\u221A"},
-	{"Square", "\u25A1"},
-	{"SquareIntersection", "\u2293"},
-	{"SquareSubset", "\u228F"},
-	{"SquareSubsetEqual", "\u2291"},
-	{"SquareSuperset", "\u2290"},
-	{"SquareSupersetEqual", "\u2292"},
-	{"SquareUnion", "\u2294"},
-	{"Sscr", "\U0001D4AE"},
-	{"Star", "\u22C6"},
-	{"Sub", "\u22D0"},
-	{"Subset", "\u22D0"},
-	{"SubsetEqual", "\u2286"},
-	{"Succeeds", "\u227B"},
-	{"SucceedsEqual", "\u2AB0"},
-	{"SucceedsSlantEqual", "\u227D"},
-	{"SucceedsTilde", "\u227F"},
-	{"SuchThat", "\u220B"},
-	{"Sum", "\u2211"},
-	{"Sup", "\u22D1"},
-	{"Superset", "\u2283"},
-	{"SupersetEqual", "\u2287"},
-	{"Supset", "\u22D1"},
-	{"THORN", "\u00DE"},
-	{"TRADE", "\u2122"},
-	{"TSHcy", "\u040B"},
-	{"TScy", "\u0426"},
-	{"Tab", "\t"},
-	{"Tau", "\u03A4"},
-	{"Tcaron", "\u0164"},
-	{"Tcedil", "\u0162"},
-	{"Tcy", "\u0422"},
-	{"Tfr", "\U0001D517"},
-	{"Therefore", "\u2234"},
-	{"Theta", "\u0398"},
-	{"ThickSpace", "\u205F\u200A"},
-	{"ThinSpace", "\u2009"},
-	{"Tilde", "\u223C"},
-	{"TildeEqual", "\u2243"},
-	{"TildeFullEqual", "\u2245"},
-	{"TildeTilde", "\u2248"},
-	{"Topf", "\U0001D54B"},
-	{"TripleDot", " \u20DB"},
-	{"Tscr", "\U0001D4AF"},
-	{"Tstrok", "\u0166"},
-	{"Uacute", "\u00DA"},
-	{"Uarr", "\u219F"},
-	{"Uarrocir", "\u2949"},
-	{"Ubrcy", "\u040E"},
-	{"Ubreve", "\u016C"},
-	{"Ucirc", "\u00DB"},
-	{"Ucy", "\u0423"},
-	{"Udblac", "\u0170"},
-	{"Ufr", "\U0001D518"},
-	{"Ugrave", "\u00D9"},
-	{"Umacr", "\u016A"},
-	{"UnderBar", "_"},
-	{"UnderBrace", "\u23DF"},
-	{"UnderBracket", "\u23B5"},
-	{"UnderParenthesis", "\u23DD"},
-	{"Union", "\u22C3"},
-	{"UnionPlus", "\u228E"},
-	{"Uogon", "\u0172"},
-	{"Uopf", "\U0001D54C"},
-	{"UpArrow", "\u2191"},
-	{"UpArrowBar", "\u2912"},
-	{"UpArrowDownArrow", "\u21C5"},
-	{"UpDownArrow", "\u2195"},
-	{"UpEquilibrium", "\u296E"},
-	{"UpTee", "\u22A5"},
-	{"UpTeeArrow", "\u21A5"},
-	{"Uparrow", "\u21D1"},
-	{"Updownarrow", "\u21D5"},
-	{"UpperLeftArrow", "\u2196"},
-	{"UpperRightArrow", "\u2197"},
-	{"Upsi", "\u03D2"},
-	{"Upsilon", "\u03A5"},
-	{"Uring", "\u016E"},
-	{"Uscr", "\U0001D4B0"},
-	{"Utilde", "\u0168"},
-	{"Uuml", "\u00DC"},
-	{"VDash", "\u22AB"},
-	{"Vbar", "\u2AEB"},
-	{"Vcy", "\u0412"},
-	{"Vdash", "\u22A9"},
-	{"Vdashl", "\u2AE6"},
-	{"Vee", "\u22C1"},
-	{"Verbar", "\u2016"},
-	{"Vert", "\u2016"},
-	{"VerticalBar", "\u2223"},
-	{"VerticalLine", "|"},
-	{"VerticalSeparator", "\u2758"},
-	{"VerticalTilde", "\u2240"},
-	{"VeryThinSpace", "\u200A"},
-	{"Vfr", "\U0001D519"},
-	{"Vopf", "\U0001D54D"},
-	{"Vscr", "\U0001D4B1"},
-	{"Vvdash", "\u22AA"},
-	{"Wcirc", "\u0174"},
-	{"Wedge", "\u22C0"},
-	{"Wfr", "\U0001D51A"},
-	{"Wopf", "\U0001D54E"},
-	{"Wscr", "\U0001D4B2"},
-	{"Xfr", "\U0001D51B"},
-	{"Xi", "\u039E"},
-	{"Xopf", "\U0001D54F"},
-	{"Xscr", "\U0001D4B3"},
-	{"YAcy", "\u042F"},
-	{"YIcy", "\u0407"},
-	{"YUcy", "\u042E"},
-	{"Yacute", "\u00DD"},
-	{"Ycirc", "\u0176"},
-	{"Ycy", "\u042B"},
-	{"Yfr", "\U0001D51C"},
-	{"Yopf", "\U0001D550"},
-	{"Yscr", "\U0001D4B4"},
-	{"Yuml", "\u0178"},
-	{"ZHcy", "\u0416"},
-	{"Zacute", "\u0179"},
-	{"Zcaron", "\u017D"},
-	{"Zcy", "\u0417"},
-	{"Zdot", "\u017B"},
-	{"ZeroWidthSpace", "\u200B"},
-	{"Zeta", "\u0396"},
-	{"Zfr", "\u2128"},
-	{"Zopf", "\u2124"},
-	{"Zscr", "\U0001D4B5"},
-	{"aacute", "\u00E1"},
-	{"abreve", "\u0103"},
-	{"ac", "\u223E"},
-	{"acE", "\u223E\u0333"},
-	{"acd", "\u223F"},
-	{"acirc", "\u00E2"},
-	{"acute", "\u00B4"},
-	{"acy", "\u0430"},
-	{"aelig", "\u00E6"},
-	{"af", "\u2061"},
-	{"afr", "\U0001D51E"},
-	{"agrave", "\u00E0"},
-	{"alefsym", "\u2135"},
-	{"aleph", "\u2135"},
-	{"alpha", "\u03B1"},
-	{"amacr", "\u0101"},
-	{"amalg", "\u2A3F"},
-	{"and", "\u2227"},
-	{"andand", "\u2A55"},
-	{"andd", "\u2A5C"},
-	{"andslope", "\u2A58"},
-	{"andv", "\u2A5A"},
-	{"ang", "\u2220"},
-	{"ange", "\u29A4"},
-	{"angle", "\u2220"},
-	{"angmsd", "\u2221"},
-	{"angmsdaa", "\u29A8"},
-	{"angmsdab", "\u29A9"},
-	{"angmsdac", "\u29AA"},
-	{"angmsdad", "\u29AB"},
-	{"angmsdae", "\u29AC"},
-	{"angmsdaf", "\u29AD"},
-	{"angmsdag", "\u29AE"},
-	{"angmsdah", "\u29AF"},
-	{"angrt", "\u221F"},
-	{"angrtvb", "\u22BE"},
-	{"angrtvbd", "\u299D"},
-	{"angsph", "\u2222"},
-	{"angst", "\u00C5"},
-	{"angzarr", "\u237C"},
-	{"aogon", "\u0105"},
-	{"aopf", "\U0001D552"},
-	{"ap", "\u2248"},
-	{"apE", "\u2A70"},
-	{"apacir", "\u2A6F"},
-	{"ape", "\u224A"},
-	{"apid", "\u224B"},
-	{"approx", "\u2248"},
-	{"approxeq", "\u224A"},
-	{"aring", "\u00E5"},
-	{"ascr", "\U0001D4B6"},
-	{"ast", "*"},
-	{"asymp", "\u2248"},
-	{"asympeq", "\u224D"},
-	{"atilde", "\u00E3"},
-	{"auml", "\u00E4"},
-	{"awconint", "\u2233"},
-	{"awint", "\u2A11"},
-	{"bNot", "\u2AED"},
-	{"backcong", "\u224C"},
-	{"backepsilon", "\u03F6"},
-	{"backprime", "\u2035"},
-	{"backsim", "\u223D"},
-	{"backsimeq", "\u22CD"},
-	{"barvee", "\u22BD"},
-	{"barwed", "\u2305"},
-	{"barwedge", "\u2305"},
-	{"bbrk", "\u23B5"},
-	{"bbrktbrk", "\u23B6"},
-	{"bcong", "\u224C"},
-	{"bcy", "\u0431"},
-	{"bdquo", "\u201E"},
-	{"becaus", "\u2235"},
-	{"because", "\u2235"},
-	{"bemptyv", "\u29B0"},
-	{"bepsi", "\u03F6"},
-	{"bernou", "\u212C"},
-	{"beta", "\u03B2"},
-	{"beth", "\u2136"},
-	{"between", "\u226C"},
-	{"bfr", "\U0001D51F"},
-	{"bigcap", "\u22C2"},
-	{"bigcirc", "\u25EF"},
-	{"bigcup", "\u22C3"},
-	{"bigodot", "\u2A00"},
-	{"bigoplus", "\u2A01"},
-	{"bigotimes", "\u2A02"},
-	{"bigsqcup", "\u2A06"},
-	{"bigstar", "\u2605"},
-	{"bigtriangledown", "\u25BD"},
-	{"bigtriangleup", "\u25B3"},
-	{"biguplus", "\u2A04"},
-	{"bigvee", "\u22C1"},
-	{"bigwedge", "\u22C0"},
-	{"bkarow", "\u290D"},
-	{"blacklozenge", "\u29EB"},
-	{"blacksquare", "\u25AA"},
-	{"blacktriangle", "\u25B4"},
-	{"blacktriangledown", "\u25BE"},
-	{"blacktriangleleft", "\u25C2"},
-	{"blacktriangleright", "\u25B8"},
-	{"blank", "\u2423"},
-	{"blk12", "\u2592"},
-	{"blk14", "\u2591"},
-	{"blk34", "\u2593"},
-	{"block", "\u2588"},
-	{"bne", "=\u20E5"},
-	{"bnequiv", "\u2261\u20E5"},
-	{"bnot", "\u2310"},
-	{"bopf", "\U0001D553"},
-	{"bot", "\u22A5"},
-	{"bottom", "\u22A5"},
-	{"bowtie", "\u22C8"},
-	{"boxDL", "\u2557"},
-	{"boxDR", "\u2554"},
-	{"boxDl", "\u2556"},
-	{"boxDr", "\u2553"},
-	{"boxH", "\u2550"},
-	{"boxHD", "\u2566"},
-	{"boxHU", "\u2569"},
-	{"boxHd", "\u2564"},
-	{"boxHu", "\u2567"},
-	{"boxUL", "\u255D"},
-	{"boxUR", "\u255A"},
-	{"boxUl", "\u255C"},
-	{"boxUr", "\u2559"},
-	{"boxV", "\u2551"},
-	{"boxVH", "\u256C"},
-	{"boxVL", "\u2563"},
-	{"boxVR", "\u2560"},
-	{"boxVh", "\u256B"},
-	{"boxVl", "\u2562"},
-	{"boxVr", "\u255F"},
-	{"boxbox", "\u29C9"},
-	{"boxdL", "\u2555"},
-	{"boxdR", "\u2552"},
-	{"boxdl", "\u2510"},
-	{"boxdr", "\u250C"},
-	{"boxh", "\u2500"},
-	{"boxhD", "\u2565"},
-	{"boxhU", "\u2568"},
-	{"boxhd", "\u252C"},
-	{"boxhu", "\u2534"},
-	{"boxminus", "\u229F"},
-	{"boxplus", "\u229E"},
-	{"boxtimes", "\u22A0"},
-	{"boxuL", "\u255B"},
-	{"boxuR", "\u2558"},
-	{"boxul", "\u2518"},
-	{"boxur", "\u2514"},
-	{"boxv", "\u2502"},
-	{"boxvH", "\u256A"},
-	{"boxvL", "\u2561"},
-	{"boxvR", "\u255E"},
-	{"boxvh", "\u253C"},
-	{"boxvl", "\u2524"},
-	{"boxvr", "\u251C"},
-	{"bprime", "\u2035"},
-	{"breve", "\u02D8"},
-	{"brvbar", "\u00A6"},
-	{"bscr", "\U0001D4B7"},
-	{"bsemi", "\u204F"},
-	{"bsim", "\u223D"},
-	{"bsime", "\u22CD"},
-	{"bsol", "\\"},
-	{"bsolb", "\u29C5"},
-	{"bsolhsub", "\u27C8"},
-	{"bull", "\u2022"},
-	{"bullet", "\u2022"},
-	{"bump", "\u224E"},
-	{"bumpE", "\u2AAE"},
-	{"bumpe", "\u224F"},
-	{"bumpeq", "\u224F"},
-	{"cacute", "\u0107"},
-	{"cap", "\u2229"},
-	{"capand", "\u2A44"},
-	{"capbrcup", "\u2A49"},
-	{"capcap", "\u2A4B"},
-	{"capcup", "\u2A47"},
-	{"capdot", "\u2A40"},
-	{"caps", "\u2229\uFE00"},
-	{"caret", "\u2041"},
-	{"caron", "\u02C7"},
-	{"ccaps", "\u2A4D"},
-	{"ccaron", "\u010D"},
-	{"ccedil", "\u00E7"},
-	{"ccirc", "\u0109"},
-	{"ccups", "\u2A4C"},
-	{"ccupssm", "\u2A50"},
-	{"cdot", "\u010B"},
-	{"cedil", "\u00B8"},
-	{"cemptyv", "\u29B2"},
-	{"cent", "\u00A2"},
-	{"centerdot", "\u00B7"},
-	{"cfr", "\U0001D520"},
-	{"chcy", "\u0447"},
-	{"check", "\u2713"},
-	{"checkmark", "\u2713"},
-	{"chi", "\u03C7"},
-	{"cir", "\u25CB"},
-	{"cirE", "\u29C3"},
-	{"circ", "\u02C6"},
-	{"circeq", "\u2257"},
-	{"circlearrowleft", "\u21BA"},
-	{"circlearrowright", "\u21BB"},
-	{"circledR", "\u00AE"},
-	{"circledS", "\u24C8"},
-	{"circledast", "\u229B"},
-	{"circledcirc", "\u229A"},
-	{"circleddash", "\u229D"},
-	{"cire", "\u2257"},
-	{"cirfnint", "\u2A10"},
-	{"cirmid", "\u2AEF"},
-	{"cirscir", "\u29C2"},
-	{"clubs", "\u2663"},
-	{"clubsuit", "\u2663"},
-	{"colon", ":"},
-	{"colone", "\u2254"},
-	{"coloneq", "\u2254"},
-	{"comma", ","},
-	{"commat", "@"},
-	{"comp", "\u2201"},
-	{"compfn", "\u2218"},
-	{"complement", "\u2201"},
-	{"complexes", "\u2102"},
-	{"cong", "\u2245"},
-	{"congdot", "\u2A6D"},
-	{"conint", "\u222E"},
-	{"copf", "\U0001D554"},
-	{"coprod", "\u2210"},
-	{"copy", "\u00A9"},
-	{"copysr", "\u2117"},
-	{"crarr", "\u21B5"},
-	{"cross", "\u2717"},
-	{"cscr", "\U0001D4B8"},
-	{"csub", "\u2ACF"},
-	{"csube", "\u2AD1"},
-	{"csup", "\u2AD0"},
-	{"csupe", "\u2AD2"},
-	{"ctdot", "\u22EF"},
-	{"cudarrl", "\u2938"},
-	{"cudarrr", "\u2935"},
-	{"cuepr", "\u22DE"},
-	{"cuesc", "\u22DF"},
-	{"cularr", "\u21B6"},
-	{"cularrp", "\u293D"},
-	{"cup", "\u222A"},
-	{"cupbrcap", "\u2A48"},
-	{"cupcap", "\u2A46"},
-	{"cupcup", "\u2A4A"},
-	{"cupdot", "\u228D"},
-	{"cupor", "\u2A45"},
-	{"cups", "\u222A\uFE00"},
-	{"curarr", "\u21B7"},
-	{"curarrm", "\u293C"},
-	{"curlyeqprec", "\u22DE"},
-	{"curlyeqsucc", "\u22DF"},
-	{"curlyvee", "\u22CE"},
-	{"curlywedge", "\u22CF"},
-	{"curren", "\u00A4"},
-	{"curvearrowleft", "\u21B6"},
-	{"curvearrowright", "\u21B7"},
-	{"cuvee", "\u22CE"},
-	{"cuwed", "\u22CF"},
-	{"cwconint", "\u2232"},
-	{"cwint", "\u2231"},
-	{"cylcty", "\u232D"},
-	{"dArr", "\u21D3"},
-	{"dHar", "\u2965"},
-	{"dagger", "\u2020"},
-	{"daleth", "\u2138"},
-	{"darr", "\u2193"},
-	{"dash", "\u2010"},
-	{"dashv", "\u22A3"},
-	{"dbkarow", "\u290F"},
-	{"dblac", "\u02DD"},
-	{"dcaron", "\u010F"},
-	{"dcy", "\u0434"},
-	{"dd", "\u2146"},
-	{"ddagger", "\u2021"},
-	{"ddarr", "\u21CA"},
-	{"ddotseq", "\u2A77"},
-	{"deg", "\u00B0"},
-	{"delta", "\u03B4"},
-	{"demptyv", "\u29B1"},
-	{"dfisht", "\u297F"},
-	{"dfr", "\U0001D521"},
-	{"dharl", "\u21C3"},
-	{"dharr", "\u21C2"},
-	{"diam", "\u22C4"},
-	{"diamond", "\u22C4"},
-	{"diamondsuit", "\u2666"},
-	{"diams", "\u2666"},
-	{"die", "\u00A8"},
-	{"digamma", "\u03DD"},
-	{"disin", "\u22F2"},
-	{"div", "\u00F7"},
-	{"divide", "\u00F7"},
-	{"divideontimes", "\u22C7"},
-	{"divonx", "\u22C7"},
-	{"djcy", "\u0452"},
-	{"dlcorn", "\u231E"},
-	{"dlcrop", "\u230D"},
-	{"dollar", "$"},
-	{"dopf", "\U0001D555"},
-	{"dot", "\u02D9"},
-	{"doteq", "\u2250"},
-	{"doteqdot", "\u2251"},
-	{"dotminus", "\u2238"},
-	{"dotplus", "\u2214"},
-	{"dotsquare", "\u22A1"},
-	{"doublebarwedge", "\u2306"},
-	{"downarrow", "\u2193"},
-	{"downdownarrows", "\u21CA"},
-	{"downharpoonleft", "\u21C3"},
-	{"downharpoonright", "\u21C2"},
-	{"drbkarow", "\u2910"},
-	{"drcorn", "\u231F"},
-	{"drcrop", "\u230C"},
-	{"dscr", "\U0001D4B9"},
-	{"dscy", "\u0455"},
-	{"dsol", "\u29F6"},
-	{"dstrok", "\u0111"},
-	{"dtdot", "\u22F1"},
-	{"dtri", "\u25BF"},
-	{"dtrif", "\u25BE"},
-	{"duarr", "\u21F5"},
-	{"duhar", "\u296F"},
-	{"dwangle", "\u29A6"},
-	{"dzcy", "\u045F"},
-	{"dzigrarr", "\u27FF"},
-	{"eDDot", "\u2A77"},
-	{"eDot", "\u2251"},
-	{"eacute", "\u00E9"},
-	{"easter", "\u2A6E"},
-	{"ecaron", "\u011B"},
-	{"ecir", "\u2256"},
-	{"ecirc", "\u00EA"},
-	{"ecolon", "\u2255"},
-	{"ecy", "\u044D"},
-	{"edot", "\u0117"},
-	{"ee", "\u2147"},
-	{"efDot", "\u2252"},
-	{"efr", "\U0001D522"},
-	{"eg", "\u2A9A"},
-	{"egrave", "\u00E8"},
-	{"egs", "\u2A96"},
-	{"egsdot", "\u2A98"},
-	{"el", "\u2A99"},
-	{"elinters", "\u23E7"},
-	{"ell", "\u2113"},
-	{"els", "\u2A95"},
-	{"elsdot", "\u2A97"},
-	{"emacr", "\u0113"},
-	{"empty", "\u2205"},
-	{"emptyset", "\u2205"},
-	{"emptyv", "\u2205"},
-	{"emsp", "\u2003"},
-	{"emsp13", "\u2004"},
-	{"emsp14", "\u2005"},
-	{"eng", "\u014B"},
-	{"ensp", "\u2002"},
-	{"eogon", "\u0119"},
-	{"eopf", "\U0001D556"},
-	{"epar", "\u22D5"},
-	{"eparsl", "\u29E3"},
-	{"eplus", "\u2A71"},
-	{"epsi", "\u03B5"},
-	{"epsilon", "\u03B5"},
-	{"epsiv", "\u03F5"},
-	{"eqcirc", "\u2256"},
-	{"eqcolon", "\u2255"},
-	{"eqsim", "\u2242"},
-	{"eqslantgtr", "\u2A96"},
-	{"eqslantless", "\u2A95"},
-	{"equals", "="},
-	{"equest", "\u225F"},
-	{"equiv", "\u2261"},
-	{"equivDD", "\u2A78"},
-	{"eqvparsl", "\u29E5"},
-	{"erDot", "\u2253"},
-	{"erarr", "\u2971"},
-	{"escr", "\u212F"},
-	{"esdot", "\u2250"},
-	{"esim", "\u2242"},
-	{"eta", "\u03B7"},
-	{"eth", "\u00F0"},
-	{"euml", "\u00EB"},
-	{"euro", "\u20AC"},
-	{"excl", "!"},
-	{"exist", "\u2203"},
-	{"expectation", "\u2130"},
-	{"exponentiale", "\u2147"},
-	{"fallingdotseq", "\u2252"},
-	{"fcy", "\u0444"},
-	{"female", "\u2640"},
-	{"ffilig", "\uFB03"},
-	{"fflig", "\uFB00"},
-	{"ffllig", "\uFB04"},
-	{"ffr", "\U0001D523"},
-	{"filig", "\uFB01"},
-	{"fjlig", "fj"},
-	{"flat", "\u266D"},
-	{"fllig", "\uFB02"},
-	{"fltns", "\u25B1"},
-	{"fnof", "\u0192"},
-	{"fopf", "\U0001D557"},
-	{"forall", "\u2200"},
-	{"fork", "\u22D4"},
-	{"forkv", "\u2AD9"},
-	{"fpartint", "\u2A0D"},
-	{"frac12", "\u00BD"},
-	{"frac13", "\u2153"},
-	{"frac14", "\u00BC"},
-	{"frac15", "\u2155"},
-	{"frac16", "\u2159"},
-	{"frac18", "\u215B"},
-	{"frac23", "\u2154"},
-	{"frac25", "\u2156"},
-	{"frac34", "\u00BE"},
-	{"frac35", "\u2157"},
-	{"frac38", "\u215C"},
-	{"frac45", "\u2158"},
-	{"frac56", "\u215A"},
-	{"frac58", "\u215D"},
-	{"frac78", "\u215E"},
-	{"frasl", "\u2044"},
-	{"frown", "\u2322"},
-	{"fscr", "\U0001D4BB"},
-	{"gE", "\u2267"},
-	{"gEl", "\u2A8C"},
-	{"gacute", "\u01F5"},
-	{"gamma", "\u03B3"},
-	{"gammad", "\u03DD"},
-	{"gap", "\u2A86"},
-	{"gbreve", "\u011F"},
-	{"gcirc", "\u011D"},
-	{"gcy", "\u0433"},
-	{"gdot", "\u0121"},
-	{"ge", "\u2265"},
-	{"gel", "\u22DB"},
-	{"geq", "\u2265"},
-	{"geqq", "\u2267"},
-	{"geqslant", "\u2A7E"},
-	{"ges", "\u2A7E"},
-	{"gescc", "\u2AA9"},
-	{"gesdot", "\u2A80"},
-	{"gesdoto", "\u2A82"},
-	{"gesdotol", "\u2A84"},
-	{"gesl", "\u22DB\uFE00"},
-	{"gesles", "\u2A94"},
-	{"gfr", "\U0001D524"},
-	{"gg", "\u226B"},
-	{"ggg", "\u22D9"},
-	{"gimel", "\u2137"},
-	{"gjcy", "\u0453"},
-	{"gl", "\u2277"},
-	{"glE", "\u2A92"},
-	{"gla", "\u2AA5"},
-	{"glj", "\u2AA4"},
-	{"gnE", "\u2269"},
-	{"gnap", "\u2A8A"},
-	{"gnapprox", "\u2A8A"},
-	{"gne", "\u2A88"},
-	{"gneq", "\u2A88"},
-	{"gneqq", "\u2269"},
-	{"gnsim", "\u22E7"},
-	{"gopf", "\U0001D558"},
-	{"grave", "`"},
-	{"gscr", "\u210A"},
-	{"gsim", "\u2273"},
-	{"gsime", "\u2A8E"},
-	{"gsiml", "\u2A90"},
-	{"gtcc", "\u2AA7"},
-	{"gtcir", "\u2A7A"},
-	{"gtdot", "\u22D7"},
-	{"gtlPar", "\u2995"},
-	{"gtquest", "\u2A7C"},
-	{"gtrapprox", "\u2A86"},
-	{"gtrarr", "\u2978"},
-	{"gtrdot", "\u22D7"},
-	{"gtreqless", "\u22DB"},
-	{"gtreqqless", "\u2A8C"},
-	{"gtrless", "\u2277"},
-	{"gtrsim", "\u2273"},
-	{"gvertneqq", "\u2269\uFE00"},
-	{"gvnE", "\u2269\uFE00"},
-	{"hArr", "\u21D4"},
-	{"hairsp", "\u200A"},
-	{"half", "\u00BD"},
-	{"hamilt", "\u210B"},
-	{"hardcy", "\u044A"},
-	{"harr", "\u2194"},
-	{"harrcir", "\u2948"},
-	{"harrw", "\u21AD"},
-	{"hbar", "\u210F"},
-	{"hcirc", "\u0125"},
-	{"hearts", "\u2665"},
-	{"heartsuit", "\u2665"},
-	{"hellip", "\u2026"},
-	{"hercon", "\u22B9"},
-	{"hfr", "\U0001D525"},
-	{"hksearow", "\u2925"},
-	{"hkswarow", "\u2926"},
-	{"hoarr", "\u21FF"},
-	{"homtht", "\u223B"},
-	{"hookleftarrow", "\u21A9"},
-	{"hookrightarrow", "\u21AA"},
-	{"hopf", "\U0001D559"},
-	{"horbar", "\u2015"},
-	{"hscr", "\U0001D4BD"},
-	{"hslash", "\u210F"},
-	{"hstrok", "\u0127"},
-	{"hybull", "\u2043"},
-	{"hyphen", "\u2010"},
-	{"iacute", "\u00ED"},
-	{"ic", "\u2063"},
-	{"icirc", "\u00EE"},
-	{"icy", "\u0438"},
-	{"iecy", "\u0435"},
-	{"iexcl", "\u00A1"},
-	{"iff", "\u21D4"},
-	{"ifr", "\U0001D526"},
-	{"igrave", "\u00EC"},
-	{"ii", "\u2148"},
-	{"iiiint", "\u2A0C"},
-	{"iiint", "\u222D"},
-	{"iinfin", "\u29DC"},
-	{"iiota", "\u2129"},
-	{"ijlig", "\u0133"},
-	{"imacr", "\u012B"},
-	{"image", "\u2111"},
-	{"imagline", "\u2110"},
-	{"imagpart", "\u2111"},
-	{"imath", "\u0131"},
-	{"imof", "\u22B7"},
-	{"imped", "\u01B5"},
-	{"in", "\u2208"},
-	{"incare", "\u2105"},
-	{"infin", "\u221E"},
-	{"infintie", "\u29DD"},
-	{"inodot", "\u0131"},
-	{"int", "\u222B"},
-	{"intcal", "\u22BA"},
-	{"integers", "\u2124"},
-	{"intercal", "\u22BA"},
-	{"intlarhk", "\u2A17"},
-	{"intprod", "\u2A3C"},
-	{"iocy", "\u0451"},
-	{"iogon", "\u012F"},
-	{"iopf", "\U0001D55A"},
-	{"iota", "\u03B9"},
-	{"iprod", "\u2A3C"},
-	{"iquest", "\u00BF"},
-	{"iscr", "\U0001D4BE"},
-	{"isin", "\u2208"},
-	{"isinE", "\u22F9"},
-	{"isindot", "\u22F5"},
-	{"isins", "\u22F4"},
-	{"isinsv", "\u22F3"},
-	{"isinv", "\u2208"},
-	{"it", "\u2062"},
-	{"itilde", "\u0129"},
-	{"iukcy", "\u0456"},
-	{"iuml", "\u00EF"},
-	{"jcirc", "\u0135"},
-	{"jcy", "\u0439"},
-	{"jfr", "\U0001D527"},
-	{"jmath", "\u0237"},
-	{"jopf", "\U0001D55B"},
-	{"jscr", "\U0001D4BF"},
-	{"jsercy", "\u0458"},
-	{"jukcy", "\u0454"},
-	{"kappa", "\u03BA"},
-	{"kappav", "\u03F0"},
-	{"kcedil", "\u0137"},
-	{"kcy", "\u043A"},
-	{"kfr", "\U0001D528"},
-	{"kgreen", "\u0138"},
-	{"khcy", "\u0445"},
-	{"kjcy", "\u045C"},
-	{"kopf", "\U0001D55C"},
-	{"kscr", "\U0001D4C0"},
-	{"lAarr", "\u21DA"},
-	{"lArr", "\u21D0"},
-	{"lAtail", "\u291B"},
-	{"lBarr", "\u290E"},
-	{"lE", "\u2266"},
-	{"lEg", "\u2A8B"},
-	{"lHar", "\u2962"},
-	{"lacute", "\u013A"},
-	{"laemptyv", "\u29B4"},
-	{"lagran", "\u2112"},
-	{"lambda", "\u03BB"},
-	{"lang", "\u27E8"},
-	{"langd", "\u2991"},
-	{"langle", "\u27E8"},
-	{"lap", "\u2A85"},
-	{"laquo", "\u00AB"},
-	{"larr", "\u2190"},
-	{"larrb", "\u21E4"},
-	{"larrbfs", "\u291F"},
-	{"larrfs", "\u291D"},
-	{"larrhk", "\u21A9"},
-	{"larrlp", "\u21AB"},
-	{"larrpl", "\u2939"},
-	{"larrsim", "\u2973"},
-	{"larrtl", "\u21A2"},
-	{"lat", "\u2AAB"},
-	{"latail", "\u2919"},
-	{"late", "\u2AAD"},
-	{"lates", "\u2AAD\uFE00"},
-	{"lbarr", "\u290C"},
-	{"lbbrk", "\u2772"},
-	{"lbrace", "{"},
-	{"lbrack", "["},
-	{"lbrke", "\u298B"},
-	{"lbrksld", "\u298F"},
-	{"lbrkslu", "\u298D"},
-	{"lcaron", "\u013E"},
-	{"lcedil", "\u013C"},
-	{"lceil", "\u2308"},
-	{"lcub", "{"},
-	{"lcy", "\u043B"},
-	{"ldca", "\u2936"},
-	{"ldquo", "\u201C"},
-	{"ldquor", "\u201E"},
-	{"ldrdhar", "\u2967"},
-	{"ldrushar", "\u294B"},
-	{"ldsh", "\u21B2"},
-	{"le", "\u2264"},
-	{"leftarrow", "\u2190"},
-	{"leftarrowtail", "\u21A2"},
-	{"leftharpoondown", "\u21BD"},
-	{"leftharpoonup", "\u21BC"},
-	{"leftleftarrows", "\u21C7"},
-	{"leftrightarrow", "\u2194"},
-	{"leftrightarrows", "\u21C6"},
-	{"leftrightharpoons", "\u21CB"},
-	{"leftrightsquigarrow", "\u21AD"},
-	{"leftthreetimes", "\u22CB"},
-	{"leg", "\u22DA"},
-	{"leq", "\u2264"},
-	{"leqq", "\u2266"},
-	{"leqslant", "\u2A7D"},
-	{"les", "\u2A7D"},
-	{"lescc", "\u2AA8"},
-	{"lesdot", "\u2A7F"},
-	{"lesdoto", "\u2A81"},
-	{"lesdotor", "\u2A83"},
-	{"lesg", "\u22DA\uFE00"},
-	{"lesges", "\u2A93"},
-	{"lessapprox", "\u2A85"},
-	{"lessdot", "\u22D6"},
-	{"lesseqgtr", "\u22DA"},
-	{"lesseqqgtr", "\u2A8B"},
-	{"lessgtr", "\u2276"},
-	{"lesssim", "\u2272"},
-	{"lfisht", "\u297C"},
-	{"lfloor", "\u230A"},
-	{"lfr", "\U0001D529"},
-	{"lg", "\u2276"},
-	{"lgE", "\u2A91"},
-	{"lhard", "\u21BD"},
-	{"lharu", "\u21BC"},
-	{"lharul", "\u296A"},
-	{"lhblk", "\u2584"},
-	{"ljcy", "\u0459"},
-	{"ll", "\u226A"},
-	{"llarr", "\u21C7"},
-	{"llcorner", "\u231E"},
-	{"llhard", "\u296B"},
-	{"lltri", "\u25FA"},
-	{"lmidot", "\u0140"},
-	{"lmoust", "\u23B0"},
-	{"lmoustache", "\u23B0"},
-	{"lnE", "\u2268"},
-	{"lnap", "\u2A89"},
-	{"lnapprox", "\u2A89"},
-	{"lne", "\u2A87"},
-	{"lneq", "\u2A87"},
-	{"lneqq", "\u2268"},
-	{"lnsim", "\u22E6"},
-	{"loang", "\u27EC"},
-	{"loarr", "\u21FD"},
-	{"lobrk", "\u27E6"},
-	{"longleftarrow", "\u27F5"},
-	{"longleftrightarrow", "\u27F7"},
-	{"longmapsto", "\u27FC"},
-	{"longrightarrow", "\u27F6"},
-	{"looparrowleft", "\u21AB"},
-	{"looparrowright", "\u21AC"},
-	{"lopar", "\u2985"},
-	{"lopf", "\U0001D55D"},
-	{"loplus", "\u2A2D"},
-	{"lotimes", "\u2A34"},
-	{"lowast", "\u2217"},
-	{"lowbar", "_"},
-	{"loz", "\u25CA"},
-	{"lozenge", "\u25CA"},
-	{"lozf", "\u29EB"},
-	{"lpar", "("},
-	{"lparlt", "\u2993"},
-	{"lrarr", "\u21C6"},
-	{"lrcorner", "\u231F"},
-	{"lrhar", "\u21CB"},
-	{"lrhard", "\u296D"},
-	{"lrm", "\u200E"},
-	{"lrtri", "\u22BF"},
-	{"lsaquo", "\u2039"},
-	{"lscr", "\U0001D4C1"},
-	{"lsh", "\u21B0"},
-	{"lsim", "\u2272"},
-	{"lsime", "\u2A8D"},
-	{"lsimg", "\u2A8F"},
-	{"lsqb", "["},
-	{"lsquo", "\u2018"},
-	{"lsquor", "\u201A"},
-	{"lstrok", "\u0142"},
-	{"ltcc", "\u2AA6"},
-	{"ltcir", "\u2A79"},
-	{"ltdot", "\u22D6"},
-	{"lthree", "\u22CB"},
-	{"ltimes", "\u22C9"},
-	{"ltlarr", "\u2976"},
-	{"ltquest", "\u2A7B"},
-	{"ltrPar", "\u2996"},
-	{"ltri", "\u25C3"},
-	{"ltrie", "\u22B4"},
-	{"ltrif", "\u25C2"},
-	{"lurdshar", "\u294A"},
-	{"luruhar", "\u2966"},
-	{"lvertneqq", "\u2268\uFE00"},
-	{"lvnE", "\u2268\uFE00"},
-	{"mDDot", "\u223A"},
-	{"macr", "\u00AF"},
-	{"male", "\u2642"},
-	{"malt", "\u2720"},
-	{"maltese", "\u2720"},
-	{"map", "\u21A6"},
-	{"mapsto", "\u21A6"},
-	{"mapstodown", "\u21A7"},
-	{"mapstoleft", "\u21A4"},
-	{"mapstoup", "\u21A5"},
-	{"marker", "\u25AE"},
-	{"mcomma", "\u2A29"},
-	{"mcy", "\u043C"},
-	{"mdash", "\u2014"},
-	{"measuredangle", "\u2221"},
-	{"mfr", "\U0001D52A"},
-	{"mho", "\u2127"},
-	{"micro", "\u00B5"},
-	{"mid", "\u2223"},
-	{"midast", "*"},
-	{"midcir", "\u2AF0"},
-	{"middot", "\u00B7"},
-	{"minus", "\u2212"},
-	{"minusb", "\u229F"},
-	{"minusd", "\u2238"},
-	{"minusdu", "\u2A2A"},
-	{"mlcp", "\u2ADB"},
-	{"mldr", "\u2026"},
-	{"mnplus", "\u2213"},
-	{"models", "\u22A7"},
-	{"mopf", "\U0001D55E"},
-	{"mp", "\u2213"},
-	{"mscr", "\U0001D4C2"},
-	{"mstpos", "\u223E"},
-	{"mu", "\u03BC"},
-	{"multimap", "\u22B8"},
-	{"mumap", "\u22B8"},
-	{"nGg", "\u22D9\u0338"},
-	{"nGt", "\u226B\u20D2"},
-	{"nGtv", "\u226B\u0338"},
-	{"nLeftarrow", "\u21CD"},
-	{"nLeftrightarrow", "\u21CE"},
-	{"nLl", "\u22D8\u0338"},
-	{"nLt", "\u226A\u20D2"},
-	{"nLtv", "\u226A\u0338"},
-	{"nRightarrow", "\u21CF"},
-	{"nVDash", "\u22AF"},
-	{"nVdash", "\u22AE"},
-	{"nabla", "\u2207"},
-	{"nacute", "\u0144"},
-	{"nang", "\u2220\u20D2"},
-	{"nap", "\u2249"},
-	{"napE", "\u2A70\u0338"},
-	{"napid", "\u224B\u0338"},
-	{"napos", "\u0149"},
-	{"napprox", "\u2249"},
-	{"natur", "\u266E"},
-	{"natural", "\u266E"},
-	{"naturals", "\u2115"},
-	{"nbsp", "\u00A0"},
-	{"nbump", "\u224E\u0338"},
-	{"nbumpe", "\u224F\u0338"},
-	{"ncap", "\u2A43"},
-	{"ncaron", "\u0148"},
-	{"ncedil", "\u0146"},
-	{"ncong", "\u2247"},
-	{"ncongdot", "\u2A6D\u0338"},
-	{"ncup", "\u2A42"},
-	{"ncy", "\u043D"},
-	{"ndash", "\u2013"},
-	{"ne", "\u2260"},
-	{"neArr", "\u21D7"},
-	{"nearhk", "\u2924"},
-	{"nearr", "\u2197"},
-	{"nearrow", "\u2197"},
-	{"nedot", "\u2250\u0338"},
-	{"nequiv", "\u2262"},
-	{"nesear", "\u2928"},
-	{"nesim", "\u2242\u0338"},
-	{"nexist", "\u2204"},
-	{"nexists", "\u2204"},
-	{"nfr", "\U0001D52B"},
-	{"ngE", "\u2267\u0338"},
-	{"nge", "\u2271"},
-	{"ngeq", "\u2271"},
-	{"ngeqq", "\u2267\u0338"},
-	{"ngeqslant", "\u2A7E\u0338"},
-	{"nges", "\u2A7E\u0338"},
-	{"ngsim", "\u2275"},
-	{"ngt", "\u226F"},
-	{"ngtr", "\u226F"},
-	{"nhArr", "\u21CE"},
-	{"nharr", "\u21AE"},
-	{"nhpar", "\u2AF2"},
-	{"ni", "\u220B"},
-	{"nis", "\u22FC"},
-	{"nisd", "\u22FA"},
-	{"niv", "\u220B"},
-	{"njcy", "\u045A"},
-	{"nlArr", "\u21CD"},
-	{"nlE", "\u2266\u0338"},
-	{"nlarr", "\u219A"},
-	{"nldr", "\u2025"},
-	{"nle", "\u2270"},
-	{"nleftarrow", "\u219A"},
-	{"nleftrightarrow", "\u21AE"},
-	{"nleq", "\u2270"},
-	{"nleqq", "\u2266\u0338"},
-	{"nleqslant", "\u2A7D\u0338"},
-	{"nles", "\u2A7D\u0338"},
-	{"nless", "\u226E"},
-	{"nlsim", "\u2274"},
-	{"nlt", "\u226E"},
-	{"nltri", "\u22EA"},
-	{"nltrie", "\u22EC"},
-	{"nmid", "\u2224"},
-	{"nopf", "\U0001D55F"},
-	{"not", "\u00AC"},
-	{"notin", "\u2209"},
-	{"notinE", "\u22F9\u0338"},
-	{"notindot", "\u22F5\u0338"},
-	{"notinva", "\u2209"},
-	{"notinvb", "\u22F7"},
-	{"notinvc", "\u22F6"},
-	{"notni", "\u220C"},
-	{"notniva", "\u220C"},
-	{"notnivb", "\u22FE"},
-	{"notnivc", "\u22FD"},
-	{"npar", "\u2226"},
-	{"nparallel", "\u2226"},
-	{"nparsl", "\u2AFD\u20E5"},
-	{"npart", "\u2202\u0338"},
-	{"npolint", "\u2A14"},
-	{"npr", "\u2280"},
-	{"nprcue", "\u22E0"},
-	{"npre", "\u2AAF\u0338"},
-	{"nprec", "\u2280"},
-	{"npreceq", "\u2AAF\u0338"},
-	{"nrArr", "\u21CF"},
-	{"nrarr", "\u219B"},
-	{"nrarrc", "\u2933\u0338"},
-	{"nrarrw", "\u219D\u0338"},
-	{"nrightarrow", "\u219B"},
-	{"nrtri", "\u22EB"},
-	{"nrtrie", "\u22ED"},
-	{"nsc", "\u2281"},
-	{"nsccue", "\u22E1"},
-	{"nsce", "\u2AB0\u0338"},
-	{"nscr", "\U0001D4C3"},
-	{"nshortmid", "\u2224"},
-	{"nshortparallel", "\u2226"},
-	{"nsim", "\u2241"},
-	{"nsime", "\u2244"},
-	{"nsimeq", "\u2244"},
-	{"nsmid", "\u2224"},
-	{"nspar", "\u2226"},
-	{"nsqsube", "\u22E2"},
-	{"nsqsupe", "\u22E3"},
-	{"nsub", "\u2284"},
-	{"nsubE", "\u2AC5\u0338"},
-	{"nsube", "\u2288"},
-	{"nsubset", "\u2282\u20D2"},
-	{"nsubseteq", "\u2288"},
-	{"nsubseteqq", "\u2AC5\u0338"},
-	{"nsucc", "\u2281"},
-	{"nsucceq", "\u2AB0\u0338"},
-	{"nsup", "\u2285"},
-	{"nsupE", "\u2AC6\u0338"},
-	{"nsupe", "\u2289"},
-	{"nsupset", "\u2283\u20D2"},
-	{"nsupseteq", "\u2289"},
-	{"nsupseteqq", "\u2AC6\u0338"},
-	{"ntgl", "\u2279"},
-	{"ntilde", "\u00F1"},
-	{"ntlg", "\u2278"},
-	{"ntriangleleft", "\u22EA"},
-	{"ntrianglelefteq", "\u22EC"},
-	{"ntriangleright", "\u22EB"},
-	{"ntrianglerighteq", "\u22ED"},
-	{"nu", "\u03BD"},
-	{"num", "#"},
-	{"numero", "\u2116"},
-	{"numsp", "\u2007"},
-	{"nvDash", "\u22AD"},
-	{"nvHarr", "\u2904"},
-	{"nvap", "\u224D\u20D2"},
-	{"nvdash", "\u22AC"},
-	{"nvge", "\u2265\u20D2"},
-	{"nvgt", ">\u20D2"},
-	{"nvinfin", "\u29DE"},
-	{"nvlArr", "\u2902"},
-	{"nvle", "\u2264\u20D2"},
-	{"nvlt", "&#x0003C;\u20D2"},
-	{"nvltrie", "\u22B4\u20D2"},
-	{"nvrArr", "\u2903"},
-	{"nvrtrie", "\u22B5\u20D2"},
-	{"nvsim", "\u223C\u20D2"},
-	{"nwArr", "\u21D6"},
-	{"nwarhk", "\u2923"},
-	{"nwarr", "\u2196"},
-	{"nwarrow", "\u2196"},
-	{"nwnear", "\u2927"},
-	{"oS", "\u24C8"},
-	{"oacute", "\u00F3"},
-	{"oast", "\u229B"},
-	{"ocir", "\u229A"},
-	{"ocirc", "\u00F4"},
-	{"ocy", "\u043E"},
-	{"odash", "\u229D"},
-	{"odblac", "\u0151"},
-	{"odiv", "\u2A38"},
-	{"odot", "\u2299"},
-	{"odsold", "\u29BC"},
-	{"oelig", "\u0153"},
-	{"ofcir", "\u29BF"},
-	{"ofr", "\U0001D52C"},
-	{"ogon", "\u02DB"},
-	{"ograve", "\u00F2"},
-	{"ogt", "\u29C1"},
-	{"ohbar", "\u29B5"},
-	{"ohm", "\u03A9"},
-	{"oint", "\u222E"},
-	{"olarr", "\u21BA"},
-	{"olcir", "\u29BE"},
-	{"olcross", "\u29BB"},
-	{"oline", "\u203E"},
-	{"olt", "\u29C0"},
-	{"omacr", "\u014D"},
-	{"omega", "\u03C9"},
-	{"omicron", "\u03BF"},
-	{"omid", "\u29B6"},
-	{"ominus", "\u2296"},
-	{"oopf", "\U0001D560"},
-	{"opar", "\u29B7"},
-	{"operp", "\u29B9"},
-	{"oplus", "\u2295"},
-	{"or", "\u2228"},
-	{"orarr", "\u21BB"},
-	{"ord", "\u2A5D"},
-	{"order", "\u2134"},
-	{"orderof", "\u2134"},
-	{"ordf", "\u00AA"},
-	{"ordm", "\u00BA"},
-	{"origof", "\u22B6"},
-	{"oror", "\u2A56"},
-	{"orslope", "\u2A57"},
-	{"orv", "\u2A5B"},
-	{"oscr", "\u2134"},
-	{"oslash", "\u00F8"},
-	{"osol", "\u2298"},
-	{"otilde", "\u00F5"},
-	{"otimes", "\u2297"},
-	{"otimesas", "\u2A36"},
-	{"ouml", "\u00F6"},
-	{"ovbar", "\u233D"},
-	{"par", "\u2225"},
-	{"para", "\u00B6"},
-	{"parallel", "\u2225"},
-	{"parsim", "\u2AF3"},
-	{"parsl", "\u2AFD"},
-	{"part", "\u2202"},
-	{"pcy", "\u043F"},
-	{"percnt", "%"},
-	{"period", "."},
-	{"permil", "\u2030"},
-	{"perp", "\u22A5"},
-	{"pertenk", "\u2031"},
-	{"pfr", "\U0001D52D"},
-	{"phi", "\u03C6"},
-	{"phiv", "\u03D5"},
-	{"phmmat", "\u2133"},
-	{"phone", "\u260E"},
-	{"pi", "\u03C0"},
-	{"pitchfork", "\u22D4"},
-	{"piv", "\u03D6"},
-	{"planck", "\u210F"},
-	{"planckh", "\u210E"},
-	{"plankv", "\u210F"},
-	{"plus", "+"},
-	{"plusacir", "\u2A23"},
-	{"plusb", "\u229E"},
-	{"pluscir", "\u2A22"},
-	{"plusdo", "\u2214"},
-	{"plusdu", "\u2A25"},
-	{"pluse", "\u2A72"},
-	{"plusmn", "\u00B1"},
-	{"plussim", "\u2A26"},
-	{"plustwo", "\u2A27"},
-	{"pm", "\u00B1"},
-	{"pointint", "\u2A15"},
-	{"popf", "\U0001D561"},
-	{"pound", "\u00A3"},
-	{"pr", "\u227A"},
-	{"prE", "\u2AB3"},
-	{"prap", "\u2AB7"},
-	{"prcue", "\u227C"},
-	{"pre", "\u2AAF"},
-	{"prec", "\u227A"},
-	{"precapprox", "\u2AB7"},
-	{"preccurlyeq", "\u227C"},
-	{"preceq", "\u2AAF"},
-	{"precnapprox", "\u2AB9"},
-	{"precneqq", "\u2AB5"},
-	{"precnsim", "\u22E8"},
-	{"precsim", "\u227E"},
-	{"prime", "\u2032"},
-	{"primes", "\u2119"},
-	{"prnE", "\u2AB5"},
-	{"prnap", "\u2AB9"},
-	{"prnsim", "\u22E8"},
-	{"prod", "\u220F"},
-	{"profalar", "\u232E"},
-	{"profline", "\u2312"},
-	{"profsurf", "\u2313"},
-	{"prop", "\u221D"},
-	{"propto", "\u221D"},
-	{"prsim", "\u227E"},
-	{"prurel", "\u22B0"},
-	{"pscr", "\U0001D4C5"},
-	{"psi", "\u03C8"},
-	{"puncsp", "\u2008"},
-	{"qfr", "\U0001D52E"},
-	{"qint", "\u2A0C"},
-	{"qopf", "\U0001D562"},
-	{"qprime", "\u2057"},
-	{"qscr", "\U0001D4C6"},
-	{"quaternions", "\u210D"},
-	{"quatint", "\u2A16"},
-	{"quest", "?"},
-	{"questeq", "\u225F"},
-	{"rAarr", "\u21DB"},
-	{"rArr", "\u21D2"},
-	{"rAtail", "\u291C"},
-	{"rBarr", "\u290F"},
-	{"rHar", "\u2964"},
-	{"race", "\u223D\u0331"},
-	{"racute", "\u0155"},
-	{"radic", "\u221A"},
-	{"raemptyv", "\u29B3"},
-	{"rang", "\u27E9"},
-	{"rangd", "\u2992"},
-	{"range", "\u29A5"},
-	{"rangle", "\u27E9"},
-	{"raquo", "\u00BB"},
-	{"rarr", "\u2192"},
-	{"rarrap", "\u2975"},
-	{"rarrb", "\u21E5"},
-	{"rarrbfs", "\u2920"},
-	{"rarrc", "\u2933"},
-	{"rarrfs", "\u291E"},
-	{"rarrhk", "\u21AA"},
-	{"rarrlp", "\u21AC"},
-	{"rarrpl", "\u2945"},
-	{"rarrsim", "\u2974"},
-	{"rarrtl", "\u21A3"},
-	{"rarrw", "\u219D"},
-	{"ratail", "\u291A"},
-	{"ratio", "\u2236"},
-	{"rationals", "\u211A"},
-	{"rbarr", "\u290D"},
-	{"rbbrk", "\u2773"},
-	{"rbrace", "}"},
-	{"rbrack", "]"},
-	{"rbrke", "\u298C"},
-	{"rbrksld", "\u298E"},
-	{"rbrkslu", "\u2990"},
-	{"rcaron", "\u0159"},
-	{"rcedil", "\u0157"},
-	{"rceil", "\u2309"},
-	{"rcub", "}"},
-	{"rcy", "\u0440"},
-	{"rdca", "\u2937"},
-	{"rdldhar", "\u2969"},
-	{"rdquo", "\u201D"},
-	{"rdquor", "\u201D"},
-	{"rdsh", "\u21B3"},
-	{"real", "\u211C"},
-	{"realine", "\u211B"},
-	{"realpart", "\u211C"},
-	{"reals", "\u211D"},
-	{"rect", "\u25AD"},
-	{"reg", "\u00AE"},
-	{"rfisht", "\u297D"},
-	{"rfloor", "\u230B"},
-	{"rfr", "\U0001D52F"},
-	{"rhard", "\u21C1"},
-	{"rharu", "\u21C0"},
-	{"rharul", "\u296C"},
-	{"rho", "\u03C1"},
-	{"rhov", "\u03F1"},
-	{"rightarrow", "\u2192"},
-	{"rightarrowtail", "\u21A3"},
-	{"rightharpoondown", "\u21C1"},
-	{"rightharpoonup", "\u21C0"},
-	{"rightleftarrows", "\u21C4"},
-	{"rightleftharpoons", "\u21CC"},
-	{"rightrightarrows", "\u21C9"},
-	{"rightsquigarrow", "\u219D"},
-	{"rightthreetimes", "\u22CC"},
-	{"ring", "\u02DA"},
-	{"risingdotseq", "\u2253"},
-	{"rlarr", "\u21C4"},
-	{"rlhar", "\u21CC"},
-	{"rlm", "\u200F"},
-	{"rmoust", "\u23B1"},
-	{"rmoustache", "\u23B1"},
-	{"rnmid", "\u2AEE"},
-	{"roang", "\u27ED"},
-	{"roarr", "\u21FE"},
-	{"robrk", "\u27E7"},
-	{"ropar", "\u2986"},
-	{"ropf", "\U0001D563"},
-	{"roplus", "\u2A2E"},
-	{"rotimes", "\u2A35"},
-	{"rpar", ")"},
-	{"rpargt", "\u2994"},
-	{"rppolint", "\u2A12"},
-	{"rrarr", "\u21C9"},
-	{"rsaquo", "\u203A"},
-	{"rscr", "\U0001D4C7"},
-	{"rsh", "\u21B1"},
-	{"rsqb", "]"},
-	{"rsquo", "\u2019"},
-	{"rsquor", "\u2019"},
-	{"rthree", "\u22CC"},
-	{"rtimes", "\u22CA"},
-	{"rtri", "\u25B9"},
-	{"rtrie", "\u22B5"},
-	{"rtrif", "\u25B8"},
-	{"rtriltri", "\u29CE"},
-	{"ruluhar", "\u2968"},
-	{"rx", "\u211E"},
-	{"sacute", "\u015B"},
-	{"sbquo", "\u201A"},
-	{"sc", "\u227B"},
-	{"scE", "\u2AB4"},
-	{"scap", "\u2AB8"},
-	{"scaron", "\u0161"},
-	{"sccue", "\u227D"},
-	{"sce", "\u2AB0"},
-	{"scedil", "\u015F"},
-	{"scirc", "\u015D"},
-	{"scnE", "\u2AB6"},
-	{"scnap", "\u2ABA"},
-	{"scnsim", "\u22E9"},
-	{"scpolint", "\u2A13"},
-	{"scsim", "\u227F"},
-	{"scy", "\u0441"},
-	{"sdot", "\u22C5"},
-	{"sdotb", "\u22A1"},
-	{"sdote", "\u2A66"},
-	{"seArr", "\u21D8"},
-	{"searhk", "\u2925"},
-	{"searr", "\u2198"},
-	{"searrow", "\u2198"},
-	{"sect", "\u00A7"},
-	{"semi", ";"},
-	{"seswar", "\u2929"},
-	{"setminus", "\u2216"},
-	{"setmn", "\u2216"},
-	{"sext", "\u2736"},
-	{"sfr", "\U0001D530"},
-	{"sfrown", "\u2322"},
-	{"sharp", "\u266F"},
-	{"shchcy", "\u0449"},
-	{"shcy", "\u0448"},
-	{"shortmid", "\u2223"},
-	{"shortparallel", "\u2225"},
-	{"shy", "\u00AD"},
-	{"sigma", "\u03C3"},
-	{"sigmaf", "\u03C2"},
-	{"sigmav", "\u03C2"},
-	{"sim", "\u223C"},
-	{"simdot", "\u2A6A"},
-	{"sime", "\u2243"},
-	{"simeq", "\u2243"},
-	{"simg", "\u2A9E"},
-	{"simgE", "\u2AA0"},
-	{"siml", "\u2A9D"},
-	{"simlE", "\u2A9F"},
-	{"simne", "\u2246"},
-	{"simplus", "\u2A24"},
-	{"simrarr", "\u2972"},
-	{"slarr", "\u2190"},
-	{"smallsetminus", "\u2216"},
-	{"smashp", "\u2A33"},
-	{"smeparsl", "\u29E4"},
-	{"smid", "\u2223"},
-	{"smile", "\u2323"},
-	{"smt", "\u2AAA"},
-	{"smte", "\u2AAC"},
-	{"smtes", "\u2AAC\uFE00"},
-	{"softcy", "\u044C"},
-	{"sol", "/"},
-	{"solb", "\u29C4"},
-	{"solbar", "\u233F"},
-	{"sopf", "\U0001D564"},
-	{"spades", "\u2660"},
-	{"spadesuit", "\u2660"},
-	{"spar", "\u2225"},
-	{"sqcap", "\u2293"},
-	{"sqcaps", "\u2293\uFE00"},
-	{"sqcup", "\u2294"},
-	{"sqcups", "\u2294\uFE00"},
-	{"sqsub", "\u228F"},
-	{"sqsube", "\u2291"},
-	{"sqsubset", "\u228F"},
-	{"sqsubseteq", "\u2291"},
-	{"sqsup", "\u2290"},
-	{"sqsupe", "\u2292"},
-	{"sqsupset", "\u2290"},
-	{"sqsupseteq", "\u2292"},
-	{"squ", "\u25A1"},
-	{"square", "\u25A1"},
-	{"squarf", "\u25AA"},
-	{"squf", "\u25AA"},
-	{"srarr", "\u2192"},
-	{"sscr", "\U0001D4C8"},
-	{"ssetmn", "\u2216"},
-	{"ssmile", "\u2323"},
-	{"sstarf", "\u22C6"},
-	{"star", "\u2606"},
-	{"starf", "\u2605"},
-	{"straightepsilon", "\u03F5"},
-	{"straightphi", "\u03D5"},
-	{"strns", "\u00AF"},
-	{"sub", "\u2282"},
-	{"subE", "\u2AC5"},
-	{"subdot", "\u2ABD"},
-	{"sube", "\u2286"},
-	{"subedot", "\u2AC3"},
-	{"submult", "\u2AC1"},
-	{"subnE", "\u2ACB"},
-	{"subne", "\u228A"},
-	{"subplus", "\u2ABF"},
-	{"subrarr", "\u2979"},
-	{"subset", "\u2282"},
-	{"subseteq", "\u2286"},
-	{"subseteqq", "\u2AC5"},
-	{"subsetneq", "\u228A"},
-	{"subsetneqq", "\u2ACB"},
-	{"subsim", "\u2AC7"},
-	{"subsub", "\u2AD5"},
-	{"subsup", "\u2AD3"},
-	{"succ", "\u227B"},
-	{"succapprox", "\u2AB8"},
-	{"succcurlyeq", "\u227D"},
-	{"succeq", "\u2AB0"},
-	{"succnapprox", "\u2ABA"},
-	{"succneqq", "\u2AB6"},
-	{"succnsim", "\u22E9"},
-	{"succsim", "\u227F"},
-	{"sum", "\u2211"},
-	{"sung", "\u266A"},
-	{"sup", "\u2283"},
-	{"sup1", "\u00B9"},
-	{"sup2", "\u00B2"},
-	{"sup3", "\u00B3"},
-	{"supE", "\u2AC6"},
-	{"supdot", "\u2ABE"},
-	{"supdsub", "\u2AD8"},
-	{"supe", "\u2287"},
-	{"supedot", "\u2AC4"},
-	{"suphsol", "\u27C9"},
-	{"suphsub", "\u2AD7"},
-	{"suplarr", "\u297B"},
-	{"supmult", "\u2AC2"},
-	{"supnE", "\u2ACC"},
-	{"supne", "\u228B"},
-	{"supplus", "\u2AC0"},
-	{"supset", "\u2283"},
-	{"supseteq", "\u2287"},
-	{"supseteqq", "\u2AC6"},
-	{"supsetneq", "\u228B"},
-	{"supsetneqq", "\u2ACC"},
-	{"supsim", "\u2AC8"},
-	{"supsub", "\u2AD4"},
-	{"supsup", "\u2AD6"},
-	{"swArr", "\u21D9"},
-	{"swarhk", "\u2926"},
-	{"swarr", "\u2199"},
-	{"swarrow", "\u2199"},
-	{"swnwar", "\u292A"},
-	{"szlig", "\u00DF"},
-	{"target", "\u2316"},
-	{"tau", "\u03C4"},
-	{"tbrk", "\u23B4"},
-	{"tcaron", "\u0165"},
-	{"tcedil", "\u0163"},
-	{"tcy", "\u0442"},
-	{"tdot", " \u20DB"},
-	{"telrec", "\u2315"},
-	{"tfr", "\U0001D531"},
-	{"there4", "\u2234"},
-	{"therefore", "\u2234"},
-	{"theta", "\u03B8"},
-	{"thetasym", "\u03D1"},
-	{"thetav", "\u03D1"},
-	{"thickapprox", "\u2248"},
-	{"thicksim", "\u223C"},
-	{"thinsp", "\u2009"},
-	{"thkap", "\u2248"},
-	{"thksim", "\u223C"},
-	{"thorn", "\u00FE"},
-	{"tilde", "\u02DC"},
-	{"times", "\u00D7"},
-	{"timesb", "\u22A0"},
-	{"timesbar", "\u2A31"},
-	{"timesd", "\u2A30"},
-	{"tint", "\u222D"},
-	{"toea", "\u2928"},
-	{"top", "\u22A4"},
-	{"topbot", "\u2336"},
-	{"topcir", "\u2AF1"},
-	{"topf", "\U0001D565"},
-	{"topfork", "\u2ADA"},
-	{"tosa", "\u2929"},
-	{"tprime", "\u2034"},
-	{"trade", "\u2122"},
-	{"triangle", "\u25B5"},
-	{"triangledown", "\u25BF"},
-	{"triangleleft", "\u25C3"},
-	{"trianglelefteq", "\u22B4"},
-	{"triangleq", "\u225C"},
-	{"triangleright", "\u25B9"},
-	{"trianglerighteq", "\u22B5"},
-	{"tridot", "\u25EC"},
-	{"trie", "\u225C"},
-	{"triminus", "\u2A3A"},
-	{"triplus", "\u2A39"},
-	{"trisb", "\u29CD"},
-	{"tritime", "\u2A3B"},
-	{"trpezium", "\u23E2"},
-	{"tscr", "\U0001D4C9"},
-	{"tscy", "\u0446"},
-	{"tshcy", "\u045B"},
-	{"tstrok", "\u0167"},
-	{"twixt", "\u226C"},
-	{"twoheadleftarrow", "\u219E"},
-	{"twoheadrightarrow", "\u21A0"},
-	{"uArr", "\u21D1"},
-	{"uHar", "\u2963"},
-	{"uacute", "\u00FA"},
-	{"uarr", "\u2191"},
-	{"ubrcy", "\u045E"},
-	{"ubreve", "\u016D"},
-	{"ucirc", "\u00FB"},
-	{"ucy", "\u0443"},
-	{"udarr", "\u21C5"},
-	{"udblac", "\u0171"},
-	{"udhar", "\u296E"},
-	{"ufisht", "\u297E"},
-	{"ufr", "\U0001D532"},
-	{"ugrave", "\u00F9"},
-	{"uharl", "\u21BF"},
-	{"uharr", "\u21BE"},
-	{"uhblk", "\u2580"},
-	{"ulcorn", "\u231C"},
-	{"ulcorner", "\u231C"},
-	{"ulcrop", "\u230F"},
-	{"ultri", "\u25F8"},
-	{"umacr", "\u016B"},
-	{"uml", "\u00A8"},
-	{"uogon", "\u0173"},
-	{"uopf", "\U0001D566"},
-	{"uparrow", "\u2191"},
-	{"updownarrow", "\u2195"},
-	{"upharpoonleft", "\u21BF"},
-	{"upharpoonright", "\u21BE"},
-	{"uplus", "\u228E"},
-	{"upsi", "\u03C5"},
-	{"upsih", "\u03D2"},
-	{"upsilon", "\u03C5"},
-	{"upuparrows", "\u21C8"},
-	{"urcorn", "\u231D"},
-	{"urcorner", "\u231D"},
-	{"urcrop", "\u230E"},
-	{"uring", "\u016F"},
-	{"urtri", "\u25F9"},
-	{"uscr", "\U0001D4CA"},
-	{"utdot", "\u22F0"},
-	{"utilde", "\u0169"},
-	{"utri", "\u25B5"},
-	{"utrif", "\u25B4"},
-	{"uuarr", "\u21C8"},
-	{"uuml", "\u00FC"},
-	{"uwangle", "\u29A7"},
-	{"vArr", "\u21D5"},
-	{"vBar", "\u2AE8"},
-	{"vBarv", "\u2AE9"},
-	{"vDash", "\u22A8"},
-	{"vangrt", "\u299C"},
-	{"varepsilon", "\u03F5"},
-	{"varkappa", "\u03F0"},
-	{"varnothing", "\u2205"},
-	{"varphi", "\u03D5"},
-	{"varpi", "\u03D6"},
-	{"varpropto", "\u221D"},
-	{"varr", "\u2195"},
-	{"varrho", "\u03F1"},
-	{"varsigma", "\u03C2"},
-	{"varsubsetneq", "\u228A\uFE00"},
-	{"varsubsetneqq", "\u2ACB\uFE00"},
-	{"varsupsetneq", "\u228B\uFE00"},
-	{"varsupsetneqq", "\u2ACC\uFE00"},
-	{"vartheta", "\u03D1"},
-	{"vartriangleleft", "\u22B2"},
-	{"vartriangleright", "\u22B3"},
-	{"vcy", "\u0432"},
-	{"vdash", "\u22A2"},
-	{"vee", "\u2228"},
-	{"veebar", "\u22BB"},
-	{"veeeq", "\u225A"},
-	{"vellip", "\u22EE"},
-	{"verbar", "|"},
-	{"vert", "|"},
-	{"vfr", "\U0001D533"},
-	{"vltri", "\u22B2"},
-	{"vnsub", "\u2282\u20D2"},
-	{"vnsup", "\u2283\u20D2"},
-	{"vopf", "\U0001D567"},
-	{"vprop", "\u221D"},
-	{"vrtri", "\u22B3"},
-	{"vscr", "\U0001D4CB"},
-	{"vsubnE", "\u2ACB\uFE00"},
-	{"vsubne", "\u228A\uFE00"},
-	{"vsupnE", "\u2ACC\uFE00"},
-	{"vsupne", "\u228B\uFE00"},
-	{"vzigzag", "\u299A"},
-	{"wcirc", "\u0175"},
-	{"wedbar", "\u2A5F"},
-	{"wedge", "\u2227"},
-	{"wedgeq", "\u2259"},
-	{"weierp", "\u2118"},
-	{"wfr", "\U0001D534"},
-	{"wopf", "\U0001D568"},
-	{"wp", "\u2118"},
-	{"wr", "\u2240"},
-	{"wreath", "\u2240"},
-	{"wscr", "\U0001D4CC"},
-	{"xcap", "\u22C2"},
-	{"xcirc", "\u25EF"},
-	{"xcup", "\u22C3"},
-	{"xdtri", "\u25BD"},
-	{"xfr", "\U0001D535"},
-	{"xhArr", "\u27FA"},
-	{"xharr", "\u27F7"},
-	{"xi", "\u03BE"},
-	{"xlArr", "\u27F8"},
-	{"xlarr", "\u27F5"},
-	{"xmap", "\u27FC"},
-	{"xnis", "\u22FB"},
-	{"xodot", "\u2A00"},
-	{"xopf", "\U0001D569"},
-	{"xoplus", "\u2A01"},
-	{"xotime", "\u2A02"},
-	{"xrArr", "\u27F9"},
-	{"xrarr", "\u27F6"},
-	{"xscr", "\U0001D4CD"},
-	{"xsqcup", "\u2A06"},
-	{"xuplus", "\u2A04"},
-	{"xutri", "\u25B3"},
-	{"xvee", "\u22C1"},
-	{"xwedge", "\u22C0"},
-	{"yacute", "\u00FD"},
-	{"yacy", "\u044F"},
-	{"ycirc", "\u0177"},
-	{"ycy", "\u044B"},
-	{"yen", "\u00A5"},
-	{"yfr", "\U0001D536"},
-	{"yicy", "\u0457"},
-	{"yopf", "\U0001D56A"},
-	{"yscr", "\U0001D4CE"},
-	{"yucy", "\u044E"},
-	{"yuml", "\u00FF"},
-	{"zacute", "\u017A"},
-	{"zcaron", "\u017E"},
-	{"zcy", "\u0437"},
-	{"zdot", "\u017C"},
-	{"zeetrf", "\u2128"},
-	{"zeta", "\u03B6"},
-	{"zfr", "\U0001D537"},
-	{"zhcy", "\u0436"},
-	{"zigrarr", "\u21DD"},
-	{"zopf", "\U0001D56B"},
-	{"zscr", "\U0001D4CF"},
-	{"zwj", "\u200D"},
-	{"zwnj", "\u200C"},
+	"<!ENTITY AElig \"&#xC6;\">\n"
+	"<!ENTITY AMP \"&#38;#38;\">\n"
+	"<!ENTITY Aacute \"&#xC1;\">\n"
+	"<!ENTITY Abreve \"&#x102;\">\n"
+	"<!ENTITY Acirc \"&#xC2;\">\n"
+	"<!ENTITY Acy \"&#x410;\">\n"
+	"<!ENTITY Afr \"&#x1D504;\">\n"
+	"<!ENTITY Agrave \"&#xC0;\">\n"
+	"<!ENTITY Alpha \"&#x391;\">\n"
+	"<!ENTITY Amacr \"&#x100;\">\n"
+	"<!ENTITY And \"&#x2A53;\">\n"
+	"<!ENTITY Aogon \"&#x104;\">\n"
+	"<!ENTITY Aopf \"&#x1D538;\">\n"
+	"<!ENTITY ApplyFunction \"&#x2061;\">\n"
+	"<!ENTITY Aring \"&#xC5;\">\n"
+	"<!ENTITY Ascr \"&#x1D49C;\">\n"
+	"<!ENTITY Assign \"&#x2254;\">\n"
+	"<!ENTITY Atilde \"&#xC3;\">\n"
+	"<!ENTITY Auml \"&#xC4;\">\n"
+	"<!ENTITY Backslash \"&#x2216;\">\n"
+	"<!ENTITY Barv \"&#x2AE7;\">\n"
+	"<!ENTITY Barwed \"&#x2306;\">\n"
+	"<!ENTITY Bcy \"&#x411;\">\n"
+	"<!ENTITY Because \"&#x2235;\">\n"
+	"<!ENTITY Bernoullis \"&#x212C;\">\n"
+	"<!ENTITY Beta \"&#x392;\">\n"
+	"<!ENTITY Bfr \"&#x1D505;\">\n"
+	"<!ENTITY Bopf \"&#x1D539;\">\n"
+	"<!ENTITY Breve \"&#x2D8;\">\n"
+	"<!ENTITY Bscr \"&#x212C;\">\n"
+	"<!ENTITY Bumpeq \"&#x224E;\">\n"
+	"<!ENTITY CHcy \"&#x427;\">\n"
+	"<!ENTITY COPY \"&#xA9;\">\n"
+	"<!ENTITY Cacute \"&#x106;\">\n"
+	"<!ENTITY Cap \"&#x22D2;\">\n"
+	"<!ENTITY CapitalDifferentialD \"&#x2145;\">\n"
+	"<!ENTITY Cayleys \"&#x212D;\">\n"
+	"<!ENTITY Ccaron \"&#x10C;\">\n"
+	"<!ENTITY Ccedil \"&#xC7;\">\n"
+	"<!ENTITY Ccirc \"&#x108;\">\n"
+	"<!ENTITY Cconint \"&#x2230;\">\n"
+	"<!ENTITY Cdot \"&#x10A;\">\n"
+	"<!ENTITY Cedilla \"&#xB8;\">\n"
+	"<!ENTITY CenterDot \"&#xB7;\">\n"
+	"<!ENTITY Cfr \"&#x212D;\">\n"
+	"<!ENTITY Chi \"&#x3A7;\">\n"
+	"<!ENTITY CircleDot \"&#x2299;\">\n"
+	"<!ENTITY CircleMinus \"&#x2296;\">\n"
+	"<!ENTITY CirclePlus \"&#x2295;\">\n"
+	"<!ENTITY CircleTimes \"&#x2297;\">\n"
+	"<!ENTITY ClockwiseContourIntegral \"&#x2232;\">\n"
+	"<!ENTITY CloseCurlyDoubleQuote \"&#x201D;\">\n"
+	"<!ENTITY CloseCurlyQuote \"&#x2019;\">\n"
+	"<!ENTITY Colon \"&#x2237;\">\n"
+	"<!ENTITY Colone \"&#x2A74;\">\n"
+	"<!ENTITY Congruent \"&#x2261;\">\n"
+	"<!ENTITY Conint \"&#x222F;\">\n"
+	"<!ENTITY ContourIntegral \"&#x222E;\">\n"
+	"<!ENTITY Copf \"&#x2102;\">\n"
+	"<!ENTITY Coproduct \"&#x2210;\">\n"
+	"<!ENTITY CounterClockwiseContourIntegral \"&#x2233;\">\n"
+	"<!ENTITY Cross \"&#x2A2F;\">\n"
+	"<!ENTITY Cscr \"&#x1D49E;\">\n"
+	"<!ENTITY Cup \"&#x22D3;\">\n"
+	"<!ENTITY CupCap \"&#x224D;\">\n"
+	"<!ENTITY DD \"&#x2145;\">\n"
+	"<!ENTITY DDotrahd \"&#x2911;\">\n"
+	"<!ENTITY DJcy \"&#x402;\">\n"
+	"<!ENTITY DScy \"&#x405;\">\n"
+	"<!ENTITY DZcy \"&#x40F;\">\n"
+	"<!ENTITY Dagger \"&#x2021;\">\n"
+	"<!ENTITY Darr \"&#x21A1;\">\n"
+	"<!ENTITY Dashv \"&#x2AE4;\">\n"
+	"<!ENTITY Dcaron \"&#x10E;\">\n"
+	"<!ENTITY Dcy \"&#x414;\">\n"
+	"<!ENTITY Del \"&#x2207;\">\n"
+	"<!ENTITY Delta \"&#x394;\">\n"
+	"<!ENTITY Dfr \"&#x1D507;\">\n"
+	"<!ENTITY DiacriticalAcute \"&#xB4;\">\n"
+	"<!ENTITY DiacriticalDot \"&#x2D9;\">\n"
+	"<!ENTITY DiacriticalDoubleAcute \"&#x2DD;\">\n"
+	"<!ENTITY DiacriticalGrave \"`\">\n"
+	"<!ENTITY DiacriticalTilde \"&#x2DC;\">\n"
+	"<!ENTITY Diamond \"&#x22C4;\">\n"
+	"<!ENTITY DifferentialD \"&#x2146;\">\n"
+	"<!ENTITY Dopf \"&#x1D53B;\">\n"
+	"<!ENTITY Dot \"&#xA8;\">\n"
+	"<!ENTITY DotDot \" &#x20DC;\">\n"
+	"<!ENTITY DotEqual \"&#x2250;\">\n"
+	"<!ENTITY DoubleContourIntegral \"&#x222F;\">\n"
+	"<!ENTITY DoubleDot \"&#xA8;\">\n"
+	"<!ENTITY DoubleDownArrow \"&#x21D3;\">\n"
+	"<!ENTITY DoubleLeftArrow \"&#x21D0;\">\n"
+	"<!ENTITY DoubleLeftRightArrow \"&#x21D4;\">\n"
+	"<!ENTITY DoubleLeftTee \"&#x2AE4;\">\n"
+	"<!ENTITY DoubleLongLeftArrow \"&#x27F8;\">\n"
+	"<!ENTITY DoubleLongLeftRightArrow \"&#x27FA;\">\n"
+	"<!ENTITY DoubleLongRightArrow \"&#x27F9;\">\n"
+	"<!ENTITY DoubleRightArrow \"&#x21D2;\">\n"
+	"<!ENTITY DoubleRightTee \"&#x22A8;\">\n"
+	"<!ENTITY DoubleUpArrow \"&#x21D1;\">\n"
+	"<!ENTITY DoubleUpDownArrow \"&#x21D5;\">\n"
+	"<!ENTITY DoubleVerticalBar \"&#x2225;\">\n"
+	"<!ENTITY DownArrow \"&#x2193;\">\n"
+	"<!ENTITY DownArrowBar \"&#x2913;\">\n"
+	"<!ENTITY DownArrowUpArrow \"&#x21F5;\">\n"
+	"<!ENTITY DownBreve \" &#x311;\">\n"
+	"<!ENTITY DownLeftRightVector \"&#x2950;\">\n"
+	"<!ENTITY DownLeftTeeVector \"&#x295E;\">\n"
+	"<!ENTITY DownLeftVector \"&#x21BD;\">\n"
+	"<!ENTITY DownLeftVectorBar \"&#x2956;\">\n"
+	"<!ENTITY DownRightTeeVector \"&#x295F;\">\n"
+	"<!ENTITY DownRightVector \"&#x21C1;\">\n"
+	"<!ENTITY DownRightVectorBar \"&#x2957;\">\n"
+	"<!ENTITY DownTee \"&#x22A4;\">\n"
+	"<!ENTITY DownTeeArrow \"&#x21A7;\">\n"
+	"<!ENTITY Downarrow \"&#x21D3;\">\n"
+	"<!ENTITY Dscr \"&#x1D49F;\">\n"
+	"<!ENTITY Dstrok \"&#x110;\">\n"
+	"<!ENTITY ENG \"&#x14A;\">\n"
+	"<!ENTITY ETH \"&#xD0;\">\n"
+	"<!ENTITY Eacute \"&#xC9;\">\n"
+	"<!ENTITY Ecaron \"&#x11A;\">\n"
+	"<!ENTITY Ecirc \"&#xCA;\">\n"
+	"<!ENTITY Ecy \"&#x42D;\">\n"
+	"<!ENTITY Edot \"&#x116;\">\n"
+	"<!ENTITY Efr \"&#x1D508;\">\n"
+	"<!ENTITY Egrave \"&#xC8;\">\n"
+	"<!ENTITY Element \"&#x2208;\">\n"
+	"<!ENTITY Emacr \"&#x112;\">\n"
+	"<!ENTITY EmptySmallSquare \"&#x25FB;\">\n"
+	"<!ENTITY EmptyVerySmallSquare \"&#x25AB;\">\n"
+	"<!ENTITY Eogon \"&#x118;\">\n"
+	"<!ENTITY Eopf \"&#x1D53C;\">\n"
+	"<!ENTITY Epsilon \"&#x395;\">\n"
+	"<!ENTITY Equal \"&#x2A75;\">\n"
+	"<!ENTITY EqualTilde \"&#x2242;\">\n"
+	"<!ENTITY Equilibrium \"&#x21CC;\">\n"
+	"<!ENTITY Escr \"&#x2130;\">\n"
+	"<!ENTITY Esim \"&#x2A73;\">\n"
+	"<!ENTITY Eta \"&#x397;\">\n"
+	"<!ENTITY Euml \"&#xCB;\">\n"
+	"<!ENTITY Exists \"&#x2203;\">\n"
+	"<!ENTITY ExponentialE \"&#x2147;\">\n"
+	"<!ENTITY Fcy \"&#x424;\">\n"
+	"<!ENTITY Ffr \"&#x1D509;\">\n"
+	"<!ENTITY FilledSmallSquare \"&#x25FC;\">\n"
+	"<!ENTITY FilledVerySmallSquare \"&#x25AA;\">\n"
+	"<!ENTITY Fopf \"&#x1D53D;\">\n"
+	"<!ENTITY ForAll \"&#x2200;\">\n"
+	"<!ENTITY Fouriertrf \"&#x2131;\">\n"
+	"<!ENTITY Fscr \"&#x2131;\">\n"
+	"<!ENTITY GJcy \"&#x403;\">\n"
+	"<!ENTITY GT \">\">\n"
+	"<!ENTITY Gamma \"&#x393;\">\n"
+	"<!ENTITY Gammad \"&#x3DC;\">\n"
+	"<!ENTITY Gbreve \"&#x11E;\">\n"
+	"<!ENTITY Gcedil \"&#x122;\">\n"
+	"<!ENTITY Gcirc \"&#x11C;\">\n"
+	"<!ENTITY Gcy \"&#x413;\">\n"
+	"<!ENTITY Gdot \"&#x120;\">\n"
+	"<!ENTITY Gfr \"&#x1D50A;\">\n"
+	"<!ENTITY Gg \"&#x22D9;\">\n"
+	"<!ENTITY Gopf \"&#x1D53E;\">\n"
+	"<!ENTITY GreaterEqual \"&#x2265;\">\n"
+	"<!ENTITY GreaterEqualLess \"&#x22DB;\">\n"
+	"<!ENTITY GreaterFullEqual \"&#x2267;\">\n"
+	"<!ENTITY GreaterGreater \"&#x2AA2;\">\n"
+	"<!ENTITY GreaterLess \"&#x2277;\">\n"
+	"<!ENTITY GreaterSlantEqual \"&#x2A7E;\">\n"
+	"<!ENTITY GreaterTilde \"&#x2273;\">\n"
+	"<!ENTITY Gscr \"&#x1D4A2;\">\n"
+	"<!ENTITY Gt \"&#x226B;\">\n"
+	"<!ENTITY HARDcy \"&#x42A;\">\n"
+	"<!ENTITY Hacek \"&#x2C7;\">\n"
+	"<!ENTITY Hat \"^\">\n"
+	"<!ENTITY Hcirc \"&#x124;\">\n"
+	"<!ENTITY Hfr \"&#x210C;\">\n"
+	"<!ENTITY HilbertSpace \"&#x210B;\">\n"
+	"<!ENTITY Hopf \"&#x210D;\">\n"
+	"<!ENTITY HorizontalLine \"&#x2500;\">\n"
+	"<!ENTITY Hscr \"&#x210B;\">\n"
+	"<!ENTITY Hstrok \"&#x126;\">\n"
+	"<!ENTITY HumpDownHump \"&#x224E;\">\n"
+	"<!ENTITY HumpEqual \"&#x224F;\">\n"
+	"<!ENTITY IEcy \"&#x415;\">\n"
+	"<!ENTITY IJlig \"&#x132;\">\n"
+	"<!ENTITY IOcy \"&#x401;\">\n"
+	"<!ENTITY Iacute \"&#xCD;\">\n"
+	"<!ENTITY Icirc \"&#xCE;\">\n"
+	"<!ENTITY Icy \"&#x418;\">\n"
+	"<!ENTITY Idot \"&#x130;\">\n"
+	"<!ENTITY Ifr \"&#x2111;\">\n"
+	"<!ENTITY Igrave \"&#xCC;\">\n"
+	"<!ENTITY Im \"&#x2111;\">\n"
+	"<!ENTITY Imacr \"&#x12A;\">\n"
+	"<!ENTITY ImaginaryI \"&#x2148;\">\n"
+	"<!ENTITY Implies \"&#x21D2;\">\n"
+	"<!ENTITY Int \"&#x222C;\">\n"
+	"<!ENTITY Integral \"&#x222B;\">\n"
+	"<!ENTITY Intersection \"&#x22C2;\">\n"
+	"<!ENTITY InvisibleComma \"&#x2063;\">\n"
+	"<!ENTITY InvisibleTimes \"&#x2062;\">\n"
+	"<!ENTITY Iogon \"&#x12E;\">\n"
+	"<!ENTITY Iopf \"&#x1D540;\">\n"
+	"<!ENTITY Iota \"&#x399;\">\n"
+	"<!ENTITY Iscr \"&#x2110;\">\n"
+	"<!ENTITY Itilde \"&#x128;\">\n"
+	"<!ENTITY Iukcy \"&#x406;\">\n"
+	"<!ENTITY Iuml \"&#xCF;\">\n"
+	"<!ENTITY Jcirc \"&#x134;\">\n"
+	"<!ENTITY Jcy \"&#x419;\">\n"
+	"<!ENTITY Jfr \"&#x1D50D;\">\n"
+	"<!ENTITY Jopf \"&#x1D541;\">\n"
+	"<!ENTITY Jscr \"&#x1D4A5;\">\n"
+	"<!ENTITY Jsercy \"&#x408;\">\n"
+	"<!ENTITY Jukcy \"&#x404;\">\n"
+	"<!ENTITY KHcy \"&#x425;\">\n"
+	"<!ENTITY KJcy \"&#x40C;\">\n"
+	"<!ENTITY Kappa \"&#x39A;\">\n"
+	"<!ENTITY Kcedil \"&#x136;\">\n"
+	"<!ENTITY Kcy \"&#x41A;\">\n"
+	"<!ENTITY Kfr \"&#x1D50E;\">\n"
+	"<!ENTITY Kopf \"&#x1D542;\">\n"
+	"<!ENTITY Kscr \"&#x1D4A6;\">\n"
+	"<!ENTITY LJcy \"&#x409;\">\n"
+	"<!ENTITY LT \"&#38;#60;\">\n"
+	"<!ENTITY Lacute \"&#x139;\">\n"
+	"<!ENTITY Lambda \"&#x39B;\">\n"
+	"<!ENTITY Lang \"&#x27EA;\">\n"
+	"<!ENTITY Laplacetrf \"&#x2112;\">\n"
+	"<!ENTITY Larr \"&#x219E;\">\n"
+	"<!ENTITY Lcaron \"&#x13D;\">\n"
+	"<!ENTITY Lcedil \"&#x13B;\">\n"
+	"<!ENTITY Lcy \"&#x41B;\">\n"
+	"<!ENTITY LeftAngleBracket \"&#x27E8;\">\n"
+	"<!ENTITY LeftArrow \"&#x2190;\">\n"
+	"<!ENTITY LeftArrowBar \"&#x21E4;\">\n"
+	"<!ENTITY LeftArrowRightArrow \"&#x21C6;\">\n"
+	"<!ENTITY LeftCeiling \"&#x2308;\">\n"
+	"<!ENTITY LeftDoubleBracket \"&#x27E6;\">\n"
+	"<!ENTITY LeftDownTeeVector \"&#x2961;\">\n"
+	"<!ENTITY LeftDownVector \"&#x21C3;\">\n"
+	"<!ENTITY LeftDownVectorBar \"&#x2959;\">\n"
+	"<!ENTITY LeftFloor \"&#x230A;\">\n"
+	"<!ENTITY LeftRightArrow \"&#x2194;\">\n"
+	"<!ENTITY LeftRightVector \"&#x294E;\">\n"
+	"<!ENTITY LeftTee \"&#x22A3;\">\n"
+	"<!ENTITY LeftTeeArrow \"&#x21A4;\">\n"
+	"<!ENTITY LeftTeeVector \"&#x295A;\">\n"
+	"<!ENTITY LeftTriangle \"&#x22B2;\">\n"
+	"<!ENTITY LeftTriangleBar \"&#x29CF;\">\n"
+	"<!ENTITY LeftTriangleEqual \"&#x22B4;\">\n"
+	"<!ENTITY LeftUpDownVector \"&#x2951;\">\n"
+	"<!ENTITY LeftUpTeeVector \"&#x2960;\">\n"
+	"<!ENTITY LeftUpVector \"&#x21BF;\">\n"
+	"<!ENTITY LeftUpVectorBar \"&#x2958;\">\n"
+	"<!ENTITY LeftVector \"&#x21BC;\">\n"
+	"<!ENTITY LeftVectorBar \"&#x2952;\">\n"
+	"<!ENTITY Leftarrow \"&#x21D0;\">\n"
+	"<!ENTITY Leftrightarrow \"&#x21D4;\">\n"
+	"<!ENTITY LessEqualGreater \"&#x22DA;\">\n"
+	"<!ENTITY LessFullEqual \"&#x2266;\">\n"
+	"<!ENTITY LessGreater \"&#x2276;\">\n"
+	"<!ENTITY LessLess \"&#x2AA1;\">\n"
+	"<!ENTITY LessSlantEqual \"&#x2A7D;\">\n"
+	"<!ENTITY LessTilde \"&#x2272;\">\n"
+	"<!ENTITY Lfr \"&#x1D50F;\">\n"
+	"<!ENTITY Ll \"&#x22D8;\">\n"
+	"<!ENTITY Lleftarrow \"&#x21DA;\">\n"
+	"<!ENTITY Lmidot \"&#x13F;\">\n"
+	"<!ENTITY LongLeftArrow \"&#x27F5;\">\n"
+	"<!ENTITY LongLeftRightArrow \"&#x27F7;\">\n"
+	"<!ENTITY LongRightArrow \"&#x27F6;\">\n"
+	"<!ENTITY Longleftarrow \"&#x27F8;\">\n"
+	"<!ENTITY Longleftrightarrow \"&#x27FA;\">\n"
+	"<!ENTITY Longrightarrow \"&#x27F9;\">\n"
+	"<!ENTITY Lopf \"&#x1D543;\">\n"
+	"<!ENTITY LowerLeftArrow \"&#x2199;\">\n"
+	"<!ENTITY LowerRightArrow \"&#x2198;\">\n"
+	"<!ENTITY Lscr \"&#x2112;\">\n"
+	"<!ENTITY Lsh \"&#x21B0;\">\n"
+	"<!ENTITY Lstrok \"&#x141;\">\n"
+	"<!ENTITY Lt \"&#x226A;\">\n"
+	"<!ENTITY Map \"&#x2905;\">\n"
+	"<!ENTITY Mcy \"&#x41C;\">\n"
+	"<!ENTITY MediumSpace \"&#x205F;\">\n"
+	"<!ENTITY Mellintrf \"&#x2133;\">\n"
+	"<!ENTITY Mfr \"&#x1D510;\">\n"
+	"<!ENTITY MinusPlus \"&#x2213;\">\n"
+	"<!ENTITY Mopf \"&#x1D544;\">\n"
+	"<!ENTITY Mscr \"&#x2133;\">\n"
+	"<!ENTITY Mu \"&#x39C;\">\n"
+	"<!ENTITY NJcy \"&#x40A;\">\n"
+	"<!ENTITY Nacute \"&#x143;\">\n"
+	"<!ENTITY Ncaron \"&#x147;\">\n"
+	"<!ENTITY Ncedil \"&#x145;\">\n"
+	"<!ENTITY Ncy \"&#x41D;\">\n"
+	"<!ENTITY NegativeMediumSpace \"&#x200B;\">\n"
+	"<!ENTITY NegativeThickSpace \"&#x200B;\">\n"
+	"<!ENTITY NegativeThinSpace \"&#x200B;\">\n"
+	"<!ENTITY NegativeVeryThinSpace \"&#x200B;\">\n"
+	"<!ENTITY NestedGreaterGreater \"&#x226B;\">\n"
+	"<!ENTITY NestedLessLess \"&#x226A;\">\n"
+	"<!ENTITY NewLine \"\n\">\n"
+	"<!ENTITY Nfr \"&#x1D511;\">\n"
+	"<!ENTITY NoBreak \"&#x2060;\">\n"
+	"<!ENTITY NonBreakingSpace \"&#xA0;\">\n"
+	"<!ENTITY Nopf \"&#x2115;\">\n"
+	"<!ENTITY Not \"&#x2AEC;\">\n"
+	"<!ENTITY NotCongruent \"&#x2262;\">\n"
+	"<!ENTITY NotCupCap \"&#x226D;\">\n"
+	"<!ENTITY NotDoubleVerticalBar \"&#x2226;\">\n"
+	"<!ENTITY NotElement \"&#x2209;\">\n"
+	"<!ENTITY NotEqual \"&#x2260;\">\n"
+	"<!ENTITY NotEqualTilde \"&#x2242;&#x338;\">\n"
+	"<!ENTITY NotExists \"&#x2204;\">\n"
+	"<!ENTITY NotGreater \"&#x226F;\">\n"
+	"<!ENTITY NotGreaterEqual \"&#x2271;\">\n"
+	"<!ENTITY NotGreaterFullEqual \"&#x2267;&#x338;\">\n"
+	"<!ENTITY NotGreaterGreater \"&#x226B;&#x338;\">\n"
+	"<!ENTITY NotGreaterLess \"&#x2279;\">\n"
+	"<!ENTITY NotGreaterSlantEqual \"&#x2A7E;&#x338;\">\n"
+	"<!ENTITY NotGreaterTilde \"&#x2275;\">\n"
+	"<!ENTITY NotHumpDownHump \"&#x224E;&#x338;\">\n"
+	"<!ENTITY NotHumpEqual \"&#x224F;&#x338;\">\n"
+	"<!ENTITY NotLeftTriangle \"&#x22EA;\">\n"
+	"<!ENTITY NotLeftTriangleBar \"&#x29CF;&#x338;\">\n"
+	"<!ENTITY NotLeftTriangleEqual \"&#x22EC;\">\n"
+	"<!ENTITY NotLess \"&#x226E;\">\n"
+	"<!ENTITY NotLessEqual \"&#x2270;\">\n"
+	"<!ENTITY NotLessGreater \"&#x2278;\">\n"
+	"<!ENTITY NotLessLess \"&#x226A;&#x338;\">\n"
+	"<!ENTITY NotLessSlantEqual \"&#x2A7D;&#x338;\">\n"
+	"<!ENTITY NotLessTilde \"&#x2274;\">\n"
+	"<!ENTITY NotNestedGreaterGreater \"&#x2AA2;&#x338;\">\n"
+	"<!ENTITY NotNestedLessLess \"&#x2AA1;&#x338;\">\n"
+	"<!ENTITY NotPrecedes \"&#x2280;\">\n"
+	"<!ENTITY NotPrecedesEqual \"&#x2AAF;&#x338;\">\n"
+	"<!ENTITY NotPrecedesSlantEqual \"&#x22E0;\">\n"
+	"<!ENTITY NotReverseElement \"&#x220C;\">\n"
+	"<!ENTITY NotRightTriangle \"&#x22EB;\">\n"
+	"<!ENTITY NotRightTriangleBar \"&#x29D0;&#x338;\">\n"
+	"<!ENTITY NotRightTriangleEqual \"&#x22ED;\">\n"
+	"<!ENTITY NotSquareSubset \"&#x228F;&#x338;\">\n"
+	"<!ENTITY NotSquareSubsetEqual \"&#x22E2;\">\n"
+	"<!ENTITY NotSquareSuperset \"&#x2290;&#x338;\">\n"
+	"<!ENTITY NotSquareSupersetEqual \"&#x22E3;\">\n"
+	"<!ENTITY NotSubset \"&#x2282;&#x20D2;\">\n"
+	"<!ENTITY NotSubsetEqual \"&#x2288;\">\n"
+	"<!ENTITY NotSucceeds \"&#x2281;\">\n"
+	"<!ENTITY NotSucceedsEqual \"&#x2AB0;&#x338;\">\n"
+	"<!ENTITY NotSucceedsSlantEqual \"&#x22E1;\">\n"
+	"<!ENTITY NotSucceedsTilde \"&#x227F;&#x338;\">\n"
+	"<!ENTITY NotSuperset \"&#x2283;&#x20D2;\">\n"
+	"<!ENTITY NotSupersetEqual \"&#x2289;\">\n"
+	"<!ENTITY NotTilde \"&#x2241;\">\n"
+	"<!ENTITY NotTildeEqual \"&#x2244;\">\n"
+	"<!ENTITY NotTildeFullEqual \"&#x2247;\">\n"
+	"<!ENTITY NotTildeTilde \"&#x2249;\">\n"
+	"<!ENTITY NotVerticalBar \"&#x2224;\">\n"
+	"<!ENTITY Nscr \"&#x1D4A9;\">\n"
+	"<!ENTITY Ntilde \"&#xD1;\">\n"
+	"<!ENTITY Nu \"&#x39D;\">\n"
+	"<!ENTITY OElig \"&#x152;\">\n"
+	"<!ENTITY Oacute \"&#xD3;\">\n"
+	"<!ENTITY Ocirc \"&#xD4;\">\n"
+	"<!ENTITY Ocy \"&#x41E;\">\n"
+	"<!ENTITY Odblac \"&#x150;\">\n"
+	"<!ENTITY Ofr \"&#x1D512;\">\n"
+	"<!ENTITY Ograve \"&#xD2;\">\n"
+	"<!ENTITY Omacr \"&#x14C;\">\n"
+	"<!ENTITY Omega \"&#x3A9;\">\n"
+	"<!ENTITY Omicron \"&#x39F;\">\n"
+	"<!ENTITY Oopf \"&#x1D546;\">\n"
+	"<!ENTITY OpenCurlyDoubleQuote \"&#x201C;\">\n"
+	"<!ENTITY OpenCurlyQuote \"&#x2018;\">\n"
+	"<!ENTITY Or \"&#x2A54;\">\n"
+	"<!ENTITY Oscr \"&#x1D4AA;\">\n"
+	"<!ENTITY Oslash \"&#xD8;\">\n"
+	"<!ENTITY Otilde \"&#xD5;\">\n"
+	"<!ENTITY Otimes \"&#x2A37;\">\n"
+	"<!ENTITY Ouml \"&#xD6;\">\n"
+	"<!ENTITY OverBar \"&#x203E;\">\n"
+	"<!ENTITY OverBrace \"&#x23DE;\">\n"
+	"<!ENTITY OverBracket \"&#x23B4;\">\n"
+	"<!ENTITY OverParenthesis \"&#x23DC;\">\n"
+	"<!ENTITY PartialD \"&#x2202;\">\n"
+	"<!ENTITY Pcy \"&#x41F;\">\n"
+	"<!ENTITY Pfr \"&#x1D513;\">\n"
+	"<!ENTITY Phi \"&#x3A6;\">\n"
+	"<!ENTITY Pi \"&#x3A0;\">\n"
+	"<!ENTITY PlusMinus \"&#xB1;\">\n"
+	"<!ENTITY Poincareplane \"&#x210C;\">\n"
+	"<!ENTITY Popf \"&#x2119;\">\n"
+	"<!ENTITY Pr \"&#x2ABB;\">\n"
+	"<!ENTITY Precedes \"&#x227A;\">\n"
+	"<!ENTITY PrecedesEqual \"&#x2AAF;\">\n"
+	"<!ENTITY PrecedesSlantEqual \"&#x227C;\">\n"
+	"<!ENTITY PrecedesTilde \"&#x227E;\">\n"
+	"<!ENTITY Prime \"&#x2033;\">\n"
+	"<!ENTITY Product \"&#x220F;\">\n"
+	"<!ENTITY Proportion \"&#x2237;\">\n"
+	"<!ENTITY Proportional \"&#x221D;\">\n"
+	"<!ENTITY Pscr \"&#x1D4AB;\">\n"
+	"<!ENTITY Psi \"&#x3A8;\">\n"
+	"<!ENTITY QUOT \"&#34;\">\n"
+	"<!ENTITY Qfr \"&#x1D514;\">\n"
+	"<!ENTITY Qopf \"&#x211A;\">\n"
+	"<!ENTITY Qscr \"&#x1D4AC;\">\n"
+	"<!ENTITY RBarr \"&#x2910;\">\n"
+	"<!ENTITY REG \"&#xAE;\">\n"
+	"<!ENTITY Racute \"&#x154;\">\n"
+	"<!ENTITY Rang \"&#x27EB;\">\n"
+	"<!ENTITY Rarr \"&#x21A0;\">\n"
+	"<!ENTITY Rarrtl \"&#x2916;\">\n"
+	"<!ENTITY Rcaron \"&#x158;\">\n"
+	"<!ENTITY Rcedil \"&#x156;\">\n"
+	"<!ENTITY Rcy \"&#x420;\">\n"
+	"<!ENTITY Re \"&#x211C;\">\n"
+	"<!ENTITY ReverseElement \"&#x220B;\">\n"
+	"<!ENTITY ReverseEquilibrium \"&#x21CB;\">\n"
+	"<!ENTITY ReverseUpEquilibrium \"&#x296F;\">\n"
+	"<!ENTITY Rfr \"&#x211C;\">\n"
+	"<!ENTITY Rho \"&#x3A1;\">\n"
+	"<!ENTITY RightAngleBracket \"&#x27E9;\">\n"
+	"<!ENTITY RightArrow \"&#x2192;\">\n"
+	"<!ENTITY RightArrowBar \"&#x21E5;\">\n"
+	"<!ENTITY RightArrowLeftArrow \"&#x21C4;\">\n"
+	"<!ENTITY RightCeiling \"&#x2309;\">\n"
+	"<!ENTITY RightDoubleBracket \"&#x27E7;\">\n"
+	"<!ENTITY RightDownTeeVector \"&#x295D;\">\n"
+	"<!ENTITY RightDownVector \"&#x21C2;\">\n"
+	"<!ENTITY RightDownVectorBar \"&#x2955;\">\n"
+	"<!ENTITY RightFloor \"&#x230B;\">\n"
+	"<!ENTITY RightTee \"&#x22A2;\">\n"
+	"<!ENTITY RightTeeArrow \"&#x21A6;\">\n"
+	"<!ENTITY RightTeeVector \"&#x295B;\">\n"
+	"<!ENTITY RightTriangle \"&#x22B3;\">\n"
+	"<!ENTITY RightTriangleBar \"&#x29D0;\">\n"
+	"<!ENTITY RightTriangleEqual \"&#x22B5;\">\n"
+	"<!ENTITY RightUpDownVector \"&#x294F;\">\n"
+	"<!ENTITY RightUpTeeVector \"&#x295C;\">\n"
+	"<!ENTITY RightUpVector \"&#x21BE;\">\n"
+	"<!ENTITY RightUpVectorBar \"&#x2954;\">\n"
+	"<!ENTITY RightVector \"&#x21C0;\">\n"
+	"<!ENTITY RightVectorBar \"&#x2953;\">\n"
+	"<!ENTITY Rightarrow \"&#x21D2;\">\n"
+	"<!ENTITY Ropf \"&#x211D;\">\n"
+	"<!ENTITY RoundImplies \"&#x2970;\">\n"
+	"<!ENTITY Rrightarrow \"&#x21DB;\">\n"
+	"<!ENTITY Rscr \"&#x211B;\">\n"
+	"<!ENTITY Rsh \"&#x21B1;\">\n"
+	"<!ENTITY RuleDelayed \"&#x29F4;\">\n"
+	"<!ENTITY SHCHcy \"&#x429;\">\n"
+	"<!ENTITY SHcy \"&#x428;\">\n"
+	"<!ENTITY SOFTcy \"&#x42C;\">\n"
+	"<!ENTITY Sacute \"&#x15A;\">\n"
+	"<!ENTITY Sc \"&#x2ABC;\">\n"
+	"<!ENTITY Scaron \"&#x160;\">\n"
+	"<!ENTITY Scedil \"&#x15E;\">\n"
+	"<!ENTITY Scirc \"&#x15C;\">\n"
+	"<!ENTITY Scy \"&#x421;\">\n"
+	"<!ENTITY Sfr \"&#x1D516;\">\n"
+	"<!ENTITY ShortDownArrow \"&#x2193;\">\n"
+	"<!ENTITY ShortLeftArrow \"&#x2190;\">\n"
+	"<!ENTITY ShortRightArrow \"&#x2192;\">\n"
+	"<!ENTITY ShortUpArrow \"&#x2191;\">\n"
+	"<!ENTITY Sigma \"&#x3A3;\">\n"
+	"<!ENTITY SmallCircle \"&#x2218;\">\n"
+	"<!ENTITY Sopf \"&#x1D54A;\">\n"
+	"<!ENTITY Sqrt \"&#x221A;\">\n"
+	"<!ENTITY Square \"&#x25A1;\">\n"
+	"<!ENTITY SquareIntersection \"&#x2293;\">\n"
+	"<!ENTITY SquareSubset \"&#x228F;\">\n"
+	"<!ENTITY SquareSubsetEqual \"&#x2291;\">\n"
+	"<!ENTITY SquareSuperset \"&#x2290;\">\n"
+	"<!ENTITY SquareSupersetEqual \"&#x2292;\">\n"
+	"<!ENTITY SquareUnion \"&#x2294;\">\n"
+	"<!ENTITY Sscr \"&#x1D4AE;\">\n"
+	"<!ENTITY Star \"&#x22C6;\">\n"
+	"<!ENTITY Sub \"&#x22D0;\">\n"
+	"<!ENTITY Subset \"&#x22D0;\">\n"
+	"<!ENTITY SubsetEqual \"&#x2286;\">\n"
+	"<!ENTITY Succeeds \"&#x227B;\">\n"
+	"<!ENTITY SucceedsEqual \"&#x2AB0;\">\n"
+	"<!ENTITY SucceedsSlantEqual \"&#x227D;\">\n"
+	"<!ENTITY SucceedsTilde \"&#x227F;\">\n"
+	"<!ENTITY SuchThat \"&#x220B;\">\n"
+	"<!ENTITY Sum \"&#x2211;\">\n"
+	"<!ENTITY Sup \"&#x22D1;\">\n"
+	"<!ENTITY Superset \"&#x2283;\">\n"
+	"<!ENTITY SupersetEqual \"&#x2287;\">\n"
+	"<!ENTITY Supset \"&#x22D1;\">\n"
+	"<!ENTITY THORN \"&#xDE;\">\n"
+	"<!ENTITY TRADE \"&#x2122;\">\n"
+	"<!ENTITY TSHcy \"&#x40B;\">\n"
+	"<!ENTITY TScy \"&#x426;\">\n"
+	"<!ENTITY Tab \"\t\">\n"
+	"<!ENTITY Tau \"&#x3A4;\">\n"
+	"<!ENTITY Tcaron \"&#x164;\">\n"
+	"<!ENTITY Tcedil \"&#x162;\">\n"
+	"<!ENTITY Tcy \"&#x422;\">\n"
+	"<!ENTITY Tfr \"&#x1D517;\">\n"
+	"<!ENTITY Therefore \"&#x2234;\">\n"
+	"<!ENTITY Theta \"&#x398;\">\n"
+	"<!ENTITY ThickSpace \"&#x205F;&#x200A;\">\n"
+	"<!ENTITY ThinSpace \"&#x2009;\">\n"
+	"<!ENTITY Tilde \"&#x223C;\">\n"
+	"<!ENTITY TildeEqual \"&#x2243;\">\n"
+	"<!ENTITY TildeFullEqual \"&#x2245;\">\n"
+	"<!ENTITY TildeTilde \"&#x2248;\">\n"
+	"<!ENTITY Topf \"&#x1D54B;\">\n"
+	"<!ENTITY TripleDot \" &#x20DB;\">\n"
+	"<!ENTITY Tscr \"&#x1D4AF;\">\n"
+	"<!ENTITY Tstrok \"&#x166;\">\n"
+	"<!ENTITY Uacute \"&#xDA;\">\n"
+	"<!ENTITY Uarr \"&#x219F;\">\n"
+	"<!ENTITY Uarrocir \"&#x2949;\">\n"
+	"<!ENTITY Ubrcy \"&#x40E;\">\n"
+	"<!ENTITY Ubreve \"&#x16C;\">\n"
+	"<!ENTITY Ucirc \"&#xDB;\">\n"
+	"<!ENTITY Ucy \"&#x423;\">\n"
+	"<!ENTITY Udblac \"&#x170;\">\n"
+	"<!ENTITY Ufr \"&#x1D518;\">\n"
+	"<!ENTITY Ugrave \"&#xD9;\">\n"
+	"<!ENTITY Umacr \"&#x16A;\">\n"
+	"<!ENTITY UnderBar \"_\">\n"
+	"<!ENTITY UnderBrace \"&#x23DF;\">\n"
+	"<!ENTITY UnderBracket \"&#x23B5;\">\n"
+	"<!ENTITY UnderParenthesis \"&#x23DD;\">\n"
+	"<!ENTITY Union \"&#x22C3;\">\n"
+	"<!ENTITY UnionPlus \"&#x228E;\">\n"
+	"<!ENTITY Uogon \"&#x172;\">\n"
+	"<!ENTITY Uopf \"&#x1D54C;\">\n"
+	"<!ENTITY UpArrow \"&#x2191;\">\n"
+	"<!ENTITY UpArrowBar \"&#x2912;\">\n"
+	"<!ENTITY UpArrowDownArrow \"&#x21C5;\">\n"
+	"<!ENTITY UpDownArrow \"&#x2195;\">\n"
+	"<!ENTITY UpEquilibrium \"&#x296E;\">\n"
+	"<!ENTITY UpTee \"&#x22A5;\">\n"
+	"<!ENTITY UpTeeArrow \"&#x21A5;\">\n"
+	"<!ENTITY Uparrow \"&#x21D1;\">\n"
+	"<!ENTITY Updownarrow \"&#x21D5;\">\n"
+	"<!ENTITY UpperLeftArrow \"&#x2196;\">\n"
+	"<!ENTITY UpperRightArrow \"&#x2197;\">\n"
+	"<!ENTITY Upsi \"&#x3D2;\">\n"
+	"<!ENTITY Upsilon \"&#x3A5;\">\n"
+	"<!ENTITY Uring \"&#x16E;\">\n"
+	"<!ENTITY Uscr \"&#x1D4B0;\">\n"
+	"<!ENTITY Utilde \"&#x168;\">\n"
+	"<!ENTITY Uuml \"&#xDC;\">\n"
+	"<!ENTITY VDash \"&#x22AB;\">\n"
+	"<!ENTITY Vbar \"&#x2AEB;\">\n"
+	"<!ENTITY Vcy \"&#x412;\">\n"
+	"<!ENTITY Vdash \"&#x22A9;\">\n"
+	"<!ENTITY Vdashl \"&#x2AE6;\">\n"
+	"<!ENTITY Vee \"&#x22C1;\">\n"
+	"<!ENTITY Verbar \"&#x2016;\">\n"
+	"<!ENTITY Vert \"&#x2016;\">\n"
+	"<!ENTITY VerticalBar \"&#x2223;\">\n"
+	"<!ENTITY VerticalLine \"|\">\n"
+	"<!ENTITY VerticalSeparator \"&#x2758;\">\n"
+	"<!ENTITY VerticalTilde \"&#x2240;\">\n"
+	"<!ENTITY VeryThinSpace \"&#x200A;\">\n"
+	"<!ENTITY Vfr \"&#x1D519;\">\n"
+	"<!ENTITY Vopf \"&#x1D54D;\">\n"
+	"<!ENTITY Vscr \"&#x1D4B1;\">\n"
+	"<!ENTITY Vvdash \"&#x22AA;\">\n"
+	"<!ENTITY Wcirc \"&#x174;\">\n"
+	"<!ENTITY Wedge \"&#x22C0;\">\n"
+	"<!ENTITY Wfr \"&#x1D51A;\">\n"
+	"<!ENTITY Wopf \"&#x1D54E;\">\n"
+	"<!ENTITY Wscr \"&#x1D4B2;\">\n"
+	"<!ENTITY Xfr \"&#x1D51B;\">\n"
+	"<!ENTITY Xi \"&#x39E;\">\n"
+	"<!ENTITY Xopf \"&#x1D54F;\">\n"
+	"<!ENTITY Xscr \"&#x1D4B3;\">\n"
+	"<!ENTITY YAcy \"&#x42F;\">\n"
+	"<!ENTITY YIcy \"&#x407;\">\n"
+	"<!ENTITY YUcy \"&#x42E;\">\n"
+	"<!ENTITY Yacute \"&#xDD;\">\n"
+	"<!ENTITY Ycirc \"&#x176;\">\n"
+	"<!ENTITY Ycy \"&#x42B;\">\n"
+	"<!ENTITY Yfr \"&#x1D51C;\">\n"
+	"<!ENTITY Yopf \"&#x1D550;\">\n"
+	"<!ENTITY Yscr \"&#x1D4B4;\">\n"
+	"<!ENTITY Yuml \"&#x178;\">\n"
+	"<!ENTITY ZHcy \"&#x416;\">\n"
+	"<!ENTITY Zacute \"&#x179;\">\n"
+	"<!ENTITY Zcaron \"&#x17D;\">\n"
+	"<!ENTITY Zcy \"&#x417;\">\n"
+	"<!ENTITY Zdot \"&#x17B;\">\n"
+	"<!ENTITY ZeroWidthSpace \"&#x200B;\">\n"
+	"<!ENTITY Zeta \"&#x396;\">\n"
+	"<!ENTITY Zfr \"&#x2128;\">\n"
+	"<!ENTITY Zopf \"&#x2124;\">\n"
+	"<!ENTITY Zscr \"&#x1D4B5;\">\n"
+	"<!ENTITY aacute \"&#xE1;\">\n"
+	"<!ENTITY abreve \"&#x103;\">\n"
+	"<!ENTITY ac \"&#x223E;\">\n"
+	"<!ENTITY acE \"&#x223E;&#x333;\">\n"
+	"<!ENTITY acd \"&#x223F;\">\n"
+	"<!ENTITY acirc \"&#xE2;\">\n"
+	"<!ENTITY acute \"&#xB4;\">\n"
+	"<!ENTITY acy \"&#x430;\">\n"
+	"<!ENTITY aelig \"&#xE6;\">\n"
+	"<!ENTITY af \"&#x2061;\">\n"
+	"<!ENTITY afr \"&#x1D51E;\">\n"
+	"<!ENTITY agrave \"&#xE0;\">\n"
+	"<!ENTITY alefsym \"&#x2135;\">\n"
+	"<!ENTITY aleph \"&#x2135;\">\n"
+	"<!ENTITY alpha \"&#x3B1;\">\n"
+	"<!ENTITY amacr \"&#x101;\">\n"
+	"<!ENTITY amalg \"&#x2A3F;\">\n"
+	"<!ENTITY and \"&#x2227;\">\n"
+	"<!ENTITY andand \"&#x2A55;\">\n"
+	"<!ENTITY andd \"&#x2A5C;\">\n"
+	"<!ENTITY andslope \"&#x2A58;\">\n"
+	"<!ENTITY andv \"&#x2A5A;\">\n"
+	"<!ENTITY ang \"&#x2220;\">\n"
+	"<!ENTITY ange \"&#x29A4;\">\n"
+	"<!ENTITY angle \"&#x2220;\">\n"
+	"<!ENTITY angmsd \"&#x2221;\">\n"
+	"<!ENTITY angmsdaa \"&#x29A8;\">\n"
+	"<!ENTITY angmsdab \"&#x29A9;\">\n"
+	"<!ENTITY angmsdac \"&#x29AA;\">\n"
+	"<!ENTITY angmsdad \"&#x29AB;\">\n"
+	"<!ENTITY angmsdae \"&#x29AC;\">\n"
+	"<!ENTITY angmsdaf \"&#x29AD;\">\n"
+	"<!ENTITY angmsdag \"&#x29AE;\">\n"
+	"<!ENTITY angmsdah \"&#x29AF;\">\n"
+	"<!ENTITY angrt \"&#x221F;\">\n"
+	"<!ENTITY angrtvb \"&#x22BE;\">\n"
+	"<!ENTITY angrtvbd \"&#x299D;\">\n"
+	"<!ENTITY angsph \"&#x2222;\">\n"
+	"<!ENTITY angst \"&#xC5;\">\n"
+	"<!ENTITY angzarr \"&#x237C;\">\n"
+	"<!ENTITY aogon \"&#x105;\">\n"
+	"<!ENTITY aopf \"&#x1D552;\">\n"
+	"<!ENTITY ap \"&#x2248;\">\n"
+	"<!ENTITY apE \"&#x2A70;\">\n"
+	"<!ENTITY apacir \"&#x2A6F;\">\n"
+	"<!ENTITY ape \"&#x224A;\">\n"
+	"<!ENTITY apid \"&#x224B;\">\n"
+	"<!ENTITY approx \"&#x2248;\">\n"
+	"<!ENTITY approxeq \"&#x224A;\">\n"
+	"<!ENTITY aring \"&#xE5;\">\n"
+	"<!ENTITY ascr \"&#x1D4B6;\">\n"
+	"<!ENTITY ast \"*\">\n"
+	"<!ENTITY asymp \"&#x2248;\">\n"
+	"<!ENTITY asympeq \"&#x224D;\">\n"
+	"<!ENTITY atilde \"&#xE3;\">\n"
+	"<!ENTITY auml \"&#xE4;\">\n"
+	"<!ENTITY awconint \"&#x2233;\">\n"
+	"<!ENTITY awint \"&#x2A11;\">\n"
+	"<!ENTITY bNot \"&#x2AED;\">\n"
+	"<!ENTITY backcong \"&#x224C;\">\n"
+	"<!ENTITY backepsilon \"&#x3F6;\">\n"
+	"<!ENTITY backprime \"&#x2035;\">\n"
+	"<!ENTITY backsim \"&#x223D;\">\n"
+	"<!ENTITY backsimeq \"&#x22CD;\">\n"
+	"<!ENTITY barvee \"&#x22BD;\">\n"
+	"<!ENTITY barwed \"&#x2305;\">\n"
+	"<!ENTITY barwedge \"&#x2305;\">\n"
+	"<!ENTITY bbrk \"&#x23B5;\">\n"
+	"<!ENTITY bbrktbrk \"&#x23B6;\">\n"
+	"<!ENTITY bcong \"&#x224C;\">\n"
+	"<!ENTITY bcy \"&#x431;\">\n"
+	"<!ENTITY bdquo \"&#x201E;\">\n"
+	"<!ENTITY becaus \"&#x2235;\">\n"
+	"<!ENTITY because \"&#x2235;\">\n"
+	"<!ENTITY bemptyv \"&#x29B0;\">\n"
+	"<!ENTITY bepsi \"&#x3F6;\">\n"
+	"<!ENTITY bernou \"&#x212C;\">\n"
+	"<!ENTITY beta \"&#x3B2;\">\n"
+	"<!ENTITY beth \"&#x2136;\">\n"
+	"<!ENTITY between \"&#x226C;\">\n"
+	"<!ENTITY bfr \"&#x1D51F;\">\n"
+	"<!ENTITY bigcap \"&#x22C2;\">\n"
+	"<!ENTITY bigcirc \"&#x25EF;\">\n"
+	"<!ENTITY bigcup \"&#x22C3;\">\n"
+	"<!ENTITY bigodot \"&#x2A00;\">\n"
+	"<!ENTITY bigoplus \"&#x2A01;\">\n"
+	"<!ENTITY bigotimes \"&#x2A02;\">\n"
+	"<!ENTITY bigsqcup \"&#x2A06;\">\n"
+	"<!ENTITY bigstar \"&#x2605;\">\n"
+	"<!ENTITY bigtriangledown \"&#x25BD;\">\n"
+	"<!ENTITY bigtriangleup \"&#x25B3;\">\n"
+	"<!ENTITY biguplus \"&#x2A04;\">\n"
+	"<!ENTITY bigvee \"&#x22C1;\">\n"
+	"<!ENTITY bigwedge \"&#x22C0;\">\n"
+	"<!ENTITY bkarow \"&#x290D;\">\n"
+	"<!ENTITY blacklozenge \"&#x29EB;\">\n"
+	"<!ENTITY blacksquare \"&#x25AA;\">\n"
+	"<!ENTITY blacktriangle \"&#x25B4;\">\n"
+	"<!ENTITY blacktriangledown \"&#x25BE;\">\n"
+	"<!ENTITY blacktriangleleft \"&#x25C2;\">\n"
+	"<!ENTITY blacktriangleright \"&#x25B8;\">\n"
+	"<!ENTITY blank \"&#x2423;\">\n"
+	"<!ENTITY blk12 \"&#x2592;\">\n"
+	"<!ENTITY blk14 \"&#x2591;\">\n"
+	"<!ENTITY blk34 \"&#x2593;\">\n"
+	"<!ENTITY block \"&#x2588;\">\n"
+	"<!ENTITY bne \"=&#x20E5;\">\n"
+	"<!ENTITY bnequiv \"&#x2261;&#x20E5;\">\n"
+	"<!ENTITY bnot \"&#x2310;\">\n"
+	"<!ENTITY bopf \"&#x1D553;\">\n"
+	"<!ENTITY bot \"&#x22A5;\">\n"
+	"<!ENTITY bottom \"&#x22A5;\">\n"
+	"<!ENTITY bowtie \"&#x22C8;\">\n"
+	"<!ENTITY boxDL \"&#x2557;\">\n"
+	"<!ENTITY boxDR \"&#x2554;\">\n"
+	"<!ENTITY boxDl \"&#x2556;\">\n"
+	"<!ENTITY boxDr \"&#x2553;\">\n"
+	"<!ENTITY boxH \"&#x2550;\">\n"
+	"<!ENTITY boxHD \"&#x2566;\">\n"
+	"<!ENTITY boxHU \"&#x2569;\">\n"
+	"<!ENTITY boxHd \"&#x2564;\">\n"
+	"<!ENTITY boxHu \"&#x2567;\">\n"
+	"<!ENTITY boxUL \"&#x255D;\">\n"
+	"<!ENTITY boxUR \"&#x255A;\">\n"
+	"<!ENTITY boxUl \"&#x255C;\">\n"
+	"<!ENTITY boxUr \"&#x2559;\">\n"
+	"<!ENTITY boxV \"&#x2551;\">\n"
+	"<!ENTITY boxVH \"&#x256C;\">\n"
+	"<!ENTITY boxVL \"&#x2563;\">\n"
+	"<!ENTITY boxVR \"&#x2560;\">\n"
+	"<!ENTITY boxVh \"&#x256B;\">\n"
+	"<!ENTITY boxVl \"&#x2562;\">\n"
+	"<!ENTITY boxVr \"&#x255F;\">\n"
+	"<!ENTITY boxbox \"&#x29C9;\">\n"
+	"<!ENTITY boxdL \"&#x2555;\">\n"
+	"<!ENTITY boxdR \"&#x2552;\">\n"
+	"<!ENTITY boxdl \"&#x2510;\">\n"
+	"<!ENTITY boxdr \"&#x250C;\">\n"
+	"<!ENTITY boxh \"&#x2500;\">\n"
+	"<!ENTITY boxhD \"&#x2565;\">\n"
+	"<!ENTITY boxhU \"&#x2568;\">\n"
+	"<!ENTITY boxhd \"&#x252C;\">\n"
+	"<!ENTITY boxhu \"&#x2534;\">\n"
+	"<!ENTITY boxminus \"&#x229F;\">\n"
+	"<!ENTITY boxplus \"&#x229E;\">\n"
+	"<!ENTITY boxtimes \"&#x22A0;\">\n"
+	"<!ENTITY boxuL \"&#x255B;\">\n"
+	"<!ENTITY boxuR \"&#x2558;\">\n"
+	"<!ENTITY boxul \"&#x2518;\">\n"
+	"<!ENTITY boxur \"&#x2514;\">\n"
+	"<!ENTITY boxv \"&#x2502;\">\n"
+	"<!ENTITY boxvH \"&#x256A;\">\n"
+	"<!ENTITY boxvL \"&#x2561;\">\n"
+	"<!ENTITY boxvR \"&#x255E;\">\n"
+	"<!ENTITY boxvh \"&#x253C;\">\n"
+	"<!ENTITY boxvl \"&#x2524;\">\n"
+	"<!ENTITY boxvr \"&#x251C;\">\n"
+	"<!ENTITY bprime \"&#x2035;\">\n"
+	"<!ENTITY breve \"&#x2D8;\">\n"
+	"<!ENTITY brvbar \"&#xA6;\">\n"
+	"<!ENTITY bscr \"&#x1D4B7;\">\n"
+	"<!ENTITY bsemi \"&#x204F;\">\n"
+	"<!ENTITY bsim \"&#x223D;\">\n"
+	"<!ENTITY bsime \"&#x22CD;\">\n"
+	"<!ENTITY bsol \"\\\">\n"
+	"<!ENTITY bsolb \"&#x29C5;\">\n"
+	"<!ENTITY bsolhsub \"&#x27C8;\">\n"
+	"<!ENTITY bull \"&#x2022;\">\n"
+	"<!ENTITY bullet \"&#x2022;\">\n"
+	"<!ENTITY bump \"&#x224E;\">\n"
+	"<!ENTITY bumpE \"&#x2AAE;\">\n"
+	"<!ENTITY bumpe \"&#x224F;\">\n"
+	"<!ENTITY bumpeq \"&#x224F;\">\n"
+	"<!ENTITY cacute \"&#x107;\">\n"
+	"<!ENTITY cap \"&#x2229;\">\n"
+	"<!ENTITY capand \"&#x2A44;\">\n"
+	"<!ENTITY capbrcup \"&#x2A49;\">\n"
+	"<!ENTITY capcap \"&#x2A4B;\">\n"
+	"<!ENTITY capcup \"&#x2A47;\">\n"
+	"<!ENTITY capdot \"&#x2A40;\">\n"
+	"<!ENTITY caps \"&#x2229;&#xFE00;\">\n"
+	"<!ENTITY caret \"&#x2041;\">\n"
+	"<!ENTITY caron \"&#x2C7;\">\n"
+	"<!ENTITY ccaps \"&#x2A4D;\">\n"
+	"<!ENTITY ccaron \"&#x10D;\">\n"
+	"<!ENTITY ccedil \"&#xE7;\">\n"
+	"<!ENTITY ccirc \"&#x109;\">\n"
+	"<!ENTITY ccups \"&#x2A4C;\">\n"
+	"<!ENTITY ccupssm \"&#x2A50;\">\n"
+	"<!ENTITY cdot \"&#x10B;\">\n"
+	"<!ENTITY cedil \"&#xB8;\">\n"
+	"<!ENTITY cemptyv \"&#x29B2;\">\n"
+	"<!ENTITY cent \"&#xA2;\">\n"
+	"<!ENTITY centerdot \"&#xB7;\">\n"
+	"<!ENTITY cfr \"&#x1D520;\">\n"
+	"<!ENTITY chcy \"&#x447;\">\n"
+	"<!ENTITY check \"&#x2713;\">\n"
+	"<!ENTITY checkmark \"&#x2713;\">\n"
+	"<!ENTITY chi \"&#x3C7;\">\n"
+	"<!ENTITY cir \"&#x25CB;\">\n"
+	"<!ENTITY cirE \"&#x29C3;\">\n"
+	"<!ENTITY circ \"&#x2C6;\">\n"
+	"<!ENTITY circeq \"&#x2257;\">\n"
+	"<!ENTITY circlearrowleft \"&#x21BA;\">\n"
+	"<!ENTITY circlearrowright \"&#x21BB;\">\n"
+	"<!ENTITY circledR \"&#xAE;\">\n"
+	"<!ENTITY circledS \"&#x24C8;\">\n"
+	"<!ENTITY circledast \"&#x229B;\">\n"
+	"<!ENTITY circledcirc \"&#x229A;\">\n"
+	"<!ENTITY circleddash \"&#x229D;\">\n"
+	"<!ENTITY cire \"&#x2257;\">\n"
+	"<!ENTITY cirfnint \"&#x2A10;\">\n"
+	"<!ENTITY cirmid \"&#x2AEF;\">\n"
+	"<!ENTITY cirscir \"&#x29C2;\">\n"
+	"<!ENTITY clubs \"&#x2663;\">\n"
+	"<!ENTITY clubsuit \"&#x2663;\">\n"
+	"<!ENTITY colon \":\">\n"
+	"<!ENTITY colone \"&#x2254;\">\n"
+	"<!ENTITY coloneq \"&#x2254;\">\n"
+	"<!ENTITY comma \",\">\n"
+	"<!ENTITY commat \"@\">\n"
+	"<!ENTITY comp \"&#x2201;\">\n"
+	"<!ENTITY compfn \"&#x2218;\">\n"
+	"<!ENTITY complement \"&#x2201;\">\n"
+	"<!ENTITY complexes \"&#x2102;\">\n"
+	"<!ENTITY cong \"&#x2245;\">\n"
+	"<!ENTITY congdot \"&#x2A6D;\">\n"
+	"<!ENTITY conint \"&#x222E;\">\n"
+	"<!ENTITY copf \"&#x1D554;\">\n"
+	"<!ENTITY coprod \"&#x2210;\">\n"
+	"<!ENTITY copy \"&#xA9;\">\n"
+	"<!ENTITY copysr \"&#x2117;\">\n"
+	"<!ENTITY crarr \"&#x21B5;\">\n"
+	"<!ENTITY cross \"&#x2717;\">\n"
+	"<!ENTITY cscr \"&#x1D4B8;\">\n"
+	"<!ENTITY csub \"&#x2ACF;\">\n"
+	"<!ENTITY csube \"&#x2AD1;\">\n"
+	"<!ENTITY csup \"&#x2AD0;\">\n"
+	"<!ENTITY csupe \"&#x2AD2;\">\n"
+	"<!ENTITY ctdot \"&#x22EF;\">\n"
+	"<!ENTITY cudarrl \"&#x2938;\">\n"
+	"<!ENTITY cudarrr \"&#x2935;\">\n"
+	"<!ENTITY cuepr \"&#x22DE;\">\n"
+	"<!ENTITY cuesc \"&#x22DF;\">\n"
+	"<!ENTITY cularr \"&#x21B6;\">\n"
+	"<!ENTITY cularrp \"&#x293D;\">\n"
+	"<!ENTITY cup \"&#x222A;\">\n"
+	"<!ENTITY cupbrcap \"&#x2A48;\">\n"
+	"<!ENTITY cupcap \"&#x2A46;\">\n"
+	"<!ENTITY cupcup \"&#x2A4A;\">\n"
+	"<!ENTITY cupdot \"&#x228D;\">\n"
+	"<!ENTITY cupor \"&#x2A45;\">\n"
+	"<!ENTITY cups \"&#x222A;&#xFE00;\">\n"
+	"<!ENTITY curarr \"&#x21B7;\">\n"
+	"<!ENTITY curarrm \"&#x293C;\">\n"
+	"<!ENTITY curlyeqprec \"&#x22DE;\">\n"
+	"<!ENTITY curlyeqsucc \"&#x22DF;\">\n"
+	"<!ENTITY curlyvee \"&#x22CE;\">\n"
+	"<!ENTITY curlywedge \"&#x22CF;\">\n"
+	"<!ENTITY curren \"&#xA4;\">\n"
+	"<!ENTITY curvearrowleft \"&#x21B6;\">\n"
+	"<!ENTITY curvearrowright \"&#x21B7;\">\n"
+	"<!ENTITY cuvee \"&#x22CE;\">\n"
+	"<!ENTITY cuwed \"&#x22CF;\">\n"
+	"<!ENTITY cwconint \"&#x2232;\">\n"
+	"<!ENTITY cwint \"&#x2231;\">\n"
+	"<!ENTITY cylcty \"&#x232D;\">\n"
+	"<!ENTITY dArr \"&#x21D3;\">\n"
+	"<!ENTITY dHar \"&#x2965;\">\n"
+	"<!ENTITY dagger \"&#x2020;\">\n"
+	"<!ENTITY daleth \"&#x2138;\">\n"
+	"<!ENTITY darr \"&#x2193;\">\n"
+	"<!ENTITY dash \"&#x2010;\">\n"
+	"<!ENTITY dashv \"&#x22A3;\">\n"
+	"<!ENTITY dbkarow \"&#x290F;\">\n"
+	"<!ENTITY dblac \"&#x2DD;\">\n"
+	"<!ENTITY dcaron \"&#x10F;\">\n"
+	"<!ENTITY dcy \"&#x434;\">\n"
+	"<!ENTITY dd \"&#x2146;\">\n"
+	"<!ENTITY ddagger \"&#x2021;\">\n"
+	"<!ENTITY ddarr \"&#x21CA;\">\n"
+	"<!ENTITY ddotseq \"&#x2A77;\">\n"
+	"<!ENTITY deg \"&#xB0;\">\n"
+	"<!ENTITY delta \"&#x3B4;\">\n"
+	"<!ENTITY demptyv \"&#x29B1;\">\n"
+	"<!ENTITY dfisht \"&#x297F;\">\n"
+	"<!ENTITY dfr \"&#x1D521;\">\n"
+	"<!ENTITY dharl \"&#x21C3;\">\n"
+	"<!ENTITY dharr \"&#x21C2;\">\n"
+	"<!ENTITY diam \"&#x22C4;\">\n"
+	"<!ENTITY diamond \"&#x22C4;\">\n"
+	"<!ENTITY diamondsuit \"&#x2666;\">\n"
+	"<!ENTITY diams \"&#x2666;\">\n"
+	"<!ENTITY die \"&#xA8;\">\n"
+	"<!ENTITY digamma \"&#x3DD;\">\n"
+	"<!ENTITY disin \"&#x22F2;\">\n"
+	"<!ENTITY div \"&#xF7;\">\n"
+	"<!ENTITY divide \"&#xF7;\">\n"
+	"<!ENTITY divideontimes \"&#x22C7;\">\n"
+	"<!ENTITY divonx \"&#x22C7;\">\n"
+	"<!ENTITY djcy \"&#x452;\">\n"
+	"<!ENTITY dlcorn \"&#x231E;\">\n"
+	"<!ENTITY dlcrop \"&#x230D;\">\n"
+	"<!ENTITY dollar \"$\">\n"
+	"<!ENTITY dopf \"&#x1D555;\">\n"
+	"<!ENTITY dot \"&#x2D9;\">\n"
+	"<!ENTITY doteq \"&#x2250;\">\n"
+	"<!ENTITY doteqdot \"&#x2251;\">\n"
+	"<!ENTITY dotminus \"&#x2238;\">\n"
+	"<!ENTITY dotplus \"&#x2214;\">\n"
+	"<!ENTITY dotsquare \"&#x22A1;\">\n"
+	"<!ENTITY doublebarwedge \"&#x2306;\">\n"
+	"<!ENTITY downarrow \"&#x2193;\">\n"
+	"<!ENTITY downdownarrows \"&#x21CA;\">\n"
+	"<!ENTITY downharpoonleft \"&#x21C3;\">\n"
+	"<!ENTITY downharpoonright \"&#x21C2;\">\n"
+	"<!ENTITY drbkarow \"&#x2910;\">\n"
+	"<!ENTITY drcorn \"&#x231F;\">\n"
+	"<!ENTITY drcrop \"&#x230C;\">\n"
+	"<!ENTITY dscr \"&#x1D4B9;\">\n"
+	"<!ENTITY dscy \"&#x455;\">\n"
+	"<!ENTITY dsol \"&#x29F6;\">\n"
+	"<!ENTITY dstrok \"&#x111;\">\n"
+	"<!ENTITY dtdot \"&#x22F1;\">\n"
+	"<!ENTITY dtri \"&#x25BF;\">\n"
+	"<!ENTITY dtrif \"&#x25BE;\">\n"
+	"<!ENTITY duarr \"&#x21F5;\">\n"
+	"<!ENTITY duhar \"&#x296F;\">\n"
+	"<!ENTITY dwangle \"&#x29A6;\">\n"
+	"<!ENTITY dzcy \"&#x45F;\">\n"
+	"<!ENTITY dzigrarr \"&#x27FF;\">\n"
+	"<!ENTITY eDDot \"&#x2A77;\">\n"
+	"<!ENTITY eDot \"&#x2251;\">\n"
+	"<!ENTITY eacute \"&#xE9;\">\n"
+	"<!ENTITY easter \"&#x2A6E;\">\n"
+	"<!ENTITY ecaron \"&#x11B;\">\n"
+	"<!ENTITY ecir \"&#x2256;\">\n"
+	"<!ENTITY ecirc \"&#xEA;\">\n"
+	"<!ENTITY ecolon \"&#x2255;\">\n"
+	"<!ENTITY ecy \"&#x44D;\">\n"
+	"<!ENTITY edot \"&#x117;\">\n"
+	"<!ENTITY ee \"&#x2147;\">\n"
+	"<!ENTITY efDot \"&#x2252;\">\n"
+	"<!ENTITY efr \"&#x1D522;\">\n"
+	"<!ENTITY eg \"&#x2A9A;\">\n"
+	"<!ENTITY egrave \"&#xE8;\">\n"
+	"<!ENTITY egs \"&#x2A96;\">\n"
+	"<!ENTITY egsdot \"&#x2A98;\">\n"
+	"<!ENTITY el \"&#x2A99;\">\n"
+	"<!ENTITY elinters \"&#x23E7;\">\n"
+	"<!ENTITY ell \"&#x2113;\">\n"
+	"<!ENTITY els \"&#x2A95;\">\n"
+	"<!ENTITY elsdot \"&#x2A97;\">\n"
+	"<!ENTITY emacr \"&#x113;\">\n"
+	"<!ENTITY empty \"&#x2205;\">\n"
+	"<!ENTITY emptyset \"&#x2205;\">\n"
+	"<!ENTITY emptyv \"&#x2205;\">\n"
+	"<!ENTITY emsp \"&#x2003;\">\n"
+	"<!ENTITY emsp13 \"&#x2004;\">\n"
+	"<!ENTITY emsp14 \"&#x2005;\">\n"
+	"<!ENTITY eng \"&#x14B;\">\n"
+	"<!ENTITY ensp \"&#x2002;\">\n"
+	"<!ENTITY eogon \"&#x119;\">\n"
+	"<!ENTITY eopf \"&#x1D556;\">\n"
+	"<!ENTITY epar \"&#x22D5;\">\n"
+	"<!ENTITY eparsl \"&#x29E3;\">\n"
+	"<!ENTITY eplus \"&#x2A71;\">\n"
+	"<!ENTITY epsi \"&#x3B5;\">\n"
+	"<!ENTITY epsilon \"&#x3B5;\">\n"
+	"<!ENTITY epsiv \"&#x3F5;\">\n"
+	"<!ENTITY eqcirc \"&#x2256;\">\n"
+	"<!ENTITY eqcolon \"&#x2255;\">\n"
+	"<!ENTITY eqsim \"&#x2242;\">\n"
+	"<!ENTITY eqslantgtr \"&#x2A96;\">\n"
+	"<!ENTITY eqslantless \"&#x2A95;\">\n"
+	"<!ENTITY equals \"=\">\n"
+	"<!ENTITY equest \"&#x225F;\">\n"
+	"<!ENTITY equiv \"&#x2261;\">\n"
+	"<!ENTITY equivDD \"&#x2A78;\">\n"
+	"<!ENTITY eqvparsl \"&#x29E5;\">\n"
+	"<!ENTITY erDot \"&#x2253;\">\n"
+	"<!ENTITY erarr \"&#x2971;\">\n"
+	"<!ENTITY escr \"&#x212F;\">\n"
+	"<!ENTITY esdot \"&#x2250;\">\n"
+	"<!ENTITY esim \"&#x2242;\">\n"
+	"<!ENTITY eta \"&#x3B7;\">\n"
+	"<!ENTITY eth \"&#xF0;\">\n"
+	"<!ENTITY euml \"&#xEB;\">\n"
+	"<!ENTITY euro \"&#x20AC;\">\n"
+	"<!ENTITY excl \"!\">\n"
+	"<!ENTITY exist \"&#x2203;\">\n"
+	"<!ENTITY expectation \"&#x2130;\">\n"
+	"<!ENTITY exponentiale \"&#x2147;\">\n"
+	"<!ENTITY fallingdotseq \"&#x2252;\">\n"
+	"<!ENTITY fcy \"&#x444;\">\n"
+	"<!ENTITY female \"&#x2640;\">\n"
+	"<!ENTITY ffilig \"&#xFB03;\">\n"
+	"<!ENTITY fflig \"&#xFB00;\">\n"
+	"<!ENTITY ffllig \"&#xFB04;\">\n"
+	"<!ENTITY ffr \"&#x1D523;\">\n"
+	"<!ENTITY filig \"&#xFB01;\">\n"
+	"<!ENTITY fjlig \"fj\">\n"
+	"<!ENTITY flat \"&#x266D;\">\n"
+	"<!ENTITY fllig \"&#xFB02;\">\n"
+	"<!ENTITY fltns \"&#x25B1;\">\n"
+	"<!ENTITY fnof \"&#x192;\">\n"
+	"<!ENTITY fopf \"&#x1D557;\">\n"
+	"<!ENTITY forall \"&#x2200;\">\n"
+	"<!ENTITY fork \"&#x22D4;\">\n"
+	"<!ENTITY forkv \"&#x2AD9;\">\n"
+	"<!ENTITY fpartint \"&#x2A0D;\">\n"
+	"<!ENTITY frac12 \"&#xBD;\">\n"
+	"<!ENTITY frac13 \"&#x2153;\">\n"
+	"<!ENTITY frac14 \"&#xBC;\">\n"
+	"<!ENTITY frac15 \"&#x2155;\">\n"
+	"<!ENTITY frac16 \"&#x2159;\">\n"
+	"<!ENTITY frac18 \"&#x215B;\">\n"
+	"<!ENTITY frac23 \"&#x2154;\">\n"
+	"<!ENTITY frac25 \"&#x2156;\">\n"
+	"<!ENTITY frac34 \"&#xBE;\">\n"
+	"<!ENTITY frac35 \"&#x2157;\">\n"
+	"<!ENTITY frac38 \"&#x215C;\">\n"
+	"<!ENTITY frac45 \"&#x2158;\">\n"
+	"<!ENTITY frac56 \"&#x215A;\">\n"
+	"<!ENTITY frac58 \"&#x215D;\">\n"
+	"<!ENTITY frac78 \"&#x215E;\">\n"
+	"<!ENTITY frasl \"&#x2044;\">\n"
+	"<!ENTITY frown \"&#x2322;\">\n"
+	"<!ENTITY fscr \"&#x1D4BB;\">\n"
+	"<!ENTITY gE \"&#x2267;\">\n"
+	"<!ENTITY gEl \"&#x2A8C;\">\n"
+	"<!ENTITY gacute \"&#x1F5;\">\n"
+	"<!ENTITY gamma \"&#x3B3;\">\n"
+	"<!ENTITY gammad \"&#x3DD;\">\n"
+	"<!ENTITY gap \"&#x2A86;\">\n"
+	"<!ENTITY gbreve \"&#x11F;\">\n"
+	"<!ENTITY gcirc \"&#x11D;\">\n"
+	"<!ENTITY gcy \"&#x433;\">\n"
+	"<!ENTITY gdot \"&#x121;\">\n"
+	"<!ENTITY ge \"&#x2265;\">\n"
+	"<!ENTITY gel \"&#x22DB;\">\n"
+	"<!ENTITY geq \"&#x2265;\">\n"
+	"<!ENTITY geqq \"&#x2267;\">\n"
+	"<!ENTITY geqslant \"&#x2A7E;\">\n"
+	"<!ENTITY ges \"&#x2A7E;\">\n"
+	"<!ENTITY gescc \"&#x2AA9;\">\n"
+	"<!ENTITY gesdot \"&#x2A80;\">\n"
+	"<!ENTITY gesdoto \"&#x2A82;\">\n"
+	"<!ENTITY gesdotol \"&#x2A84;\">\n"
+	"<!ENTITY gesl \"&#x22DB;&#xFE00;\">\n"
+	"<!ENTITY gesles \"&#x2A94;\">\n"
+	"<!ENTITY gfr \"&#x1D524;\">\n"
+	"<!ENTITY gg \"&#x226B;\">\n"
+	"<!ENTITY ggg \"&#x22D9;\">\n"
+	"<!ENTITY gimel \"&#x2137;\">\n"
+	"<!ENTITY gjcy \"&#x453;\">\n"
+	"<!ENTITY gl \"&#x2277;\">\n"
+	"<!ENTITY glE \"&#x2A92;\">\n"
+	"<!ENTITY gla \"&#x2AA5;\">\n"
+	"<!ENTITY glj \"&#x2AA4;\">\n"
+	"<!ENTITY gnE \"&#x2269;\">\n"
+	"<!ENTITY gnap \"&#x2A8A;\">\n"
+	"<!ENTITY gnapprox \"&#x2A8A;\">\n"
+	"<!ENTITY gne \"&#x2A88;\">\n"
+	"<!ENTITY gneq \"&#x2A88;\">\n"
+	"<!ENTITY gneqq \"&#x2269;\">\n"
+	"<!ENTITY gnsim \"&#x22E7;\">\n"
+	"<!ENTITY gopf \"&#x1D558;\">\n"
+	"<!ENTITY grave \"`\">\n"
+	"<!ENTITY gscr \"&#x210A;\">\n"
+	"<!ENTITY gsim \"&#x2273;\">\n"
+	"<!ENTITY gsime \"&#x2A8E;\">\n"
+	"<!ENTITY gsiml \"&#x2A90;\">\n"
+	"<!ENTITY gtcc \"&#x2AA7;\">\n"
+	"<!ENTITY gtcir \"&#x2A7A;\">\n"
+	"<!ENTITY gtdot \"&#x22D7;\">\n"
+	"<!ENTITY gtlPar \"&#x2995;\">\n"
+	"<!ENTITY gtquest \"&#x2A7C;\">\n"
+	"<!ENTITY gtrapprox \"&#x2A86;\">\n"
+	"<!ENTITY gtrarr \"&#x2978;\">\n"
+	"<!ENTITY gtrdot \"&#x22D7;\">\n"
+	"<!ENTITY gtreqless \"&#x22DB;\">\n"
+	"<!ENTITY gtreqqless \"&#x2A8C;\">\n"
+	"<!ENTITY gtrless \"&#x2277;\">\n"
+	"<!ENTITY gtrsim \"&#x2273;\">\n"
+	"<!ENTITY gvertneqq \"&#x2269;&#xFE00;\">\n"
+	"<!ENTITY gvnE \"&#x2269;&#xFE00;\">\n"
+	"<!ENTITY hArr \"&#x21D4;\">\n"
+	"<!ENTITY hairsp \"&#x200A;\">\n"
+	"<!ENTITY half \"&#xBD;\">\n"
+	"<!ENTITY hamilt \"&#x210B;\">\n"
+	"<!ENTITY hardcy \"&#x44A;\">\n"
+	"<!ENTITY harr \"&#x2194;\">\n"
+	"<!ENTITY harrcir \"&#x2948;\">\n"
+	"<!ENTITY harrw \"&#x21AD;\">\n"
+	"<!ENTITY hbar \"&#x210F;\">\n"
+	"<!ENTITY hcirc \"&#x125;\">\n"
+	"<!ENTITY hearts \"&#x2665;\">\n"
+	"<!ENTITY heartsuit \"&#x2665;\">\n"
+	"<!ENTITY hellip \"&#x2026;\">\n"
+	"<!ENTITY hercon \"&#x22B9;\">\n"
+	"<!ENTITY hfr \"&#x1D525;\">\n"
+	"<!ENTITY hksearow \"&#x2925;\">\n"
+	"<!ENTITY hkswarow \"&#x2926;\">\n"
+	"<!ENTITY hoarr \"&#x21FF;\">\n"
+	"<!ENTITY homtht \"&#x223B;\">\n"
+	"<!ENTITY hookleftarrow \"&#x21A9;\">\n"
+	"<!ENTITY hookrightarrow \"&#x21AA;\">\n"
+	"<!ENTITY hopf \"&#x1D559;\">\n"
+	"<!ENTITY horbar \"&#x2015;\">\n"
+	"<!ENTITY hscr \"&#x1D4BD;\">\n"
+	"<!ENTITY hslash \"&#x210F;\">\n"
+	"<!ENTITY hstrok \"&#x127;\">\n"
+	"<!ENTITY hybull \"&#x2043;\">\n"
+	"<!ENTITY hyphen \"&#x2010;\">\n"
+	"<!ENTITY iacute \"&#xED;\">\n"
+	"<!ENTITY ic \"&#x2063;\">\n"
+	"<!ENTITY icirc \"&#xEE;\">\n"
+	"<!ENTITY icy \"&#x438;\">\n"
+	"<!ENTITY iecy \"&#x435;\">\n"
+	"<!ENTITY iexcl \"&#xA1;\">\n"
+	"<!ENTITY iff \"&#x21D4;\">\n"
+	"<!ENTITY ifr \"&#x1D526;\">\n"
+	"<!ENTITY igrave \"&#xEC;\">\n"
+	"<!ENTITY ii \"&#x2148;\">\n"
+	"<!ENTITY iiiint \"&#x2A0C;\">\n"
+	"<!ENTITY iiint \"&#x222D;\">\n"
+	"<!ENTITY iinfin \"&#x29DC;\">\n"
+	"<!ENTITY iiota \"&#x2129;\">\n"
+	"<!ENTITY ijlig \"&#x133;\">\n"
+	"<!ENTITY imacr \"&#x12B;\">\n"
+	"<!ENTITY image \"&#x2111;\">\n"
+	"<!ENTITY imagline \"&#x2110;\">\n"
+	"<!ENTITY imagpart \"&#x2111;\">\n"
+	"<!ENTITY imath \"&#x131;\">\n"
+	"<!ENTITY imof \"&#x22B7;\">\n"
+	"<!ENTITY imped \"&#x1B5;\">\n"
+	"<!ENTITY in \"&#x2208;\">\n"
+	"<!ENTITY incare \"&#x2105;\">\n"
+	"<!ENTITY infin \"&#x221E;\">\n"
+	"<!ENTITY infintie \"&#x29DD;\">\n"
+	"<!ENTITY inodot \"&#x131;\">\n"
+	"<!ENTITY int \"&#x222B;\">\n"
+	"<!ENTITY intcal \"&#x22BA;\">\n"
+	"<!ENTITY integers \"&#x2124;\">\n"
+	"<!ENTITY intercal \"&#x22BA;\">\n"
+	"<!ENTITY intlarhk \"&#x2A17;\">\n"
+	"<!ENTITY intprod \"&#x2A3C;\">\n"
+	"<!ENTITY iocy \"&#x451;\">\n"
+	"<!ENTITY iogon \"&#x12F;\">\n"
+	"<!ENTITY iopf \"&#x1D55A;\">\n"
+	"<!ENTITY iota \"&#x3B9;\">\n"
+	"<!ENTITY iprod \"&#x2A3C;\">\n"
+	"<!ENTITY iquest \"&#xBF;\">\n"
+	"<!ENTITY iscr \"&#x1D4BE;\">\n"
+	"<!ENTITY isin \"&#x2208;\">\n"
+	"<!ENTITY isinE \"&#x22F9;\">\n"
+	"<!ENTITY isindot \"&#x22F5;\">\n"
+	"<!ENTITY isins \"&#x22F4;\">\n"
+	"<!ENTITY isinsv \"&#x22F3;\">\n"
+	"<!ENTITY isinv \"&#x2208;\">\n"
+	"<!ENTITY it \"&#x2062;\">\n"
+	"<!ENTITY itilde \"&#x129;\">\n"
+	"<!ENTITY iukcy \"&#x456;\">\n"
+	"<!ENTITY iuml \"&#xEF;\">\n"
+	"<!ENTITY jcirc \"&#x135;\">\n"
+	"<!ENTITY jcy \"&#x439;\">\n"
+	"<!ENTITY jfr \"&#x1D527;\">\n"
+	"<!ENTITY jmath \"&#x237;\">\n"
+	"<!ENTITY jopf \"&#x1D55B;\">\n"
+	"<!ENTITY jscr \"&#x1D4BF;\">\n"
+	"<!ENTITY jsercy \"&#x458;\">\n"
+	"<!ENTITY jukcy \"&#x454;\">\n"
+	"<!ENTITY kappa \"&#x3BA;\">\n"
+	"<!ENTITY kappav \"&#x3F0;\">\n"
+	"<!ENTITY kcedil \"&#x137;\">\n"
+	"<!ENTITY kcy \"&#x43A;\">\n"
+	"<!ENTITY kfr \"&#x1D528;\">\n"
+	"<!ENTITY kgreen \"&#x138;\">\n"
+	"<!ENTITY khcy \"&#x445;\">\n"
+	"<!ENTITY kjcy \"&#x45C;\">\n"
+	"<!ENTITY kopf \"&#x1D55C;\">\n"
+	"<!ENTITY kscr \"&#x1D4C0;\">\n"
+	"<!ENTITY lAarr \"&#x21DA;\">\n"
+	"<!ENTITY lArr \"&#x21D0;\">\n"
+	"<!ENTITY lAtail \"&#x291B;\">\n"
+	"<!ENTITY lBarr \"&#x290E;\">\n"
+	"<!ENTITY lE \"&#x2266;\">\n"
+	"<!ENTITY lEg \"&#x2A8B;\">\n"
+	"<!ENTITY lHar \"&#x2962;\">\n"
+	"<!ENTITY lacute \"&#x13A;\">\n"
+	"<!ENTITY laemptyv \"&#x29B4;\">\n"
+	"<!ENTITY lagran \"&#x2112;\">\n"
+	"<!ENTITY lambda \"&#x3BB;\">\n"
+	"<!ENTITY lang \"&#x27E8;\">\n"
+	"<!ENTITY langd \"&#x2991;\">\n"
+	"<!ENTITY langle \"&#x27E8;\">\n"
+	"<!ENTITY lap \"&#x2A85;\">\n"
+	"<!ENTITY laquo \"&#xAB;\">\n"
+	"<!ENTITY larr \"&#x2190;\">\n"
+	"<!ENTITY larrb \"&#x21E4;\">\n"
+	"<!ENTITY larrbfs \"&#x291F;\">\n"
+	"<!ENTITY larrfs \"&#x291D;\">\n"
+	"<!ENTITY larrhk \"&#x21A9;\">\n"
+	"<!ENTITY larrlp \"&#x21AB;\">\n"
+	"<!ENTITY larrpl \"&#x2939;\">\n"
+	"<!ENTITY larrsim \"&#x2973;\">\n"
+	"<!ENTITY larrtl \"&#x21A2;\">\n"
+	"<!ENTITY lat \"&#x2AAB;\">\n"
+	"<!ENTITY latail \"&#x2919;\">\n"
+	"<!ENTITY late \"&#x2AAD;\">\n"
+	"<!ENTITY lates \"&#x2AAD;&#xFE00;\">\n"
+	"<!ENTITY lbarr \"&#x290C;\">\n"
+	"<!ENTITY lbbrk \"&#x2772;\">\n"
+	"<!ENTITY lbrace \"{\">\n"
+	"<!ENTITY lbrack \"[\">\n"
+	"<!ENTITY lbrke \"&#x298B;\">\n"
+	"<!ENTITY lbrksld \"&#x298F;\">\n"
+	"<!ENTITY lbrkslu \"&#x298D;\">\n"
+	"<!ENTITY lcaron \"&#x13E;\">\n"
+	"<!ENTITY lcedil \"&#x13C;\">\n"
+	"<!ENTITY lceil \"&#x2308;\">\n"
+	"<!ENTITY lcub \"{\">\n"
+	"<!ENTITY lcy \"&#x43B;\">\n"
+	"<!ENTITY ldca \"&#x2936;\">\n"
+	"<!ENTITY ldquo \"&#x201C;\">\n"
+	"<!ENTITY ldquor \"&#x201E;\">\n"
+	"<!ENTITY ldrdhar \"&#x2967;\">\n"
+	"<!ENTITY ldrushar \"&#x294B;\">\n"
+	"<!ENTITY ldsh \"&#x21B2;\">\n"
+	"<!ENTITY le \"&#x2264;\">\n"
+	"<!ENTITY leftarrow \"&#x2190;\">\n"
+	"<!ENTITY leftarrowtail \"&#x21A2;\">\n"
+	"<!ENTITY leftharpoondown \"&#x21BD;\">\n"
+	"<!ENTITY leftharpoonup \"&#x21BC;\">\n"
+	"<!ENTITY leftleftarrows \"&#x21C7;\">\n"
+	"<!ENTITY leftrightarrow \"&#x2194;\">\n"
+	"<!ENTITY leftrightarrows \"&#x21C6;\">\n"
+	"<!ENTITY leftrightharpoons \"&#x21CB;\">\n"
+	"<!ENTITY leftrightsquigarrow \"&#x21AD;\">\n"
+	"<!ENTITY leftthreetimes \"&#x22CB;\">\n"
+	"<!ENTITY leg \"&#x22DA;\">\n"
+	"<!ENTITY leq \"&#x2264;\">\n"
+	"<!ENTITY leqq \"&#x2266;\">\n"
+	"<!ENTITY leqslant \"&#x2A7D;\">\n"
+	"<!ENTITY les \"&#x2A7D;\">\n"
+	"<!ENTITY lescc \"&#x2AA8;\">\n"
+	"<!ENTITY lesdot \"&#x2A7F;\">\n"
+	"<!ENTITY lesdoto \"&#x2A81;\">\n"
+	"<!ENTITY lesdotor \"&#x2A83;\">\n"
+	"<!ENTITY lesg \"&#x22DA;&#xFE00;\">\n"
+	"<!ENTITY lesges \"&#x2A93;\">\n"
+	"<!ENTITY lessapprox \"&#x2A85;\">\n"
+	"<!ENTITY lessdot \"&#x22D6;\">\n"
+	"<!ENTITY lesseqgtr \"&#x22DA;\">\n"
+	"<!ENTITY lesseqqgtr \"&#x2A8B;\">\n"
+	"<!ENTITY lessgtr \"&#x2276;\">\n"
+	"<!ENTITY lesssim \"&#x2272;\">\n"
+	"<!ENTITY lfisht \"&#x297C;\">\n"
+	"<!ENTITY lfloor \"&#x230A;\">\n"
+	"<!ENTITY lfr \"&#x1D529;\">\n"
+	"<!ENTITY lg \"&#x2276;\">\n"
+	"<!ENTITY lgE \"&#x2A91;\">\n"
+	"<!ENTITY lhard \"&#x21BD;\">\n"
+	"<!ENTITY lharu \"&#x21BC;\">\n"
+	"<!ENTITY lharul \"&#x296A;\">\n"
+	"<!ENTITY lhblk \"&#x2584;\">\n"
+	"<!ENTITY ljcy \"&#x459;\">\n"
+	"<!ENTITY ll \"&#x226A;\">\n"
+	"<!ENTITY llarr \"&#x21C7;\">\n"
+	"<!ENTITY llcorner \"&#x231E;\">\n"
+	"<!ENTITY llhard \"&#x296B;\">\n"
+	"<!ENTITY lltri \"&#x25FA;\">\n"
+	"<!ENTITY lmidot \"&#x140;\">\n"
+	"<!ENTITY lmoust \"&#x23B0;\">\n"
+	"<!ENTITY lmoustache \"&#x23B0;\">\n"
+	"<!ENTITY lnE \"&#x2268;\">\n"
+	"<!ENTITY lnap \"&#x2A89;\">\n"
+	"<!ENTITY lnapprox \"&#x2A89;\">\n"
+	"<!ENTITY lne \"&#x2A87;\">\n"
+	"<!ENTITY lneq \"&#x2A87;\">\n"
+	"<!ENTITY lneqq \"&#x2268;\">\n"
+	"<!ENTITY lnsim \"&#x22E6;\">\n"
+	"<!ENTITY loang \"&#x27EC;\">\n"
+	"<!ENTITY loarr \"&#x21FD;\">\n"
+	"<!ENTITY lobrk \"&#x27E6;\">\n"
+	"<!ENTITY longleftarrow \"&#x27F5;\">\n"
+	"<!ENTITY longleftrightarrow \"&#x27F7;\">\n"
+	"<!ENTITY longmapsto \"&#x27FC;\">\n"
+	"<!ENTITY longrightarrow \"&#x27F6;\">\n"
+	"<!ENTITY looparrowleft \"&#x21AB;\">\n"
+	"<!ENTITY looparrowright \"&#x21AC;\">\n"
+	"<!ENTITY lopar \"&#x2985;\">\n"
+	"<!ENTITY lopf \"&#x1D55D;\">\n"
+	"<!ENTITY loplus \"&#x2A2D;\">\n"
+	"<!ENTITY lotimes \"&#x2A34;\">\n"
+	"<!ENTITY lowast \"&#x2217;\">\n"
+	"<!ENTITY lowbar \"_\">\n"
+	"<!ENTITY loz \"&#x25CA;\">\n"
+	"<!ENTITY lozenge \"&#x25CA;\">\n"
+	"<!ENTITY lozf \"&#x29EB;\">\n"
+	"<!ENTITY lpar \"(\">\n"
+	"<!ENTITY lparlt \"&#x2993;\">\n"
+	"<!ENTITY lrarr \"&#x21C6;\">\n"
+	"<!ENTITY lrcorner \"&#x231F;\">\n"
+	"<!ENTITY lrhar \"&#x21CB;\">\n"
+	"<!ENTITY lrhard \"&#x296D;\">\n"
+	"<!ENTITY lrm \"&#x200E;\">\n"
+	"<!ENTITY lrtri \"&#x22BF;\">\n"
+	"<!ENTITY lsaquo \"&#x2039;\">\n"
+	"<!ENTITY lscr \"&#x1D4C1;\">\n"
+	"<!ENTITY lsh \"&#x21B0;\">\n"
+	"<!ENTITY lsim \"&#x2272;\">\n"
+	"<!ENTITY lsime \"&#x2A8D;\">\n"
+	"<!ENTITY lsimg \"&#x2A8F;\">\n"
+	"<!ENTITY lsqb \"[\">\n"
+	"<!ENTITY lsquo \"&#x2018;\">\n"
+	"<!ENTITY lsquor \"&#x201A;\">\n"
+	"<!ENTITY lstrok \"&#x142;\">\n"
+	"<!ENTITY ltcc \"&#x2AA6;\">\n"
+	"<!ENTITY ltcir \"&#x2A79;\">\n"
+	"<!ENTITY ltdot \"&#x22D6;\">\n"
+	"<!ENTITY lthree \"&#x22CB;\">\n"
+	"<!ENTITY ltimes \"&#x22C9;\">\n"
+	"<!ENTITY ltlarr \"&#x2976;\">\n"
+	"<!ENTITY ltquest \"&#x2A7B;\">\n"
+	"<!ENTITY ltrPar \"&#x2996;\">\n"
+	"<!ENTITY ltri \"&#x25C3;\">\n"
+	"<!ENTITY ltrie \"&#x22B4;\">\n"
+	"<!ENTITY ltrif \"&#x25C2;\">\n"
+	"<!ENTITY lurdshar \"&#x294A;\">\n"
+	"<!ENTITY luruhar \"&#x2966;\">\n"
+	"<!ENTITY lvertneqq \"&#x2268;&#xFE00;\">\n"
+	"<!ENTITY lvnE \"&#x2268;&#xFE00;\">\n"
+	"<!ENTITY mDDot \"&#x223A;\">\n"
+	"<!ENTITY macr \"&#xAF;\">\n"
+	"<!ENTITY male \"&#x2642;\">\n"
+	"<!ENTITY malt \"&#x2720;\">\n"
+	"<!ENTITY maltese \"&#x2720;\">\n"
+	"<!ENTITY map \"&#x21A6;\">\n"
+	"<!ENTITY mapsto \"&#x21A6;\">\n"
+	"<!ENTITY mapstodown \"&#x21A7;\">\n"
+	"<!ENTITY mapstoleft \"&#x21A4;\">\n"
+	"<!ENTITY mapstoup \"&#x21A5;\">\n"
+	"<!ENTITY marker \"&#x25AE;\">\n"
+	"<!ENTITY mcomma \"&#x2A29;\">\n"
+	"<!ENTITY mcy \"&#x43C;\">\n"
+	"<!ENTITY mdash \"&#x2014;\">\n"
+	"<!ENTITY measuredangle \"&#x2221;\">\n"
+	"<!ENTITY mfr \"&#x1D52A;\">\n"
+	"<!ENTITY mho \"&#x2127;\">\n"
+	"<!ENTITY micro \"&#xB5;\">\n"
+	"<!ENTITY mid \"&#x2223;\">\n"
+	"<!ENTITY midast \"*\">\n"
+	"<!ENTITY midcir \"&#x2AF0;\">\n"
+	"<!ENTITY middot \"&#xB7;\">\n"
+	"<!ENTITY minus \"&#x2212;\">\n"
+	"<!ENTITY minusb \"&#x229F;\">\n"
+	"<!ENTITY minusd \"&#x2238;\">\n"
+	"<!ENTITY minusdu \"&#x2A2A;\">\n"
+	"<!ENTITY mlcp \"&#x2ADB;\">\n"
+	"<!ENTITY mldr \"&#x2026;\">\n"
+	"<!ENTITY mnplus \"&#x2213;\">\n"
+	"<!ENTITY models \"&#x22A7;\">\n"
+	"<!ENTITY mopf \"&#x1D55E;\">\n"
+	"<!ENTITY mp \"&#x2213;\">\n"
+	"<!ENTITY mscr \"&#x1D4C2;\">\n"
+	"<!ENTITY mstpos \"&#x223E;\">\n"
+	"<!ENTITY mu \"&#x3BC;\">\n"
+	"<!ENTITY multimap \"&#x22B8;\">\n"
+	"<!ENTITY mumap \"&#x22B8;\">\n"
+	"<!ENTITY nGg \"&#x22D9;&#x338;\">\n"
+	"<!ENTITY nGt \"&#x226B;&#x20D2;\">\n"
+	"<!ENTITY nGtv \"&#x226B;&#x338;\">\n"
+	"<!ENTITY nLeftarrow \"&#x21CD;\">\n"
+	"<!ENTITY nLeftrightarrow \"&#x21CE;\">\n"
+	"<!ENTITY nLl \"&#x22D8;&#x338;\">\n"
+	"<!ENTITY nLt \"&#x226A;&#x20D2;\">\n"
+	"<!ENTITY nLtv \"&#x226A;&#x338;\">\n"
+	"<!ENTITY nRightarrow \"&#x21CF;\">\n"
+	"<!ENTITY nVDash \"&#x22AF;\">\n"
+	"<!ENTITY nVdash \"&#x22AE;\">\n"
+	"<!ENTITY nabla \"&#x2207;\">\n"
+	"<!ENTITY nacute \"&#x144;\">\n"
+	"<!ENTITY nang \"&#x2220;&#x20D2;\">\n"
+	"<!ENTITY nap \"&#x2249;\">\n"
+	"<!ENTITY napE \"&#x2A70;&#x338;\">\n"
+	"<!ENTITY napid \"&#x224B;&#x338;\">\n"
+	"<!ENTITY napos \"&#x149;\">\n"
+	"<!ENTITY napprox \"&#x2249;\">\n"
+	"<!ENTITY natur \"&#x266E;\">\n"
+	"<!ENTITY natural \"&#x266E;\">\n"
+	"<!ENTITY naturals \"&#x2115;\">\n"
+	"<!ENTITY nbsp \"&#xA0;\">\n"
+	"<!ENTITY nbump \"&#x224E;&#x338;\">\n"
+	"<!ENTITY nbumpe \"&#x224F;&#x338;\">\n"
+	"<!ENTITY ncap \"&#x2A43;\">\n"
+	"<!ENTITY ncaron \"&#x148;\">\n"
+	"<!ENTITY ncedil \"&#x146;\">\n"
+	"<!ENTITY ncong \"&#x2247;\">\n"
+	"<!ENTITY ncongdot \"&#x2A6D;&#x338;\">\n"
+	"<!ENTITY ncup \"&#x2A42;\">\n"
+	"<!ENTITY ncy \"&#x43D;\">\n"
+	"<!ENTITY ndash \"&#x2013;\">\n"
+	"<!ENTITY ne \"&#x2260;\">\n"
+	"<!ENTITY neArr \"&#x21D7;\">\n"
+	"<!ENTITY nearhk \"&#x2924;\">\n"
+	"<!ENTITY nearr \"&#x2197;\">\n"
+	"<!ENTITY nearrow \"&#x2197;\">\n"
+	"<!ENTITY nedot \"&#x2250;&#x338;\">\n"
+	"<!ENTITY nequiv \"&#x2262;\">\n"
+	"<!ENTITY nesear \"&#x2928;\">\n"
+	"<!ENTITY nesim \"&#x2242;&#x338;\">\n"
+	"<!ENTITY nexist \"&#x2204;\">\n"
+	"<!ENTITY nexists \"&#x2204;\">\n"
+	"<!ENTITY nfr \"&#x1D52B;\">\n"
+	"<!ENTITY ngE \"&#x2267;&#x338;\">\n"
+	"<!ENTITY nge \"&#x2271;\">\n"
+	"<!ENTITY ngeq \"&#x2271;\">\n"
+	"<!ENTITY ngeqq \"&#x2267;&#x338;\">\n"
+	"<!ENTITY ngeqslant \"&#x2A7E;&#x338;\">\n"
+	"<!ENTITY nges \"&#x2A7E;&#x338;\">\n"
+	"<!ENTITY ngsim \"&#x2275;\">\n"
+	"<!ENTITY ngt \"&#x226F;\">\n"
+	"<!ENTITY ngtr \"&#x226F;\">\n"
+	"<!ENTITY nhArr \"&#x21CE;\">\n"
+	"<!ENTITY nharr \"&#x21AE;\">\n"
+	"<!ENTITY nhpar \"&#x2AF2;\">\n"
+	"<!ENTITY ni \"&#x220B;\">\n"
+	"<!ENTITY nis \"&#x22FC;\">\n"
+	"<!ENTITY nisd \"&#x22FA;\">\n"
+	"<!ENTITY niv \"&#x220B;\">\n"
+	"<!ENTITY njcy \"&#x45A;\">\n"
+	"<!ENTITY nlArr \"&#x21CD;\">\n"
+	"<!ENTITY nlE \"&#x2266;&#x338;\">\n"
+	"<!ENTITY nlarr \"&#x219A;\">\n"
+	"<!ENTITY nldr \"&#x2025;\">\n"
+	"<!ENTITY nle \"&#x2270;\">\n"
+	"<!ENTITY nleftarrow \"&#x219A;\">\n"
+	"<!ENTITY nleftrightarrow \"&#x21AE;\">\n"
+	"<!ENTITY nleq \"&#x2270;\">\n"
+	"<!ENTITY nleqq \"&#x2266;&#x338;\">\n"
+	"<!ENTITY nleqslant \"&#x2A7D;&#x338;\">\n"
+	"<!ENTITY nles \"&#x2A7D;&#x338;\">\n"
+	"<!ENTITY nless \"&#x226E;\">\n"
+	"<!ENTITY nlsim \"&#x2274;\">\n"
+	"<!ENTITY nlt \"&#x226E;\">\n"
+	"<!ENTITY nltri \"&#x22EA;\">\n"
+	"<!ENTITY nltrie \"&#x22EC;\">\n"
+	"<!ENTITY nmid \"&#x2224;\">\n"
+	"<!ENTITY nopf \"&#x1D55F;\">\n"
+	"<!ENTITY not \"&#xAC;\">\n"
+	"<!ENTITY notin \"&#x2209;\">\n"
+	"<!ENTITY notinE \"&#x22F9;&#x338;\">\n"
+	"<!ENTITY notindot \"&#x22F5;&#x338;\">\n"
+	"<!ENTITY notinva \"&#x2209;\">\n"
+	"<!ENTITY notinvb \"&#x22F7;\">\n"
+	"<!ENTITY notinvc \"&#x22F6;\">\n"
+	"<!ENTITY notni \"&#x220C;\">\n"
+	"<!ENTITY notniva \"&#x220C;\">\n"
+	"<!ENTITY notnivb \"&#x22FE;\">\n"
+	"<!ENTITY notnivc \"&#x22FD;\">\n"
+	"<!ENTITY npar \"&#x2226;\">\n"
+	"<!ENTITY nparallel \"&#x2226;\">\n"
+	"<!ENTITY nparsl \"&#x2AFD;&#x20E5;\">\n"
+	"<!ENTITY npart \"&#x2202;&#x338;\">\n"
+	"<!ENTITY npolint \"&#x2A14;\">\n"
+	"<!ENTITY npr \"&#x2280;\">\n"
+	"<!ENTITY nprcue \"&#x22E0;\">\n"
+	"<!ENTITY npre \"&#x2AAF;&#x338;\">\n"
+	"<!ENTITY nprec \"&#x2280;\">\n"
+	"<!ENTITY npreceq \"&#x2AAF;&#x338;\">\n"
+	"<!ENTITY nrArr \"&#x21CF;\">\n"
+	"<!ENTITY nrarr \"&#x219B;\">\n"
+	"<!ENTITY nrarrc \"&#x2933;&#x338;\">\n"
+	"<!ENTITY nrarrw \"&#x219D;&#x338;\">\n"
+	"<!ENTITY nrightarrow \"&#x219B;\">\n"
+	"<!ENTITY nrtri \"&#x22EB;\">\n"
+	"<!ENTITY nrtrie \"&#x22ED;\">\n"
+	"<!ENTITY nsc \"&#x2281;\">\n"
+	"<!ENTITY nsccue \"&#x22E1;\">\n"
+	"<!ENTITY nsce \"&#x2AB0;&#x338;\">\n"
+	"<!ENTITY nscr \"&#x1D4C3;\">\n"
+	"<!ENTITY nshortmid \"&#x2224;\">\n"
+	"<!ENTITY nshortparallel \"&#x2226;\">\n"
+	"<!ENTITY nsim \"&#x2241;\">\n"
+	"<!ENTITY nsime \"&#x2244;\">\n"
+	"<!ENTITY nsimeq \"&#x2244;\">\n"
+	"<!ENTITY nsmid \"&#x2224;\">\n"
+	"<!ENTITY nspar \"&#x2226;\">\n"
+	"<!ENTITY nsqsube \"&#x22E2;\">\n"
+	"<!ENTITY nsqsupe \"&#x22E3;\">\n"
+	"<!ENTITY nsub \"&#x2284;\">\n"
+	"<!ENTITY nsubE \"&#x2AC5;&#x338;\">\n"
+	"<!ENTITY nsube \"&#x2288;\">\n"
+	"<!ENTITY nsubset \"&#x2282;&#x20D2;\">\n"
+	"<!ENTITY nsubseteq \"&#x2288;\">\n"
+	"<!ENTITY nsubseteqq \"&#x2AC5;&#x338;\">\n"
+	"<!ENTITY nsucc \"&#x2281;\">\n"
+	"<!ENTITY nsucceq \"&#x2AB0;&#x338;\">\n"
+	"<!ENTITY nsup \"&#x2285;\">\n"
+	"<!ENTITY nsupE \"&#x2AC6;&#x338;\">\n"
+	"<!ENTITY nsupe \"&#x2289;\">\n"
+	"<!ENTITY nsupset \"&#x2283;&#x20D2;\">\n"
+	"<!ENTITY nsupseteq \"&#x2289;\">\n"
+	"<!ENTITY nsupseteqq \"&#x2AC6;&#x338;\">\n"
+	"<!ENTITY ntgl \"&#x2279;\">\n"
+	"<!ENTITY ntilde \"&#xF1;\">\n"
+	"<!ENTITY ntlg \"&#x2278;\">\n"
+	"<!ENTITY ntriangleleft \"&#x22EA;\">\n"
+	"<!ENTITY ntrianglelefteq \"&#x22EC;\">\n"
+	"<!ENTITY ntriangleright \"&#x22EB;\">\n"
+	"<!ENTITY ntrianglerighteq \"&#x22ED;\">\n"
+	"<!ENTITY nu \"&#x3BD;\">\n"
+	"<!ENTITY num \"#\">\n"
+	"<!ENTITY numero \"&#x2116;\">\n"
+	"<!ENTITY numsp \"&#x2007;\">\n"
+	"<!ENTITY nvDash \"&#x22AD;\">\n"
+	"<!ENTITY nvHarr \"&#x2904;\">\n"
+	"<!ENTITY nvap \"&#x224D;&#x20D2;\">\n"
+	"<!ENTITY nvdash \"&#x22AC;\">\n"
+	"<!ENTITY nvge \"&#x2265;&#x20D2;\">\n"
+	"<!ENTITY nvgt \">&#x20D2;\">\n"
+	"<!ENTITY nvinfin \"&#x29DE;\">\n"
+	"<!ENTITY nvlArr \"&#x2902;\">\n"
+	"<!ENTITY nvle \"&#x2264;&#x20D2;\">\n"
+	"<!ENTITY nvlt \"&#38;#x0003C;&#x20D2;\">\n"
+	"<!ENTITY nvltrie \"&#x22B4;&#x20D2;\">\n"
+	"<!ENTITY nvrArr \"&#x2903;\">\n"
+	"<!ENTITY nvrtrie \"&#x22B5;&#x20D2;\">\n"
+	"<!ENTITY nvsim \"&#x223C;&#x20D2;\">\n"
+	"<!ENTITY nwArr \"&#x21D6;\">\n"
+	"<!ENTITY nwarhk \"&#x2923;\">\n"
+	"<!ENTITY nwarr \"&#x2196;\">\n"
+	"<!ENTITY nwarrow \"&#x2196;\">\n"
+	"<!ENTITY nwnear \"&#x2927;\">\n"
+	"<!ENTITY oS \"&#x24C8;\">\n"
+	"<!ENTITY oacute \"&#xF3;\">\n"
+	"<!ENTITY oast \"&#x229B;\">\n"
+	"<!ENTITY ocir \"&#x229A;\">\n"
+	"<!ENTITY ocirc \"&#xF4;\">\n"
+	"<!ENTITY ocy \"&#x43E;\">\n"
+	"<!ENTITY odash \"&#x229D;\">\n"
+	"<!ENTITY odblac \"&#x151;\">\n"
+	"<!ENTITY odiv \"&#x2A38;\">\n"
+	"<!ENTITY odot \"&#x2299;\">\n"
+	"<!ENTITY odsold \"&#x29BC;\">\n"
+	"<!ENTITY oelig \"&#x153;\">\n"
+	"<!ENTITY ofcir \"&#x29BF;\">\n"
+	"<!ENTITY ofr \"&#x1D52C;\">\n"
+	"<!ENTITY ogon \"&#x2DB;\">\n"
+	"<!ENTITY ograve \"&#xF2;\">\n"
+	"<!ENTITY ogt \"&#x29C1;\">\n"
+	"<!ENTITY ohbar \"&#x29B5;\">\n"
+	"<!ENTITY ohm \"&#x3A9;\">\n"
+	"<!ENTITY oint \"&#x222E;\">\n"
+	"<!ENTITY olarr \"&#x21BA;\">\n"
+	"<!ENTITY olcir \"&#x29BE;\">\n"
+	"<!ENTITY olcross \"&#x29BB;\">\n"
+	"<!ENTITY oline \"&#x203E;\">\n"
+	"<!ENTITY olt \"&#x29C0;\">\n"
+	"<!ENTITY omacr \"&#x14D;\">\n"
+	"<!ENTITY omega \"&#x3C9;\">\n"
+	"<!ENTITY omicron \"&#x3BF;\">\n"
+	"<!ENTITY omid \"&#x29B6;\">\n"
+	"<!ENTITY ominus \"&#x2296;\">\n"
+	"<!ENTITY oopf \"&#x1D560;\">\n"
+	"<!ENTITY opar \"&#x29B7;\">\n"
+	"<!ENTITY operp \"&#x29B9;\">\n"
+	"<!ENTITY oplus \"&#x2295;\">\n"
+	"<!ENTITY or \"&#x2228;\">\n"
+	"<!ENTITY orarr \"&#x21BB;\">\n"
+	"<!ENTITY ord \"&#x2A5D;\">\n"
+	"<!ENTITY order \"&#x2134;\">\n"
+	"<!ENTITY orderof \"&#x2134;\">\n"
+	"<!ENTITY ordf \"&#xAA;\">\n"
+	"<!ENTITY ordm \"&#xBA;\">\n"
+	"<!ENTITY origof \"&#x22B6;\">\n"
+	"<!ENTITY oror \"&#x2A56;\">\n"
+	"<!ENTITY orslope \"&#x2A57;\">\n"
+	"<!ENTITY orv \"&#x2A5B;\">\n"
+	"<!ENTITY oscr \"&#x2134;\">\n"
+	"<!ENTITY oslash \"&#xF8;\">\n"
+	"<!ENTITY osol \"&#x2298;\">\n"
+	"<!ENTITY otilde \"&#xF5;\">\n"
+	"<!ENTITY otimes \"&#x2297;\">\n"
+	"<!ENTITY otimesas \"&#x2A36;\">\n"
+	"<!ENTITY ouml \"&#xF6;\">\n"
+	"<!ENTITY ovbar \"&#x233D;\">\n"
+	"<!ENTITY par \"&#x2225;\">\n"
+	"<!ENTITY para \"&#xB6;\">\n"
+	"<!ENTITY parallel \"&#x2225;\">\n"
+	"<!ENTITY parsim \"&#x2AF3;\">\n"
+	"<!ENTITY parsl \"&#x2AFD;\">\n"
+	"<!ENTITY part \"&#x2202;\">\n"
+	"<!ENTITY pcy \"&#x43F;\">\n"
+	"<!ENTITY percnt \"&#37;\">\n"
+	"<!ENTITY period \".\">\n"
+	"<!ENTITY permil \"&#x2030;\">\n"
+	"<!ENTITY perp \"&#x22A5;\">\n"
+	"<!ENTITY pertenk \"&#x2031;\">\n"
+	"<!ENTITY pfr \"&#x1D52D;\">\n"
+	"<!ENTITY phi \"&#x3C6;\">\n"
+	"<!ENTITY phiv \"&#x3D5;\">\n"
+	"<!ENTITY phmmat \"&#x2133;\">\n"
+	"<!ENTITY phone \"&#x260E;\">\n"
+	"<!ENTITY pi \"&#x3C0;\">\n"
+	"<!ENTITY pitchfork \"&#x22D4;\">\n"
+	"<!ENTITY piv \"&#x3D6;\">\n"
+	"<!ENTITY planck \"&#x210F;\">\n"
+	"<!ENTITY planckh \"&#x210E;\">\n"
+	"<!ENTITY plankv \"&#x210F;\">\n"
+	"<!ENTITY plus \"+\">\n"
+	"<!ENTITY plusacir \"&#x2A23;\">\n"
+	"<!ENTITY plusb \"&#x229E;\">\n"
+	"<!ENTITY pluscir \"&#x2A22;\">\n"
+	"<!ENTITY plusdo \"&#x2214;\">\n"
+	"<!ENTITY plusdu \"&#x2A25;\">\n"
+	"<!ENTITY pluse \"&#x2A72;\">\n"
+	"<!ENTITY plusmn \"&#xB1;\">\n"
+	"<!ENTITY plussim \"&#x2A26;\">\n"
+	"<!ENTITY plustwo \"&#x2A27;\">\n"
+	"<!ENTITY pm \"&#xB1;\">\n"
+	"<!ENTITY pointint \"&#x2A15;\">\n"
+	"<!ENTITY popf \"&#x1D561;\">\n"
+	"<!ENTITY pound \"&#xA3;\">\n"
+	"<!ENTITY pr \"&#x227A;\">\n"
+	"<!ENTITY prE \"&#x2AB3;\">\n"
+	"<!ENTITY prap \"&#x2AB7;\">\n"
+	"<!ENTITY prcue \"&#x227C;\">\n"
+	"<!ENTITY pre \"&#x2AAF;\">\n"
+	"<!ENTITY prec \"&#x227A;\">\n"
+	"<!ENTITY precapprox \"&#x2AB7;\">\n"
+	"<!ENTITY preccurlyeq \"&#x227C;\">\n"
+	"<!ENTITY preceq \"&#x2AAF;\">\n"
+	"<!ENTITY precnapprox \"&#x2AB9;\">\n"
+	"<!ENTITY precneqq \"&#x2AB5;\">\n"
+	"<!ENTITY precnsim \"&#x22E8;\">\n"
+	"<!ENTITY precsim \"&#x227E;\">\n"
+	"<!ENTITY prime \"&#x2032;\">\n"
+	"<!ENTITY primes \"&#x2119;\">\n"
+	"<!ENTITY prnE \"&#x2AB5;\">\n"
+	"<!ENTITY prnap \"&#x2AB9;\">\n"
+	"<!ENTITY prnsim \"&#x22E8;\">\n"
+	"<!ENTITY prod \"&#x220F;\">\n"
+	"<!ENTITY profalar \"&#x232E;\">\n"
+	"<!ENTITY profline \"&#x2312;\">\n"
+	"<!ENTITY profsurf \"&#x2313;\">\n"
+	"<!ENTITY prop \"&#x221D;\">\n"
+	"<!ENTITY propto \"&#x221D;\">\n"
+	"<!ENTITY prsim \"&#x227E;\">\n"
+	"<!ENTITY prurel \"&#x22B0;\">\n"
+	"<!ENTITY pscr \"&#x1D4C5;\">\n"
+	"<!ENTITY psi \"&#x3C8;\">\n"
+	"<!ENTITY puncsp \"&#x2008;\">\n"
+	"<!ENTITY qfr \"&#x1D52E;\">\n"
+	"<!ENTITY qint \"&#x2A0C;\">\n"
+	"<!ENTITY qopf \"&#x1D562;\">\n"
+	"<!ENTITY qprime \"&#x2057;\">\n"
+	"<!ENTITY qscr \"&#x1D4C6;\">\n"
+	"<!ENTITY quaternions \"&#x210D;\">\n"
+	"<!ENTITY quatint \"&#x2A16;\">\n"
+	"<!ENTITY quest \"?\">\n"
+	"<!ENTITY questeq \"&#x225F;\">\n"
+	"<!ENTITY rAarr \"&#x21DB;\">\n"
+	"<!ENTITY rArr \"&#x21D2;\">\n"
+	"<!ENTITY rAtail \"&#x291C;\">\n"
+	"<!ENTITY rBarr \"&#x290F;\">\n"
+	"<!ENTITY rHar \"&#x2964;\">\n"
+	"<!ENTITY race \"&#x223D;&#x331;\">\n"
+	"<!ENTITY racute \"&#x155;\">\n"
+	"<!ENTITY radic \"&#x221A;\">\n"
+	"<!ENTITY raemptyv \"&#x29B3;\">\n"
+	"<!ENTITY rang \"&#x27E9;\">\n"
+	"<!ENTITY rangd \"&#x2992;\">\n"
+	"<!ENTITY range \"&#x29A5;\">\n"
+	"<!ENTITY rangle \"&#x27E9;\">\n"
+	"<!ENTITY raquo \"&#xBB;\">\n"
+	"<!ENTITY rarr \"&#x2192;\">\n"
+	"<!ENTITY rarrap \"&#x2975;\">\n"
+	"<!ENTITY rarrb \"&#x21E5;\">\n"
+	"<!ENTITY rarrbfs \"&#x2920;\">\n"
+	"<!ENTITY rarrc \"&#x2933;\">\n"
+	"<!ENTITY rarrfs \"&#x291E;\">\n"
+	"<!ENTITY rarrhk \"&#x21AA;\">\n"
+	"<!ENTITY rarrlp \"&#x21AC;\">\n"
+	"<!ENTITY rarrpl \"&#x2945;\">\n"
+	"<!ENTITY rarrsim \"&#x2974;\">\n"
+	"<!ENTITY rarrtl \"&#x21A3;\">\n"
+	"<!ENTITY rarrw \"&#x219D;\">\n"
+	"<!ENTITY ratail \"&#x291A;\">\n"
+	"<!ENTITY ratio \"&#x2236;\">\n"
+	"<!ENTITY rationals \"&#x211A;\">\n"
+	"<!ENTITY rbarr \"&#x290D;\">\n"
+	"<!ENTITY rbbrk \"&#x2773;\">\n"
+	"<!ENTITY rbrace \"}\">\n"
+	"<!ENTITY rbrack \"]\">\n"
+	"<!ENTITY rbrke \"&#x298C;\">\n"
+	"<!ENTITY rbrksld \"&#x298E;\">\n"
+	"<!ENTITY rbrkslu \"&#x2990;\">\n"
+	"<!ENTITY rcaron \"&#x159;\">\n"
+	"<!ENTITY rcedil \"&#x157;\">\n"
+	"<!ENTITY rceil \"&#x2309;\">\n"
+	"<!ENTITY rcub \"}\">\n"
+	"<!ENTITY rcy \"&#x440;\">\n"
+	"<!ENTITY rdca \"&#x2937;\">\n"
+	"<!ENTITY rdldhar \"&#x2969;\">\n"
+	"<!ENTITY rdquo \"&#x201D;\">\n"
+	"<!ENTITY rdquor \"&#x201D;\">\n"
+	"<!ENTITY rdsh \"&#x21B3;\">\n"
+	"<!ENTITY real \"&#x211C;\">\n"
+	"<!ENTITY realine \"&#x211B;\">\n"
+	"<!ENTITY realpart \"&#x211C;\">\n"
+	"<!ENTITY reals \"&#x211D;\">\n"
+	"<!ENTITY rect \"&#x25AD;\">\n"
+	"<!ENTITY reg \"&#xAE;\">\n"
+	"<!ENTITY rfisht \"&#x297D;\">\n"
+	"<!ENTITY rfloor \"&#x230B;\">\n"
+	"<!ENTITY rfr \"&#x1D52F;\">\n"
+	"<!ENTITY rhard \"&#x21C1;\">\n"
+	"<!ENTITY rharu \"&#x21C0;\">\n"
+	"<!ENTITY rharul \"&#x296C;\">\n"
+	"<!ENTITY rho \"&#x3C1;\">\n"
+	"<!ENTITY rhov \"&#x3F1;\">\n"
+	"<!ENTITY rightarrow \"&#x2192;\">\n"
+	"<!ENTITY rightarrowtail \"&#x21A3;\">\n"
+	"<!ENTITY rightharpoondown \"&#x21C1;\">\n"
+	"<!ENTITY rightharpoonup \"&#x21C0;\">\n"
+	"<!ENTITY rightleftarrows \"&#x21C4;\">\n"
+	"<!ENTITY rightleftharpoons \"&#x21CC;\">\n"
+	"<!ENTITY rightrightarrows \"&#x21C9;\">\n"
+	"<!ENTITY rightsquigarrow \"&#x219D;\">\n"
+	"<!ENTITY rightthreetimes \"&#x22CC;\">\n"
+	"<!ENTITY ring \"&#x2DA;\">\n"
+	"<!ENTITY risingdotseq \"&#x2253;\">\n"
+	"<!ENTITY rlarr \"&#x21C4;\">\n"
+	"<!ENTITY rlhar \"&#x21CC;\">\n"
+	"<!ENTITY rlm \"&#x200F;\">\n"
+	"<!ENTITY rmoust \"&#x23B1;\">\n"
+	"<!ENTITY rmoustache \"&#x23B1;\">\n"
+	"<!ENTITY rnmid \"&#x2AEE;\">\n"
+	"<!ENTITY roang \"&#x27ED;\">\n"
+	"<!ENTITY roarr \"&#x21FE;\">\n"
+	"<!ENTITY robrk \"&#x27E7;\">\n"
+	"<!ENTITY ropar \"&#x2986;\">\n"
+	"<!ENTITY ropf \"&#x1D563;\">\n"
+	"<!ENTITY roplus \"&#x2A2E;\">\n"
+	"<!ENTITY rotimes \"&#x2A35;\">\n"
+	"<!ENTITY rpar \")\">\n"
+	"<!ENTITY rpargt \"&#x2994;\">\n"
+	"<!ENTITY rppolint \"&#x2A12;\">\n"
+	"<!ENTITY rrarr \"&#x21C9;\">\n"
+	"<!ENTITY rsaquo \"&#x203A;\">\n"
+	"<!ENTITY rscr \"&#x1D4C7;\">\n"
+	"<!ENTITY rsh \"&#x21B1;\">\n"
+	"<!ENTITY rsqb \"]\">\n"
+	"<!ENTITY rsquo \"&#x2019;\">\n"
+	"<!ENTITY rsquor \"&#x2019;\">\n"
+	"<!ENTITY rthree \"&#x22CC;\">\n"
+	"<!ENTITY rtimes \"&#x22CA;\">\n"
+	"<!ENTITY rtri \"&#x25B9;\">\n"
+	"<!ENTITY rtrie \"&#x22B5;\">\n"
+	"<!ENTITY rtrif \"&#x25B8;\">\n"
+	"<!ENTITY rtriltri \"&#x29CE;\">\n"
+	"<!ENTITY ruluhar \"&#x2968;\">\n"
+	"<!ENTITY rx \"&#x211E;\">\n"
+	"<!ENTITY sacute \"&#x15B;\">\n"
+	"<!ENTITY sbquo \"&#x201A;\">\n"
+	"<!ENTITY sc \"&#x227B;\">\n"
+	"<!ENTITY scE \"&#x2AB4;\">\n"
+	"<!ENTITY scap \"&#x2AB8;\">\n"
+	"<!ENTITY scaron \"&#x161;\">\n"
+	"<!ENTITY sccue \"&#x227D;\">\n"
+	"<!ENTITY sce \"&#x2AB0;\">\n"
+	"<!ENTITY scedil \"&#x15F;\">\n"
+	"<!ENTITY scirc \"&#x15D;\">\n"
+	"<!ENTITY scnE \"&#x2AB6;\">\n"
+	"<!ENTITY scnap \"&#x2ABA;\">\n"
+	"<!ENTITY scnsim \"&#x22E9;\">\n"
+	"<!ENTITY scpolint \"&#x2A13;\">\n"
+	"<!ENTITY scsim \"&#x227F;\">\n"
+	"<!ENTITY scy \"&#x441;\">\n"
+	"<!ENTITY sdot \"&#x22C5;\">\n"
+	"<!ENTITY sdotb \"&#x22A1;\">\n"
+	"<!ENTITY sdote \"&#x2A66;\">\n"
+	"<!ENTITY seArr \"&#x21D8;\">\n"
+	"<!ENTITY searhk \"&#x2925;\">\n"
+	"<!ENTITY searr \"&#x2198;\">\n"
+	"<!ENTITY searrow \"&#x2198;\">\n"
+	"<!ENTITY sect \"&#xA7;\">\n"
+	"<!ENTITY semi \";\">\n"
+	"<!ENTITY seswar \"&#x2929;\">\n"
+	"<!ENTITY setminus \"&#x2216;\">\n"
+	"<!ENTITY setmn \"&#x2216;\">\n"
+	"<!ENTITY sext \"&#x2736;\">\n"
+	"<!ENTITY sfr \"&#x1D530;\">\n"
+	"<!ENTITY sfrown \"&#x2322;\">\n"
+	"<!ENTITY sharp \"&#x266F;\">\n"
+	"<!ENTITY shchcy \"&#x449;\">\n"
+	"<!ENTITY shcy \"&#x448;\">\n"
+	"<!ENTITY shortmid \"&#x2223;\">\n"
+	"<!ENTITY shortparallel \"&#x2225;\">\n"
+	"<!ENTITY shy \"&#xAD;\">\n"
+	"<!ENTITY sigma \"&#x3C3;\">\n"
+	"<!ENTITY sigmaf \"&#x3C2;\">\n"
+	"<!ENTITY sigmav \"&#x3C2;\">\n"
+	"<!ENTITY sim \"&#x223C;\">\n"
+	"<!ENTITY simdot \"&#x2A6A;\">\n"
+	"<!ENTITY sime \"&#x2243;\">\n"
+	"<!ENTITY simeq \"&#x2243;\">\n"
+	"<!ENTITY simg \"&#x2A9E;\">\n"
+	"<!ENTITY simgE \"&#x2AA0;\">\n"
+	"<!ENTITY siml \"&#x2A9D;\">\n"
+	"<!ENTITY simlE \"&#x2A9F;\">\n"
+	"<!ENTITY simne \"&#x2246;\">\n"
+	"<!ENTITY simplus \"&#x2A24;\">\n"
+	"<!ENTITY simrarr \"&#x2972;\">\n"
+	"<!ENTITY slarr \"&#x2190;\">\n"
+	"<!ENTITY smallsetminus \"&#x2216;\">\n"
+	"<!ENTITY smashp \"&#x2A33;\">\n"
+	"<!ENTITY smeparsl \"&#x29E4;\">\n"
+	"<!ENTITY smid \"&#x2223;\">\n"
+	"<!ENTITY smile \"&#x2323;\">\n"
+	"<!ENTITY smt \"&#x2AAA;\">\n"
+	"<!ENTITY smte \"&#x2AAC;\">\n"
+	"<!ENTITY smtes \"&#x2AAC;&#xFE00;\">\n"
+	"<!ENTITY softcy \"&#x44C;\">\n"
+	"<!ENTITY sol \"/\">\n"
+	"<!ENTITY solb \"&#x29C4;\">\n"
+	"<!ENTITY solbar \"&#x233F;\">\n"
+	"<!ENTITY sopf \"&#x1D564;\">\n"
+	"<!ENTITY spades \"&#x2660;\">\n"
+	"<!ENTITY spadesuit \"&#x2660;\">\n"
+	"<!ENTITY spar \"&#x2225;\">\n"
+	"<!ENTITY sqcap \"&#x2293;\">\n"
+	"<!ENTITY sqcaps \"&#x2293;&#xFE00;\">\n"
+	"<!ENTITY sqcup \"&#x2294;\">\n"
+	"<!ENTITY sqcups \"&#x2294;&#xFE00;\">\n"
+	"<!ENTITY sqsub \"&#x228F;\">\n"
+	"<!ENTITY sqsube \"&#x2291;\">\n"
+	"<!ENTITY sqsubset \"&#x228F;\">\n"
+	"<!ENTITY sqsubseteq \"&#x2291;\">\n"
+	"<!ENTITY sqsup \"&#x2290;\">\n"
+	"<!ENTITY sqsupe \"&#x2292;\">\n"
+	"<!ENTITY sqsupset \"&#x2290;\">\n"
+	"<!ENTITY sqsupseteq \"&#x2292;\">\n"
+	"<!ENTITY squ \"&#x25A1;\">\n"
+	"<!ENTITY square \"&#x25A1;\">\n"
+	"<!ENTITY squarf \"&#x25AA;\">\n"
+	"<!ENTITY squf \"&#x25AA;\">\n"
+	"<!ENTITY srarr \"&#x2192;\">\n"
+	"<!ENTITY sscr \"&#x1D4C8;\">\n"
+	"<!ENTITY ssetmn \"&#x2216;\">\n"
+	"<!ENTITY ssmile \"&#x2323;\">\n"
+	"<!ENTITY sstarf \"&#x22C6;\">\n"
+	"<!ENTITY star \"&#x2606;\">\n"
+	"<!ENTITY starf \"&#x2605;\">\n"
+	"<!ENTITY straightepsilon \"&#x3F5;\">\n"
+	"<!ENTITY straightphi \"&#x3D5;\">\n"
+	"<!ENTITY strns \"&#xAF;\">\n"
+	"<!ENTITY sub \"&#x2282;\">\n"
+	"<!ENTITY subE \"&#x2AC5;\">\n"
+	"<!ENTITY subdot \"&#x2ABD;\">\n"
+	"<!ENTITY sube \"&#x2286;\">\n"
+	"<!ENTITY subedot \"&#x2AC3;\">\n"
+	"<!ENTITY submult \"&#x2AC1;\">\n"
+	"<!ENTITY subnE \"&#x2ACB;\">\n"
+	"<!ENTITY subne \"&#x228A;\">\n"
+	"<!ENTITY subplus \"&#x2ABF;\">\n"
+	"<!ENTITY subrarr \"&#x2979;\">\n"
+	"<!ENTITY subset \"&#x2282;\">\n"
+	"<!ENTITY subseteq \"&#x2286;\">\n"
+	"<!ENTITY subseteqq \"&#x2AC5;\">\n"
+	"<!ENTITY subsetneq \"&#x228A;\">\n"
+	"<!ENTITY subsetneqq \"&#x2ACB;\">\n"
+	"<!ENTITY subsim \"&#x2AC7;\">\n"
+	"<!ENTITY subsub \"&#x2AD5;\">\n"
+	"<!ENTITY subsup \"&#x2AD3;\">\n"
+	"<!ENTITY succ \"&#x227B;\">\n"
+	"<!ENTITY succapprox \"&#x2AB8;\">\n"
+	"<!ENTITY succcurlyeq \"&#x227D;\">\n"
+	"<!ENTITY succeq \"&#x2AB0;\">\n"
+	"<!ENTITY succnapprox \"&#x2ABA;\">\n"
+	"<!ENTITY succneqq \"&#x2AB6;\">\n"
+	"<!ENTITY succnsim \"&#x22E9;\">\n"
+	"<!ENTITY succsim \"&#x227F;\">\n"
+	"<!ENTITY sum \"&#x2211;\">\n"
+	"<!ENTITY sung \"&#x266A;\">\n"
+	"<!ENTITY sup \"&#x2283;\">\n"
+	"<!ENTITY sup1 \"&#xB9;\">\n"
+	"<!ENTITY sup2 \"&#xB2;\">\n"
+	"<!ENTITY sup3 \"&#xB3;\">\n"
+	"<!ENTITY supE \"&#x2AC6;\">\n"
+	"<!ENTITY supdot \"&#x2ABE;\">\n"
+	"<!ENTITY supdsub \"&#x2AD8;\">\n"
+	"<!ENTITY supe \"&#x2287;\">\n"
+	"<!ENTITY supedot \"&#x2AC4;\">\n"
+	"<!ENTITY suphsol \"&#x27C9;\">\n"
+	"<!ENTITY suphsub \"&#x2AD7;\">\n"
+	"<!ENTITY suplarr \"&#x297B;\">\n"
+	"<!ENTITY supmult \"&#x2AC2;\">\n"
+	"<!ENTITY supnE \"&#x2ACC;\">\n"
+	"<!ENTITY supne \"&#x228B;\">\n"
+	"<!ENTITY supplus \"&#x2AC0;\">\n"
+	"<!ENTITY supset \"&#x2283;\">\n"
+	"<!ENTITY supseteq \"&#x2287;\">\n"
+	"<!ENTITY supseteqq \"&#x2AC6;\">\n"
+	"<!ENTITY supsetneq \"&#x228B;\">\n"
+	"<!ENTITY supsetneqq \"&#x2ACC;\">\n"
+	"<!ENTITY supsim \"&#x2AC8;\">\n"
+	"<!ENTITY supsub \"&#x2AD4;\">\n"
+	"<!ENTITY supsup \"&#x2AD6;\">\n"
+	"<!ENTITY swArr \"&#x21D9;\">\n"
+	"<!ENTITY swarhk \"&#x2926;\">\n"
+	"<!ENTITY swarr \"&#x2199;\">\n"
+	"<!ENTITY swarrow \"&#x2199;\">\n"
+	"<!ENTITY swnwar \"&#x292A;\">\n"
+	"<!ENTITY szlig \"&#xDF;\">\n"
+	"<!ENTITY target \"&#x2316;\">\n"
+	"<!ENTITY tau \"&#x3C4;\">\n"
+	"<!ENTITY tbrk \"&#x23B4;\">\n"
+	"<!ENTITY tcaron \"&#x165;\">\n"
+	"<!ENTITY tcedil \"&#x163;\">\n"
+	"<!ENTITY tcy \"&#x442;\">\n"
+	"<!ENTITY tdot \" &#x20DB;\">\n"
+	"<!ENTITY telrec \"&#x2315;\">\n"
+	"<!ENTITY tfr \"&#x1D531;\">\n"
+	"<!ENTITY there4 \"&#x2234;\">\n"
+	"<!ENTITY therefore \"&#x2234;\">\n"
+	"<!ENTITY theta \"&#x3B8;\">\n"
+	"<!ENTITY thetasym \"&#x3D1;\">\n"
+	"<!ENTITY thetav \"&#x3D1;\">\n"
+	"<!ENTITY thickapprox \"&#x2248;\">\n"
+	"<!ENTITY thicksim \"&#x223C;\">\n"
+	"<!ENTITY thinsp \"&#x2009;\">\n"
+	"<!ENTITY thkap \"&#x2248;\">\n"
+	"<!ENTITY thksim \"&#x223C;\">\n"
+	"<!ENTITY thorn \"&#xFE;\">\n"
+	"<!ENTITY tilde \"&#x2DC;\">\n"
+	"<!ENTITY times \"&#xD7;\">\n"
+	"<!ENTITY timesb \"&#x22A0;\">\n"
+	"<!ENTITY timesbar \"&#x2A31;\">\n"
+	"<!ENTITY timesd \"&#x2A30;\">\n"
+	"<!ENTITY tint \"&#x222D;\">\n"
+	"<!ENTITY toea \"&#x2928;\">\n"
+	"<!ENTITY top \"&#x22A4;\">\n"
+	"<!ENTITY topbot \"&#x2336;\">\n"
+	"<!ENTITY topcir \"&#x2AF1;\">\n"
+	"<!ENTITY topf \"&#x1D565;\">\n"
+	"<!ENTITY topfork \"&#x2ADA;\">\n"
+	"<!ENTITY tosa \"&#x2929;\">\n"
+	"<!ENTITY tprime \"&#x2034;\">\n"
+	"<!ENTITY trade \"&#x2122;\">\n"
+	"<!ENTITY triangle \"&#x25B5;\">\n"
+	"<!ENTITY triangledown \"&#x25BF;\">\n"
+	"<!ENTITY triangleleft \"&#x25C3;\">\n"
+	"<!ENTITY trianglelefteq \"&#x22B4;\">\n"
+	"<!ENTITY triangleq \"&#x225C;\">\n"
+	"<!ENTITY triangleright \"&#x25B9;\">\n"
+	"<!ENTITY trianglerighteq \"&#x22B5;\">\n"
+	"<!ENTITY tridot \"&#x25EC;\">\n"
+	"<!ENTITY trie \"&#x225C;\">\n"
+	"<!ENTITY triminus \"&#x2A3A;\">\n"
+	"<!ENTITY triplus \"&#x2A39;\">\n"
+	"<!ENTITY trisb \"&#x29CD;\">\n"
+	"<!ENTITY tritime \"&#x2A3B;\">\n"
+	"<!ENTITY trpezium \"&#x23E2;\">\n"
+	"<!ENTITY tscr \"&#x1D4C9;\">\n"
+	"<!ENTITY tscy \"&#x446;\">\n"
+	"<!ENTITY tshcy \"&#x45B;\">\n"
+	"<!ENTITY tstrok \"&#x167;\">\n"
+	"<!ENTITY twixt \"&#x226C;\">\n"
+	"<!ENTITY twoheadleftarrow \"&#x219E;\">\n"
+	"<!ENTITY twoheadrightarrow \"&#x21A0;\">\n"
+	"<!ENTITY uArr \"&#x21D1;\">\n"
+	"<!ENTITY uHar \"&#x2963;\">\n"
+	"<!ENTITY uacute \"&#xFA;\">\n"
+	"<!ENTITY uarr \"&#x2191;\">\n"
+	"<!ENTITY ubrcy \"&#x45E;\">\n"
+	"<!ENTITY ubreve \"&#x16D;\">\n"
+	"<!ENTITY ucirc \"&#xFB;\">\n"
+	"<!ENTITY ucy \"&#x443;\">\n"
+	"<!ENTITY udarr \"&#x21C5;\">\n"
+	"<!ENTITY udblac \"&#x171;\">\n"
+	"<!ENTITY udhar \"&#x296E;\">\n"
+	"<!ENTITY ufisht \"&#x297E;\">\n"
+	"<!ENTITY ufr \"&#x1D532;\">\n"
+	"<!ENTITY ugrave \"&#xF9;\">\n"
+	"<!ENTITY uharl \"&#x21BF;\">\n"
+	"<!ENTITY uharr \"&#x21BE;\">\n"
+	"<!ENTITY uhblk \"&#x2580;\">\n"
+	"<!ENTITY ulcorn \"&#x231C;\">\n"
+	"<!ENTITY ulcorner \"&#x231C;\">\n"
+	"<!ENTITY ulcrop \"&#x230F;\">\n"
+	"<!ENTITY ultri \"&#x25F8;\">\n"
+	"<!ENTITY umacr \"&#x16B;\">\n"
+	"<!ENTITY uml \"&#xA8;\">\n"
+	"<!ENTITY uogon \"&#x173;\">\n"
+	"<!ENTITY uopf \"&#x1D566;\">\n"
+	"<!ENTITY uparrow \"&#x2191;\">\n"
+	"<!ENTITY updownarrow \"&#x2195;\">\n"
+	"<!ENTITY upharpoonleft \"&#x21BF;\">\n"
+	"<!ENTITY upharpoonright \"&#x21BE;\">\n"
+	"<!ENTITY uplus \"&#x228E;\">\n"
+	"<!ENTITY upsi \"&#x3C5;\">\n"
+	"<!ENTITY upsih \"&#x3D2;\">\n"
+	"<!ENTITY upsilon \"&#x3C5;\">\n"
+	"<!ENTITY upuparrows \"&#x21C8;\">\n"
+	"<!ENTITY urcorn \"&#x231D;\">\n"
+	"<!ENTITY urcorner \"&#x231D;\">\n"
+	"<!ENTITY urcrop \"&#x230E;\">\n"
+	"<!ENTITY uring \"&#x16F;\">\n"
+	"<!ENTITY urtri \"&#x25F9;\">\n"
+	"<!ENTITY uscr \"&#x1D4CA;\">\n"
+	"<!ENTITY utdot \"&#x22F0;\">\n"
+	"<!ENTITY utilde \"&#x169;\">\n"
+	"<!ENTITY utri \"&#x25B5;\">\n"
+	"<!ENTITY utrif \"&#x25B4;\">\n"
+	"<!ENTITY uuarr \"&#x21C8;\">\n"
+	"<!ENTITY uuml \"&#xFC;\">\n"
+	"<!ENTITY uwangle \"&#x29A7;\">\n"
+	"<!ENTITY vArr \"&#x21D5;\">\n"
+	"<!ENTITY vBar \"&#x2AE8;\">\n"
+	"<!ENTITY vBarv \"&#x2AE9;\">\n"
+	"<!ENTITY vDash \"&#x22A8;\">\n"
+	"<!ENTITY vangrt \"&#x299C;\">\n"
+	"<!ENTITY varepsilon \"&#x3F5;\">\n"
+	"<!ENTITY varkappa \"&#x3F0;\">\n"
+	"<!ENTITY varnothing \"&#x2205;\">\n"
+	"<!ENTITY varphi \"&#x3D5;\">\n"
+	"<!ENTITY varpi \"&#x3D6;\">\n"
+	"<!ENTITY varpropto \"&#x221D;\">\n"
+	"<!ENTITY varr \"&#x2195;\">\n"
+	"<!ENTITY varrho \"&#x3F1;\">\n"
+	"<!ENTITY varsigma \"&#x3C2;\">\n"
+	"<!ENTITY varsubsetneq \"&#x228A;&#xFE00;\">\n"
+	"<!ENTITY varsubsetneqq \"&#x2ACB;&#xFE00;\">\n"
+	"<!ENTITY varsupsetneq \"&#x228B;&#xFE00;\">\n"
+	"<!ENTITY varsupsetneqq \"&#x2ACC;&#xFE00;\">\n"
+	"<!ENTITY vartheta \"&#x3D1;\">\n"
+	"<!ENTITY vartriangleleft \"&#x22B2;\">\n"
+	"<!ENTITY vartriangleright \"&#x22B3;\">\n"
+	"<!ENTITY vcy \"&#x432;\">\n"
+	"<!ENTITY vdash \"&#x22A2;\">\n"
+	"<!ENTITY vee \"&#x2228;\">\n"
+	"<!ENTITY veebar \"&#x22BB;\">\n"
+	"<!ENTITY veeeq \"&#x225A;\">\n"
+	"<!ENTITY vellip \"&#x22EE;\">\n"
+	"<!ENTITY verbar \"|\">\n"
+	"<!ENTITY vert \"|\">\n"
+	"<!ENTITY vfr \"&#x1D533;\">\n"
+	"<!ENTITY vltri \"&#x22B2;\">\n"
+	"<!ENTITY vnsub \"&#x2282;&#x20D2;\">\n"
+	"<!ENTITY vnsup \"&#x2283;&#x20D2;\">\n"
+	"<!ENTITY vopf \"&#x1D567;\">\n"
+	"<!ENTITY vprop \"&#x221D;\">\n"
+	"<!ENTITY vrtri \"&#x22B3;\">\n"
+	"<!ENTITY vscr \"&#x1D4CB;\">\n"
+	"<!ENTITY vsubnE \"&#x2ACB;&#xFE00;\">\n"
+	"<!ENTITY vsubne \"&#x228A;&#xFE00;\">\n"
+	"<!ENTITY vsupnE \"&#x2ACC;&#xFE00;\">\n"
+	"<!ENTITY vsupne \"&#x228B;&#xFE00;\">\n"
+	"<!ENTITY vzigzag \"&#x299A;\">\n"
+	"<!ENTITY wcirc \"&#x175;\">\n"
+	"<!ENTITY wedbar \"&#x2A5F;\">\n"
+	"<!ENTITY wedge \"&#x2227;\">\n"
+	"<!ENTITY wedgeq \"&#x2259;\">\n"
+	"<!ENTITY weierp \"&#x2118;\">\n"
+	"<!ENTITY wfr \"&#x1D534;\">\n"
+	"<!ENTITY wopf \"&#x1D568;\">\n"
+	"<!ENTITY wp \"&#x2118;\">\n"
+	"<!ENTITY wr \"&#x2240;\">\n"
+	"<!ENTITY wreath \"&#x2240;\">\n"
+	"<!ENTITY wscr \"&#x1D4CC;\">\n"
+	"<!ENTITY xcap \"&#x22C2;\">\n"
+	"<!ENTITY xcirc \"&#x25EF;\">\n"
+	"<!ENTITY xcup \"&#x22C3;\">\n"
+	"<!ENTITY xdtri \"&#x25BD;\">\n"
+	"<!ENTITY xfr \"&#x1D535;\">\n"
+	"<!ENTITY xhArr \"&#x27FA;\">\n"
+	"<!ENTITY xharr \"&#x27F7;\">\n"
+	"<!ENTITY xi \"&#x3BE;\">\n"
+	"<!ENTITY xlArr \"&#x27F8;\">\n"
+	"<!ENTITY xlarr \"&#x27F5;\">\n"
+	"<!ENTITY xmap \"&#x27FC;\">\n"
+	"<!ENTITY xnis \"&#x22FB;\">\n"
+	"<!ENTITY xodot \"&#x2A00;\">\n"
+	"<!ENTITY xopf \"&#x1D569;\">\n"
+	"<!ENTITY xoplus \"&#x2A01;\">\n"
+	"<!ENTITY xotime \"&#x2A02;\">\n"
+	"<!ENTITY xrArr \"&#x27F9;\">\n"
+	"<!ENTITY xrarr \"&#x27F6;\">\n"
+	"<!ENTITY xscr \"&#x1D4CD;\">\n"
+	"<!ENTITY xsqcup \"&#x2A06;\">\n"
+	"<!ENTITY xuplus \"&#x2A04;\">\n"
+	"<!ENTITY xutri \"&#x25B3;\">\n"
+	"<!ENTITY xvee \"&#x22C1;\">\n"
+	"<!ENTITY xwedge \"&#x22C0;\">\n"
+	"<!ENTITY yacute \"&#xFD;\">\n"
+	"<!ENTITY yacy \"&#x44F;\">\n"
+	"<!ENTITY ycirc \"&#x177;\">\n"
+	"<!ENTITY ycy \"&#x44B;\">\n"
+	"<!ENTITY yen \"&#xA5;\">\n"
+	"<!ENTITY yfr \"&#x1D536;\">\n"
+	"<!ENTITY yicy \"&#x457;\">\n"
+	"<!ENTITY yopf \"&#x1D56A;\">\n"
+	"<!ENTITY yscr \"&#x1D4CE;\">\n"
+	"<!ENTITY yucy \"&#x44E;\">\n"
+	"<!ENTITY yuml \"&#xFF;\">\n"
+	"<!ENTITY zacute \"&#x17A;\">\n"
+	"<!ENTITY zcaron \"&#x17E;\">\n"
+	"<!ENTITY zcy \"&#x437;\">\n"
+	"<!ENTITY zdot \"&#x17C;\">\n"
+	"<!ENTITY zeetrf \"&#x2128;\">\n"
+	"<!ENTITY zeta \"&#x3B6;\">\n"
+	"<!ENTITY zfr \"&#x1D537;\">\n"
+	"<!ENTITY zhcy \"&#x436;\">\n"
+	"<!ENTITY zigrarr \"&#x21DD;\">\n"
+	"<!ENTITY zopf \"&#x1D56B;\">\n"
+	"<!ENTITY zscr \"&#x1D4CF;\">\n"
+	"<!ENTITY zwj \"&#x200D;\">\n"
+	"<!ENTITY zwnj \"&#x200C;\">\n"

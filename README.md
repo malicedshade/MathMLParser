@@ -21,11 +21,15 @@ Using the library is easy:
 
 ### MathML 3 XML and named characters
 
-`MML3Parser` uses SAX2 callbacks from libxml2 to build its Objective-C tree. Link `libxml2` (`-lxml2`) when using the static library. The named character data is built into the library and can be used offline without copying resources into the host app.
+`MML3Parser` uses Foundation’s `NSXMLParser` to build its Objective-C tree from XML events. `MML3Validator` checks the resulting tree in Full or Strict mode. The named character data is built into the library and can be used offline without copying resources into the host app.
 
 Standalone MathML 3 XML can use literal Unicode, numeric references, and the five predefined XML entities without a DOCTYPE. To use MathML named entities such as `&InvisibleTimes;`, declare the W3C MathML 3 DTD. Use `SYSTEM` with `http://www.w3.org/Math/DTD/mathml3/mathml3.dtd` or its HTTPS equivalent. You can also use `PUBLIC` with the exact public identifier `-//W3C//DTD MathML 3.0//EN` and one of those system identifiers. The declaration name must match the qualified `math` root name.
 
 The parser recognizes those identifiers in both Full and Strict modes and resolves only the embedded character definitions. Other DOCTYPEs, internal subsets, and undeclared names produce XML errors. The parser never follows input-supplied DTD identifiers to files or network locations. [W3C character definitions and license](Tests/Resources/MathML3/SOURCES.md)
+
+The prolog check recognizes UTF-8, UTF-16, UTF-32, ASCII, ISO-8859, and Windows-1250 through Windows-1258 declarations. The XML bytes retain their original encoding when passed to Foundation.
+
+Run `python3 Tests/check-mathml3-grammar.py` with `xmllint` installed to check the shared XCTest fixtures against the pinned Full and Strict Relax NG schemas offline.
 
 ## Why only versions 2 and 3?
 No one uses version 1 at this point and its not even an XML specification anyway. Version 2 is practically in the grave but I imagine some books are old enough that they were never updated. Version 3 is what's currently recommended so that obvious. Version 4 is still in working draft, though that's looking to be the superior version when it releases.

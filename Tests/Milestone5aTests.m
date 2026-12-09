@@ -1,6 +1,4 @@
 #import <XCTest/XCTest.h>
-#import <libxml/parser.h>
-#import <libxml/relaxng.h>
 #import "MML3Parser.h"
 #import "MMLcString.h"
 #import "MMLpOperator.h"
@@ -12,83 +10,34 @@ static NSString *MathDocument(NSString *body)
 	return [NSString stringWithFormat:@"<math xmlns='%@'>%@</math>", MMLNamespaceValueString, body];
 }
 
-static void IgnoreSchemaDiagnostic(void *context, const char *message, ...)
-{
-	(void)context;
-	(void)message;
-}
-
 @interface Milestone5aTests : XCTestCase
 @end
 
 @implementation Milestone5aTests
 
-- (void)testOfflineFullAndStrictSchemasAgainstTheSameParserInputs
+- (void)testFullAndStrictParserResultsForOfflineGrammarFixtures
 {
-	// Each fixture lists Full and Strict schema expectations, then any different AST expectations.
-	NSArray<NSArray *> *fixtures = @[
-		@[@"<cn type='integer'>+12</cn>", @YES, @YES],
-		@[@"<apply><csymbol cd='arith1'>plus</csymbol><ci>x</ci><cn type='integer'>1</cn></apply>", @YES, @YES],
-		@[@"<bind><csymbol cd='fns1'>lambda</csymbol><bvar><ci>x</ci></bvar><ci>x</ci></bind>", @YES, @YES],
-		@[@"<cn type='rational'>22<sep/>7</cn>", @YES, @NO],
-		@[@"<apply><plus/><cn type='integer'>2</cn></apply>", @YES, @NO],
-		@[@"<mfrac><mi>x</mi><mn>2</mn></mfrac>", @YES, @NO],
-		@[@"<mrow><mi>x</mi><apply><plus/><ci>y</ci><cn>1</cn></apply></mrow>", @YES, @NO],
-		@[@"<apply><bvar><ci>x</ci></bvar><ci>x</ci></apply>", @NO, @NO],
-		@[@"<mfrac><mi>x</mi></mfrac>", @NO, @NO],
-		// Appendix A uses text for the value of a typed cn. The AST checks its lexical form.
-		@[@"<cn type='integer'>1.2</cn>", @YES, @YES, @NO, @NO],
-		@[@"<cn type='integer' base='2'>102</cn>", @YES, @NO, @NO, @NO],
-		@[@"<cn type='rational'>22</cn>", @YES, @NO, @NO, @NO],
-		// Attribute datatypes are part of the milestone 7 coverage audit.
-		@[@"<mi mathvariant='unknown'>x</mi>", @NO, @NO, @YES, @NO],
-	];
+	NSURL *url = [[NSBundle bundleForClass:self.class]
+		URLForResource:@"GrammarFixtures" withExtension:@"plist" subdirectory:@"MathML3"];
+	XCTAssertNotNil(url);
+	NSArray<NSDictionary *> *fixtures = url ? [NSArray arrayWithContentsOfURL:url] : nil;
+	XCTAssertTrue(fixtures.count > 0);
+
 	MML3Parser *parser = [[MML3Parser alloc] initWithOptions:0 atLocation:nil];
-	NSBundle *bundle = [NSBundle bundleForClass:self.class];
-	NSArray<NSString *> *schemaNames = @[@"mathml3", @"strict-content"];
-	for (MMLParsingMode mode = MMLParsingModeDefault; mode <= MMLParsingModeStrict; mode++)
+	for (NSDictionary *fixture in fixtures)
 	{
-		NSURL *url = [bundle URLForResource:schemaNames[mode] withExtension:@"rng" subdirectory:@"MathML3"];
-		XCTAssertNotNil(url);
-		if (!url)
-			return;
-		xmlRelaxNGParserCtxtPtr schemaParser = xmlRelaxNGNewParserCtxt(url.fileSystemRepresentation);
-		XCTAssertTrue(schemaParser != NULL);
-		if (!schemaParser)
-			return;
-		xmlRelaxNGPtr schema = xmlRelaxNGParse(schemaParser);
-		xmlRelaxNGFreeParserCtxt(schemaParser);
-		XCTAssertTrue(schema != NULL);
-		if (!schema)
-			return;
-		xmlRelaxNGValidCtxtPtr validator = xmlRelaxNGNewValidCtxt(schema);
-		XCTAssertTrue(validator != NULL);
-		if (validator)
+		NSString *body = fixture[@"body"];
+		NSData *source = [MathDocument(body) dataUsingEncoding:NSUTF8StringEncoding];
+		NSArray<NSNumber *> *expectations = fixture[@"parser"] ?: fixture[@"schema"];
+		for (MMLParsingMode mode = MMLParsingModeDefault; mode <= MMLParsingModeStrict; mode++)
 		{
-			xmlRelaxNGSetValidErrors(validator, IgnoreSchemaDiagnostic, IgnoreSchemaDiagnostic, NULL);
-			for (NSArray *fixture in fixtures)
-			{
-				NSString *body = fixture[0];
-				NSData *source = [MathDocument(body) dataUsingEncoding:NSUTF8StringEncoding];
-				xmlDocPtr doc = xmlReadMemory(source.bytes, (int)source.length, NULL, NULL, XML_PARSE_NONET);
-				XCTAssertTrue(doc != NULL, @"%@", body);
-				if (!doc)
-					continue;
-				int status = xmlRelaxNGValidateDoc(validator, doc);
-				xmlFreeDoc(doc);
-				BOOL expectedSchema = [fixture[1 + mode] boolValue];
-				BOOL expectedAST = fixture.count == 5 ? [fixture[3 + mode] boolValue] : expectedSchema;
-				XCTAssertTrue(status >= 0, @"Schema evaluation failed for %@ in mode %lu", body, (unsigned long)mode);
-				XCTAssertEqual(status == 0, expectedSchema, @"%@ in mode %lu", body, (unsigned long)mode);
-				NSError *error = nil;
-				MMLMathNode *root = [parser parse:source mode:mode error:&error];
-				XCTAssertEqual(root != nil, expectedAST, @"%@ in mode %lu: %@", body, (unsigned long)mode, error);
-				if (!expectedAST)
-					XCTAssertEqual(error.code, MMLParseErrorVerificationFailed);
-			}
-			xmlRelaxNGFreeValidCtxt(validator);
+			NSError *error = nil;
+			MMLMathNode *root = [parser parse:source mode:mode error:&error];
+			BOOL accepted = expectations[mode].boolValue;
+			XCTAssertEqual(root != nil, accepted, @"%@ in mode %lu: %@", body, (unsigned long)mode, error);
+			if (!accepted)
+				XCTAssertEqual(error.code, MMLParseErrorVerificationFailed);
 		}
-		xmlRelaxNGFree(schema);
 	}
 }
 
@@ -131,6 +80,7 @@ static void IgnoreSchemaDiagnostic(void *context, const char *message, ...)
 
 - (void)testUndeclaredEntitiesAndUnsupportedDoctypesAreErrorsInBothModes
 {
+	NSString *allowedSystemID = @"<!DOCTYPE math SYSTEM 'https://www.w3.org/Math/DTD/mathml3/mathml3.dtd'>";
 	NSArray<NSString *> *sources = @[
 		MathDocument(@"<cs>&InvisibleTimes;</cs>"),
 		MathDocument(@"<cs href='&InvisibleTimes;'>x</cs>"),
@@ -146,6 +96,9 @@ static void IgnoreSchemaDiagnostic(void *context, const char *message, ...)
 		[@"<?xml version='1.0' standalone='yes'?>" stringByAppendingString:
 			[W3CMathMLDoctype stringByAppendingString:MathDocument(@"<cs>&InvisibleTimes;</cs>")]],
 		MathDocument(@"<unbound:ci>x</unbound:ci>"),
+		[W3CMathMLDoctype stringByAppendingString:[allowedSystemID stringByAppendingString:MathDocument(@"<ci>x</ci>")]],
+		[@"<!-- malformed -- comment -->" stringByAppendingString:MathDocument(@"<ci>x</ci>")],
+		[@"<?xml version='1.0' encoding='UTF-7'?>" stringByAppendingString:MathDocument(@"<ci>x</ci>")],
 	];
 	MML3Parser *parser = [[MML3Parser alloc] initWithOptions:0 atLocation:nil];
 	for (MMLParsingMode mode = MMLParsingModeDefault; mode <= MMLParsingModeStrict; mode++)
@@ -163,6 +116,21 @@ static void IgnoreSchemaDiagnostic(void *context, const char *message, ...)
 		MMLNode *token = root.contents.firstObject;
 		XCTAssertEqualObjects(token.contents, (@[@"<&>"]));
 	}
+}
+
+- (void)testPrologPreservesEncodingAndSkipsCommentsAndProcessingInstructions
+{
+	NSString *prolog = @"<?xml version='1.0' encoding='ISO-8859-1'?>"
+		"<!-- <!DOCTYPE math SYSTEM 'file:///unused.dtd'> -->"
+		"<?fixture <!DOCTYPE ignored> ?>";
+	NSString *xml = [prolog stringByAppendingString:
+		[W3CMathMLDoctype stringByAppendingString:MathDocument(@"<cs>caf\u00E9&InvisibleTimes;</cs>")]];
+	MML3Parser *parser = [[MML3Parser alloc] initWithOptions:0 atLocation:nil];
+	NSError *error = nil;
+	MMLMathNode *root = [parser parse:[xml dataUsingEncoding:NSISOLatin1StringEncoding]
+		mode:MMLParsingModeStrict error:&error];
+	XCTAssertNotNil(root, @"%@", error);
+	XCTAssertEqualObjects(((MMLcString *)root.contents.firstObject).text, @"caf\u00E9\u2062");
 }
 
 @end

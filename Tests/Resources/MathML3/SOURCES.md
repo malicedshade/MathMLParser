@@ -4,8 +4,10 @@ The five `mathml3*.rng` files are from the W3C MathML 3 Recommendation schema ar
 
 Archive SHA-256 `1ea59a8d772702f88a6e7d3adf4f15128bb1ae184d4e93cd6846f3675ddc28a4`.
 
-`MathMLParser/Version 3/MML3NamedEntities.inc` embeds the W3C `htmlmathml-f.ent` definitions referenced by the MathML 3 DTD. On December 7, 2026, the definitions were converted to name and replacement pairs for libxml2. The conversion decodes the numeric references in each declaration once, just as XML would when reading a DTD. This preserves both escaped replacement text and the XML rules for normalizing attribute whitespace. The five predefined XML entities are supplied by libxml2. [W3C entity definitions](https://www.w3.org/2003/entities/2007/htmlmathml-f.ent)
+`MathMLParser/Version 3/MML3NamedEntities.inc` embeds the W3C `htmlmathml-f.ent` definitions referenced by the MathML 3 DTD. On December 8, 2026, the data was formatted as ASCII declarations for a library-supplied internal subset. The declarations preserve the XML replacement text and attribute whitespace behavior. Foundation supplies the five predefined XML entities. [W3C entity definitions](https://www.w3.org/2003/entities/2007/htmlmathml-f.ent)
 
 Entity source SHA-256 `2386f81bddc8bc0afc2c76c4a181e255d10af100d952fddcba04c02e3d8e532b`.
 
 The upstream materials are distributed under the [W3C Software Notice and License](W3C-LICENSE.txt).
+
+`GrammarFixtures.plist` holds test expressions with Full and Strict expectations for the schemas and, where they differ, for the parser. The XCTest target and `Tests/check-mathml3-grammar.py` read those same expressions.

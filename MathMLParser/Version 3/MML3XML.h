@@ -1,14 +1,7 @@
-#ifndef MML3XML_h
-#define MML3XML_h
+#import <Foundation/Foundation.h>
 
-#include <libxml/parser.h>
+NS_ASSUME_NONNULL_BEGIN
 
-typedef struct {
-	void *userData;
-	const char *doctypeError;
-} MML3XMLContext;
+NSData * _Nullable MML3PrepareXML(NSData *data, NSString * _Nullable * _Nonnull reason);
 
-xmlParserCtxtPtr MML3CreateXMLParser(MML3XMLContext *context);
-void MML3FreeXMLParser(xmlParserCtxtPtr parser);
-
-#endif
+NS_ASSUME_NONNULL_END
