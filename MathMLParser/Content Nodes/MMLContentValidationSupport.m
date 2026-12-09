@@ -1,6 +1,7 @@
 #import "MMLContentNode+Internal.h"
 #import "MMLNode+Internal.h"
 #import "MMLPresentationNode.h"
+#import "MMLSemantics.h"
 
 BOOL MMLContentChildHasName(id item, NSString *name)
 {
@@ -39,6 +40,8 @@ BOOL MMLContentTextMatchesPattern(NSString *text, NSString *pattern)
 
 BOOL MMLIsPresentationTokenChild(id item)
 {
+	if ([item isKindOfClass:MMLSemantics.class])
+		return MMLIsMathExpression(item) && MMLIsPresentationTokenChild([(MMLSemantics *)item primaryExpression]);
 	return [item isKindOfClass:MMLPresentationNode.class] &&
 		(MMLIsMathExpression(item) || MMLContentChildHasName(item, @"mglyph"));
 }

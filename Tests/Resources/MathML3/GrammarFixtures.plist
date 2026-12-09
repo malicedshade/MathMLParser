@@ -139,5 +139,92 @@
 			<false/>
 		</array>
 	</dict>
+	<dict>
+		<key>body</key>
+		<string>&lt;semantics&gt;&lt;ci&gt;x&lt;/ci&gt;&lt;annotation&gt;label&lt;/annotation&gt;&lt;annotation-xml&gt;&lt;ci&gt;y&lt;/ci&gt;&lt;payload xmlns='urn:example'&gt;text&lt;/payload&gt;&lt;/annotation-xml&gt;&lt;/semantics&gt;</string>
+		<key>schema</key>
+		<array>
+			<true/>
+			<true/>
+		</array>
+	</dict>
+	<dict>
+		<key>body</key>
+		<string>&lt;semantics&gt;&lt;ci&gt;x&lt;/ci&gt;&lt;annotation-xml&gt;&lt;mi&gt;x&lt;/mi&gt;&lt;/annotation-xml&gt;&lt;/semantics&gt;</string>
+		<key>schema</key>
+		<array>
+			<true/>
+			<false/>
+		</array>
+	</dict>
+	<dict>
+		<key>body</key>
+		<string>&lt;semantics&gt;&lt;ci&gt;x&lt;/ci&gt;&lt;annotation-xml&gt;&lt;set&gt;&lt;ci&gt;x&lt;/ci&gt;&lt;/set&gt;&lt;/annotation-xml&gt;&lt;/semantics&gt;</string>
+		<key>schema</key>
+		<array>
+			<true/>
+			<false/>
+		</array>
+	</dict>
+	<dict>
+		<key>body</key>
+		<string>&lt;apply&gt;&lt;csymbol cd='arith1'&gt;plus&lt;/csymbol&gt;&lt;semantics&gt;&lt;mi&gt;x&lt;/mi&gt;&lt;annotation-xml&gt;&lt;ci&gt;x&lt;/ci&gt;&lt;/annotation-xml&gt;&lt;/semantics&gt;&lt;/apply&gt;</string>
+		<key>schema</key>
+		<array>
+			<false/>
+			<false/>
+		</array>
+		<key>parser</key>
+		<array>
+			<true/>
+			<false/>
+		</array>
+	</dict>
+	<dict>
+		<key>body</key>
+		<string>&lt;csymbol cd='arith1'&gt; &lt;ci&gt;x&lt;/ci&gt; &lt;/csymbol&gt;</string>
+		<key>schema</key>
+		<array>
+			<false/>
+			<false/>
+		</array>
+		<key>parser</key>
+		<array>
+			<true/>
+			<false/>
+		</array>
+	</dict>
+	<dict>
+		<key>body</key>
+		<string>&lt;ci&gt;a&lt;semantics&gt;&lt;mi&gt;x&lt;/mi&gt;&lt;/semantics&gt;b&lt;/ci&gt;</string>
+		<key>schema</key>
+		<array>
+			<false/>
+			<false/>
+		</array>
+		<key>parser</key>
+		<array>
+			<true/>
+			<false/>
+		</array>
+	</dict>
+	<dict>
+		<key>body</key>
+		<string>&lt;mrow&gt;&lt;bvar&gt;&lt;ci&gt;x&lt;/ci&gt;&lt;/bvar&gt;&lt;/mrow&gt;</string>
+		<key>schema</key>
+		<array>
+			<false/>
+			<false/>
+		</array>
+	</dict>
+	<dict>
+		<key>body</key>
+		<string>&lt;semantics&gt;&lt;ci&gt;x&lt;/ci&gt;&lt;annotation-xml&gt;&lt;foreign xmlns='urn:example'&gt;&lt;m:ci xmlns:m='http://www.w3.org/1998/Math/MathML'&gt;y&lt;/m:ci&gt;&lt;/foreign&gt;&lt;/annotation-xml&gt;&lt;/semantics&gt;</string>
+		<key>schema</key>
+		<array>
+			<false/>
+			<false/>
+		</array>
+	</dict>
 </array>
 </plist>

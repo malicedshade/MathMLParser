@@ -2,9 +2,9 @@
 
 ## Resume here
 
-- **Current milestone** — 5a. Establish offline grammar checks and named-entity handling.
-- **Next action** — Run the `MathMLParser` scheme’s XCTest suite on macOS. Confirm Foundation expands the pinned entities with external resolution disabled and preserves XML error classification before starting milestone 6.
-- **Last verified** — The runtime uses `NSXMLParser` again. The Foundation prolog code passed a Linux GNUstep probe covering approved named references in UTF-8, UTF-16 and ISO-8859-1 and rejection of unsupported declarations. The offline Relax NG check matched all 13 shared fixtures in both profiles. A separate XML probe compared all 2,125 named character values in text and attributes. Running the XCTest suite against Apple Foundation is pending.
+- **Current milestone** — 6. Complete mixed and parallel markup.
+- **Next action** — Run the `MathMLParser` scheme’s XCTest suite on macOS. Record native results for milestones 5a and 6 before closing their acceptance checks.
+- **Last verified** — Stage 6 has source changes and XCTest fixtures for mixed markup, semantic annotations, and Strict validation of alternates. Linux checks cover the shared Relax NG fixtures and XML namespace events. Stage 5a's Linux checks verified the Foundation prolog and all 2,125 character names. Running the XCTest suite against Apple Foundation is pending.
 - **Open decisions** — Which W3C test cases to import for milestone 8.
 
 Check off a task when its acceptance check passes. Before pausing, update this section with the next concrete action, the last check and result, and any blocker. Record the relevant commit or fixture beside the milestone when it is available.
@@ -118,6 +118,8 @@ The `Milestone5Tests` cases exercise the Content inventory, run profile fixtures
 - [ ] Apply Strict Content validation to the primary expression and to every MathML branch in `annotation-xml`. Reject Presentation markup and Full-only Content in those branches. Allow text annotations and foreign XML payloads where the common grammar permits them. Use Full mode to preserve a Strict primary expression paired with a Presentation or Full-only MathML alternate.
 
 **Acceptance check** — Parse a Presentation row containing a Content application and a Content token with interleaved Presentation markup. Reject a standalone `bvar` in a Presentation row. Run the same `semantics` fixtures in both modes. Include a Presentation primary, a Strict primary with a Presentation alternate, a Strict primary with a Full-only Content alternate, and a Strict primary with Strict MathML, text, and foreign XML annotations. Verify that each branch remains accessible in Full and that Strict identifies the offending branch on rejection.
+
+`Milestone6Tests` covers these cases, inherited and redeclared foreign namespaces, text and URL metadata, and annotation references. The [coverage checklist](MATHML3_AST_COVERAGE.md#milestone-6-mixed-and-parallel-markup) records the Chapter 5 cases that differ from the pinned schemas. Native XCTest acceptance is pending.
 
 ## 7. Verify full input coverage and update the public contract
 

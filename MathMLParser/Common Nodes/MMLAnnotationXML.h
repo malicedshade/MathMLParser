@@ -6,12 +6,13 @@
 //
 
 #import "MMLAnnotationNode.h"
+#import "MMLForeignXMLNode.h"
 #import "MMLNodeCommonMethods.h"
 
 /// This element holds XML based markup for extra representations within a `semantics` element.
 @interface MMLAnnotationXML : MMLAnnotationNode <MMLNodeCommonMethods>
 
 /// `annotation-xml.model = (MathExpression | anyElement)*`
-@property (strong, nullable) NSArray<__kindof MMLNode *> *model;
+@property (strong, nonnull, readonly) NSArray<__kindof MMLNode *> *model;
 
 @end

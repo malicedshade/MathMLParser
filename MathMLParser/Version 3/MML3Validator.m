@@ -24,6 +24,9 @@ static NSError *MMLValidationError(MMLNode *node, NSString *rule, MMLParsingMode
 static NSError *MMLCheckTree(MMLNode *node, MMLParsingMode mode, NSMutableDictionary<NSString *, MMLNode *> *identifiers,
 							NSMutableArray<MMLcShare *> *shares)
 {
+	if ([node isKindOfClass:MMLForeignXMLNode.class])
+		return nil; // The foreign node constructor allows only foreign descendants and text.
+
 	if (![node.namespaceURI isEqualToString:MMLNamespaceValueString])
 		return MMLValidationError(node, @"Expected the MathML namespace.", mode);
 
@@ -43,7 +46,7 @@ static NSError *MMLCheckTree(MMLNode *node, MMLParsingMode mode, NSMutableDictio
 			[shares addObject:(MMLcShare *)node];
 	}
 	else if (mode == MMLParsingModeStrict && ![node isKindOfClass:MMLMathNode.class] &&
-			 ![node isKindOfClass:MMLSemantics.class])
+			 ![node isKindOfClass:MMLSemantics.class] && ![node isKindOfClass:MMLAnnotationNode.class])
 		return MMLValidationError(node, @"Presentation markup is outside the Strict Content expression tree.", mode);
 
 	for (id child in node.contents)
@@ -52,7 +55,15 @@ static NSError *MMLCheckTree(MMLNode *node, MMLParsingMode mode, NSMutableDictio
 		{
 			NSError *error = MMLCheckTree(child, mode, identifiers, shares);
 			if (error)
+			{
+				if ([node isKindOfClass:MMLAnnotationXML.class] && !error.userInfo[NSLocalizedFailureReasonErrorKey])
+				{
+					NSMutableDictionary *details = [error.userInfo mutableCopy];
+					details[NSLocalizedFailureReasonErrorKey] = @"The element is within an annotation-xml branch.";
+					return [NSError errorWithDomain:error.domain code:error.code userInfo:details];
+				}
 				return error;
+			}
 		}
 	}
 	return nil;

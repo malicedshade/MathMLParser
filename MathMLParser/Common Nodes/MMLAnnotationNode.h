@@ -10,10 +10,11 @@
 /// Root abstract class for `MMLAnnotation` and `MMLAnnotationXML`.
 @interface MMLAnnotationNode : MMLNode
 
-@property (strong, nullable) NSString *cd;
-@property (strong, nullable) NSString *name;
-@property NSStringEncoding encoding;
-@property (strong, nullable) NSURL *definitionURL;
-@property (strong, nullable) NSURL *src;
+@property (copy, nullable, readonly) NSString *cd;
+@property (copy, nullable, readonly) NSString *name;
+/// An annotation format label such as application/openmath+xml.
+@property (copy, nullable, readonly) NSString *encoding;
+@property (strong, nullable, readonly) NSURL *definitionURL;
+@property (strong, nullable, readonly) NSURL *src;
 
 @end

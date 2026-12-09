@@ -53,7 +53,8 @@
 
 @property (strong, nullable, readonly) NSString *name;
 @property (strong, nullable, readonly) NSString *cd;
-@property (readonly) NSStringEncoding encoding;
+/// An annotation format label such as MathML-Content or application/x-tex.
+@property (copy, nullable, readonly) NSString *encoding;
 @property (strong, nullable, readonly) NSURL *definitionURL;
 /**
  Depending on the context this node is in, this will be any of the following types:
@@ -74,8 +75,10 @@
  Becuase it's possible to have more than one expression in a node, this field is an array.
  */
 @property (strong, nullable, readonly) NSArray<__kindof MMLNode *> *content;
+// NOTE: The grammar requires exactly one primary expression. The content array is a compatibility view.
+@property (strong, nonnull, readonly) MMLNode *primaryExpression;
 /// This array contains either `MMLAnnotation` or `MMLAnnotationXML`.
-@property (strong, nullable, readonly) NSArray<__kindof MMLAnnotationNode *> *annotations;
+@property (strong, nonnull, readonly) NSArray<__kindof MMLAnnotationNode *> *annotations;
 
 @end
 

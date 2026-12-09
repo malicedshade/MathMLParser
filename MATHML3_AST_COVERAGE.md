@@ -12,14 +12,18 @@ Keep whole-tree reference checks in `Milestone5Tests`. A missing same-document `
 
 The XML input policy rejects caller-supplied DTD declarations other than the supported W3C MathML 3 declaration without an internal subset. Test fixtures for this policy are separate from the grammar comparisons.
 
+## Milestone 6 mixed and parallel markup
+
+The parser follows MathML 3 Chapter 5 for Presentation expressions embedded in Content through `semantics`, including a Presentation-primary wrapper in a Content token. It also permits complete Content expressions as the payload of a Full `csymbol`, with only XML whitespace around those children. The pinned Full schema rejects these cases. The shared fixtures record the differences. Strict checks every directly annotated MathML branch, while foreign payloads follow the common grammar and contain foreign elements and text. [MathML 3 Chapter 5](https://www.w3.org/TR/MathML3/chapter5.html)
+
 ## Element inventory
 
 | Element | Profile | Constructed representation | Explicit attributes | Child rules | Fixture |
 | --- | --- | --- | --- | --- | --- |
 | `abs` | Full Content | `MMLcUnaryArith` | XML strings retained | Empty operator or constant | `Milestone5Tests` |
 | `and` | Full Content | `MMLcNaryLogical` | XML strings retained | Empty operator or constant | `Milestone5Tests` |
-| `annotation` | Shared | — | — | — | — |
-| `annotation-xml` | Shared | — | — | — | — |
+| `annotation` | Shared | `MMLAnnotation` | XML strings retained, with annotation format and resolved URL views | Text or an empty external reference | `Milestone6Tests` |
+| `annotation-xml` | Shared | `MMLAnnotationXML` | XML strings retained, with annotation format and resolved URL views | Ordered MathML alternatives and foreign XML elements | `Milestone6Tests` |
 | `apply` | Full + Strict Content | `MMLcApply` | XML strings retained | Operator, bound variables, qualifiers, and arguments | `Milestone5Tests` |
 | `approx` | Full Content | `MMLcApprox` | XML strings retained | Empty operator or constant | `Milestone5Tests` |
 | `arccos` | Full Content | `MMLcUnaryElementary` | XML strings retained | Empty operator or constant | `Milestone5Tests` |
@@ -56,7 +60,7 @@ The XML input policy rejects caller-supplied DTD declarations other than the sup
 | `cs` | Full + Strict Content | `MMLcString` | XML strings retained | Literal text | `Milestone5Tests` |
 | `csc` | Full Content | `MMLcUnaryElementary` | XML strings retained | Empty operator or constant | `Milestone5Tests` |
 | `csch` | Full Content | `MMLcUnaryElementary` | XML strings retained | Empty operator or constant | `Milestone5Tests` |
-| `csymbol` | Full + Strict Content | `MMLcSymbol` | XML strings retained | Symbol text and dictionary; Full allows Presentation children | `Milestone5Tests` |
+| `csymbol` | Full + Strict Content | `MMLcSymbol` | XML strings retained | Symbol text and dictionary. Full allows text with Presentation markup or a Content payload. | `Milestone5Tests`, `Milestone6Tests` |
 | `curl` | Full Content | `MMLcUnaryVec` | XML strings retained | Empty operator or constant | `Milestone5Tests` |
 | `declare` | Full Content | `MMLcDeclare` | XML strings retained | Legacy nonempty sequence of expressions | `Milestone5Tests` |
 | `degree` | Full Content | `MMLcDegree` | XML strings retained | Single qualifier expression | `Milestone5Tests` |
@@ -188,7 +192,7 @@ The XML input policy rejects caller-supplied DTD declarations other than the sup
 | `sec` | Full Content | `MMLcUnaryElementary` | XML strings retained | Empty operator or constant | `Milestone5Tests` |
 | `sech` | Full Content | `MMLcUnaryElementary` | XML strings retained | Empty operator or constant | `Milestone5Tests` |
 | `selector` | Full Content | `MMLcSelector` | XML strings retained | Empty operator or constant | `Milestone5Tests` |
-| `semantics` | Shared | `MMLSemantics` | Snapshot | Ordered contents; primary/annotation roles pending | — |
+| `semantics` | Shared | `MMLSemantics` | XML strings retained, with annotation format and key views | One primary MathML expression followed by ordered annotations | `Milestone6Tests` |
 | `sep` | Full Content | `MMLContentNode` | XML strings retained | Empty numeric separator | `Milestone5Tests` |
 | `set` | Full Content | `MMLcSet` | XML strings retained | Bound variables, domain qualifiers, and expressions | `Milestone5Tests` |
 | `setdiff` | Full Content | `MMLcBinarySet` | XML strings retained | Empty operator or constant | `Milestone5Tests` |

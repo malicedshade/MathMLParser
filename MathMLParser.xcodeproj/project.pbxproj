@@ -256,6 +256,9 @@
 		7B1510012E02841900C67C51 /* MML3XML.m in Sources */ = {isa = PBXBuildFile; fileRef = 7B1510022E02841900C67C51 /* MML3XML.m */; };
 		7B1510052E02841900C67C51 /* MathML3 in Resources */ = {isa = PBXBuildFile; fileRef = 7B1510062E02841900C67C51 /* MathML3 */; };
 		7B1510082E02841900C67C51 /* Milestone5aTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 7B1510092E02841900C67C51 /* Milestone5aTests.m */; };
+		7B1520042E02842000C67C51 /* MMLForeignXMLNode.h in Headers */ = {isa = PBXBuildFile; fileRef = 7B1520012E02842000C67C51 /* MMLForeignXMLNode.h */; };
+		7B1520052E02842000C67C51 /* MMLForeignXMLNode.m in Sources */ = {isa = PBXBuildFile; fileRef = 7B1520022E02842000C67C51 /* MMLForeignXMLNode.m */; };
+		7B1520062E02842000C67C51 /* Milestone6Tests.m in Sources */ = {isa = PBXBuildFile; fileRef = 7B1520032E02842000C67C51 /* Milestone6Tests.m */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -532,6 +535,9 @@
 		7B1510042E02841900C67C51 /* MML3NamedEntities.inc */ = {isa = PBXFileReference; lastKnownFileType = text; path = MML3NamedEntities.inc; sourceTree = "<group>"; };
 		7B1510062E02841900C67C51 /* MathML3 */ = {isa = PBXFileReference; lastKnownFileType = folder; name = MathML3; path = Resources/MathML3; sourceTree = "<group>"; };
 		7B1510092E02841900C67C51 /* Milestone5aTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = Milestone5aTests.m; sourceTree = "<group>"; };
+		7B1520012E02842000C67C51 /* MMLForeignXMLNode.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MMLForeignXMLNode.h; sourceTree = "<group>"; };
+		7B1520022E02842000C67C51 /* MMLForeignXMLNode.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = MMLForeignXMLNode.m; sourceTree = "<group>"; };
+		7B1520032E02842000C67C51 /* Milestone6Tests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = Milestone6Tests.m; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -913,7 +919,9 @@
 				00AAD25E2BD7A18700F3D12F /* MMLAnnotation.h */,
 				00AAD25F2BD7A18700F3D12F /* MMLAnnotation.m */,
 				00AAD25A2BD79F7000F3D12F /* MMLAnnotationXML.h */,
+				7B1520012E02842000C67C51 /* MMLForeignXMLNode.h */,
 				00AAD25B2BD79F7000F3D12F /* MMLAnnotationXML.m */,
+				7B1520022E02842000C67C51 /* MMLForeignXMLNode.m */,
 				00AAD2562BD79EEE00F3D12F /* MMLSemantics.h */,
 				00AAD2572BD79EEE00F3D12F /* MMLSemantics.m */,
 			);
@@ -929,6 +937,7 @@
 				7B1490052E02841700C67C51 /* Milestone4Tests.m */,
 				7B1500092E02841800C67C51 /* Milestone5Tests.m */,
 				7B1510092E02841900C67C51 /* Milestone5aTests.m */,
+				7B1520032E02842000C67C51 /* Milestone6Tests.m */,
 				7B1510062E02841900C67C51 /* MathML3 */,
 			);
 			path = Tests;
@@ -1016,6 +1025,7 @@
 				00C6886D2C06754900DCCAB7 /* MMLcSetListConstructor.h in Headers */,
 				00FD5E3C2C053D9B0045163A /* MMLcPiece.h in Headers */,
 				00AAD25C2BD79F7000F3D12F /* MMLAnnotationXML.h in Headers */,
+				7B1520042E02842000C67C51 /* MMLForeignXMLNode.h in Headers */,
 				00AB3FF62BE3937D0071EBEC /* MMLpOperator.h in Headers */,
 				00FD5E902C05A9C90045163A /* MMLcNaryLogical.h in Headers */,
 				00BF4B6C2BE0C73600E3742B /* MMLNodeCommonMethods.h in Headers */,
@@ -1234,6 +1244,7 @@
 				004FE53A2B2F0EBE00AC6395 /* MMLcApply.m in Sources */,
 				0041150E2BF347D8008048CC /* MMLcSymbol.m in Sources */,
 				00AAD25D2BD79F7000F3D12F /* MMLAnnotationXML.m in Sources */,
+				7B1520052E02842000C67C51 /* MMLForeignXMLNode.m in Sources */,
 				00FD5E892C05A82E0045163A /* MMLcNaryMinMax.m in Sources */,
 				00AFCD852BFDC7C500EA0038 /* MMLpStackRow.m in Sources */,
 				00FD5E412C053E0A0045163A /* MMLcOtherwise.m in Sources */,
@@ -1285,6 +1296,7 @@
 				7B1490042E02841700C67C51 /* Milestone4Tests.m in Sources */,
 				7B1500082E02841800C67C51 /* Milestone5Tests.m in Sources */,
 				7B1510082E02841900C67C51 /* Milestone5aTests.m in Sources */,
+				7B1520062E02842000C67C51 /* Milestone6Tests.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

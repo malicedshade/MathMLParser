@@ -209,7 +209,7 @@ BOOL MMLContentAllowsText(NSString *name)
 BOOL MMLIsContentExpression(id item)
 {
 	if ([item isKindOfClass:MMLSemantics.class])
-		return MMLIsContentExpression([item contents].firstObject);
+		return MMLIsMathExpression(item);
 	if (![item isKindOfClass:MMLContentNode.class])
 		return NO;
 

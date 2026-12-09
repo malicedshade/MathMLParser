@@ -55,11 +55,21 @@ static BOOL MMLIsNCName(id value)
 		return nil;
 	}
 
+	BOOL hasContent = NO;
+	BOOL hasPresentationOrText = NO;
 	for (id item in self.contents)
 	{
-		if (![item isKindOfClass:NSString.class] && !MMLIsPresentationTokenChild(item))
-			return @"This Content token accepts text or Presentation expressions.";
+		if ([item isKindOfClass:NSString.class])
+			hasPresentationOrText |= MMLContentTrimXMLWhitespace(item).length > 0;
+		else if (MMLIsPresentationTokenChild(item))
+			hasPresentationOrText = YES;
+		else if (MMLIsContentExpression(item))
+			hasContent = YES;
+		else
+			return @"csymbol accepts text with Presentation markup or complete Content expressions.";
 	}
+	if (hasContent && hasPresentationOrText)
+		return @"csymbol cannot combine Content expressions with text or Presentation markup.";
 	if (dictionary && !MMLIsNCName(dictionary))
 		return @"csymbol cd must be an XML NCName when supplied.";
 	return nil;

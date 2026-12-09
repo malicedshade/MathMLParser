@@ -6,9 +6,10 @@
 //
 
 #import "MMLAnnotationNode.h"
+#import "MMLNodeCommonMethods.h"
 
 /// This element holds non-XML markup for extra representations within a `semantics` element.
-@interface MMLAnnotation : MMLAnnotationNode
+@interface MMLAnnotation : MMLAnnotationNode <MMLNodeCommonMethods>
 
 @property (strong, nonnull, readonly) NSString *text;
 

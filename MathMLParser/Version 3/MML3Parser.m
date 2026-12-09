@@ -12,6 +12,7 @@
 #import "MML3Validator.h"
 #import "MML3XML.h"
 #import "MMLpToken.h"
+#import "MMLSemantics.h"
 
 static NSError *MML3ParseError(NSInteger code, NSString *description, NSError *underlyingError)
 {
@@ -38,12 +39,16 @@ static NSError *MML3StructuralError(NSString *name, NSInteger line, NSString *ru
 /// This just keeps track of what element name we're at.
 // NOTE: The name now lives alongside the attributes and contents of the open element.
 @property (copy, readonly) NSString *name;
+@property (copy, readonly) NSString *qualifiedName;
+@property (copy, readonly) NSDictionary<NSString *, NSString *> *namespaceBindings;
 @property (copy, readonly) NSDictionary<NSString *, id> *attributes;
 @property (strong, readonly) NSMutableArray *contents;
-@property (readonly, getter=isToken) BOOL token;
+@property (readonly) BOOL acceptsText;
 
 - (instancetype)initWithNodeClass:(Class)nodeClass
 							 name:(NSString *)name
+					qualifiedName:(NSString *)qualifiedName
+				namespaceBindings:(NSDictionary<NSString *, NSString *> *)namespaceBindings
 					   attributes:(NSDictionary<NSString *, id> *)attributes;
 - (void)appendText:(NSString *)text;
 
@@ -53,6 +58,8 @@ static NSError *MML3StructuralError(NSString *name, NSInteger line, NSString *ru
 
 - (instancetype)initWithNodeClass:(Class)nodeClass
 							 name:(NSString *)name
+					qualifiedName:(NSString *)qualifiedName
+				namespaceBindings:(NSDictionary<NSString *, NSString *> *)namespaceBindings
 					   attributes:(NSDictionary<NSString *, id> *)attributes
 {
 	self = [super init];
@@ -60,10 +67,12 @@ static NSError *MML3StructuralError(NSString *name, NSInteger line, NSString *ru
 	{
 		_nodeClass = nodeClass;
 		_name = [name copy];
+		_qualifiedName = [qualifiedName copy];
+		_namespaceBindings = [namespaceBindings copy];
 		_attributes = [attributes copy];
 		_contents = [NSMutableArray new];
-		_token = ([nodeClass isSubclassOfClass:MMLpToken.class] && ![name isEqualToString:MMLSpaceElementName]) ||
-			MMLContentAllowsText(name);
+		_acceptsText = ([nodeClass isSubclassOfClass:MMLpToken.class] && ![name isEqualToString:MMLSpaceElementName]) ||
+			MMLContentAllowsText(name) || nodeClass == MMLAnnotation.class || nodeClass == MMLForeignXMLNode.class;
 	}
 	return self;
 }
@@ -87,7 +96,7 @@ static NSError *MML3StructuralError(NSString *name, NSInteger line, NSString *ru
 /*
  These stacks are part of the building process. Since built nodes cannot be changed, we can only build at the end phase
  of data read.
- 
+
  The Attribute and Data Stacks are FILO stacks that get called upon to build nodes when didEndElement:... is called.
  These two stacks must remain synced: they must contain an equal amount of elements as the attributes and data at the same indicies are used to build a node.
  Due to the sync between the Attr/Data stacks, empty slots should be represented by nil and multidata by an array or dictionary (whichever is most applicable)..
@@ -96,17 +105,18 @@ e.g.:
  attrStack : _ _ X
  dataStack : _ _ X
  buildStack: X _ _
- 
+
  Element children are **always** represented with arrays becuase all elements can have either text or other elements as data. Even individual elements like <mo> can contain other elements.
- 
+
  The foundCharacters:... method will mostly be the main entry point for the latter.
  Elements that contain other elements have their main entry point at didEndElement:...
- 
+
  FIXME: I'm not sure if this will work the more I think about it. Take another look at it.
  The buildStack in particular may not be correct.
  */
 // NOTE: A single stack of frames replaces the synchronized stacks described above.
 @property (strong, readonly) NSMutableArray<MML3ParseFrame *> *frames;
+@property (strong, readonly) NSMutableDictionary<NSString *, NSString *> *pendingNamespaceBindings;
 @property (strong, readonly) NSCharacterSet *xmlWhitespace;
 @property (copy, readonly) NSURL *baseURL;
 @property (strong) MMLMathNode *root;
@@ -125,12 +135,19 @@ e.g.:
 	{
 		_baseURL = [baseURL copy];
 		_frames = [NSMutableArray new];
+		_pendingNamespaceBindings = [NSMutableDictionary new];
 		_xmlWhitespace = [NSCharacterSet characterSetWithCharactersInString:@" \t\r\n"];
 	}
 	return self;
 }
 
 #pragma mark - NSXMLParserDelegate
+
+- (void)parser:(NSXMLParser *)parser didStartMappingPrefix:(NSString *)prefix toURI:(NSString *)namespaceURI
+{
+	if (!self.error)
+		self.pendingNamespaceBindings[prefix ?: @""] = namespaceURI ?: @"";
+}
 
 - (void) parser:(NSXMLParser *)parser
 didStartElement:(NSString *)elementName
@@ -141,18 +158,36 @@ didStartElement:(NSString *)elementName
 	if (self.error)
 		return;
 
-	BOOL isRoot = self.frames.count == 0;
+	MML3ParseFrame *parent = self.frames.lastObject;
+	BOOL isRoot = parent == nil;
+	BOOL inMathML = [namespaceURI isEqualToString:MMLNamespaceValueString];
 	BOOL isMath = [elementName isEqualToString:MMLMathElementName];
-	if (![namespaceURI isEqualToString:MMLNamespaceValueString] || isRoot != isMath)
+	BOOL inForeignPayload = parent.nodeClass == MMLForeignXMLNode.class;
+	BOOL allowsForeign = inForeignPayload || parent.nodeClass == MMLAnnotationXML.class;
+
+	// @CLEANUP: This looks weird to me, refactor.
+	if ((isRoot && !(inMathML && isMath)) || (inMathML && !isRoot && isMath) ||
+		(inMathML && inForeignPayload) || (!inMathML && !allowsForeign))
 	{
-		NSString *description = [NSString stringWithFormat:@"Unexpected element <%@> at line %ld. The root must be <math> in the MathML namespace, and descendants must use that namespace.",
+		NSString *description = [NSString stringWithFormat:@"Unexpected element <%@> at line %ld. The root must be <math> in the MathML namespace. Foreign XML may occur in annotation-xml.",
 			qName ?: elementName, (long)parser.lineNumber];
 		self.error = MML3ParseError(MMLParseErrorUnexpectedElement, description, nil);
 		return;
 	}
 
-	Class nodeClass = isRoot ? MMLMathNode.class
-		: (MMLPresentationNodeClasses()[elementName] ?: MMLContentClassForElement(elementName));
+	Class nodeClass = Nil;
+	if (isRoot)
+		nodeClass = MMLMathNode.class;
+	else if (!inMathML)
+		nodeClass = MMLForeignXMLNode.class;
+	else if ([elementName isEqualToString:MMLSemanticsElementName])
+		nodeClass = MMLSemantics.class;
+	else if ([elementName isEqualToString:MMLAnnotationElementName])
+		nodeClass = MMLAnnotation.class;
+	else if ([elementName isEqualToString:MMLAnnotationXMLElementName])
+		nodeClass = MMLAnnotationXML.class;
+	else
+		nodeClass = MMLPresentationNodeClasses()[elementName] ?: MMLContentClassForElement(elementName);
 	if (!nodeClass)
 	{
 		NSString *description = [NSString stringWithFormat:@"MathML element <%@> at line %ld is outside the supported subset.",
@@ -160,12 +195,28 @@ didStartElement:(NSString *)elementName
 		self.error = MML3ParseError(MMLParseErrorUnsupportedMarkup, description, nil);
 		return;
 	}
+	if ([nodeClass isSubclassOfClass:MMLAnnotationNode.class] && parent.nodeClass != MMLSemantics.class)
+	{
+		self.error = MML3StructuralError(elementName, parser.lineNumber, @"Annotations must be children of semantics.");
+		return;
+	}
 
-	NSMutableDictionary<NSString *, id> *constructionAttributes = [attributes mutableCopy];
-	constructionAttributes[MMLNodeSourceNamespaceKey] = namespaceURI;
+	NSMutableDictionary<NSString *, id> *constructionAttributes = [attributes mutableCopy] ?: [NSMutableDictionary new];
+	constructionAttributes[MMLNodeSourceNamespaceKey] = namespaceURI ?: @"";
 	constructionAttributes[MMLNodeBaseURLKey] = self.baseURL;
+	NSDictionary<NSString *, NSString *> *bindings = parent.namespaceBindings ?:
+		@{@"xml": @"http://www.w3.org/XML/1998/namespace"};
+	if (self.pendingNamespaceBindings.count)
+	{
+		NSMutableDictionary *scopedBindings = [bindings mutableCopy];
+		[scopedBindings addEntriesFromDictionary:self.pendingNamespaceBindings];
+		[self.pendingNamespaceBindings removeAllObjects];
+		bindings = scopedBindings;
+	}
 	MML3ParseFrame *frame = [[MML3ParseFrame alloc] initWithNodeClass:nodeClass
 															 name:elementName
+													 qualifiedName:qName ?: elementName
+													 namespaceBindings:bindings
 													   attributes:constructionAttributes];
 	[self.frames addObject:frame];
 }
@@ -176,7 +227,7 @@ didStartElement:(NSString *)elementName
 		return;
 
 	MML3ParseFrame *frame = self.frames.lastObject;
-	if (frame.isToken)
+	if (frame.acceptsText)
 		[frame appendText:string];
 	else if (frame && [string stringByTrimmingCharactersInSet:self.xmlWhitespace].length)
 		self.error = MML3StructuralError(frame.name, parser.lineNumber, @"This element does not accept text.");
@@ -211,6 +262,10 @@ didStartElement:(NSString *)elementName
 	MMLNode *node;
 	if ([frame.nodeClass isSubclassOfClass:MMLContentNode.class])
 		node = MMLCreateContentNode(frame.name, frame.contents, frame.attributes);
+	else if (frame.nodeClass == MMLForeignXMLNode.class)
+		node = [[MMLForeignXMLNode alloc] initWithLocalName:frame.name qualifiedName:frame.qualifiedName
+			namespaceURI:frame.attributes[MMLNodeSourceNamespaceKey] namespaceBindings:frame.namespaceBindings
+			contents:frame.contents attributes:frame.attributes];
 	else
 	{
 		id<MMLNodeCommonMethods> allocatedNode = [frame.nodeClass alloc];
@@ -298,6 +353,7 @@ didStartElement:(NSString *)elementName
 	NSXMLParser *parser = [[NSXMLParser alloc] initWithData:parserData];
 	parser.delegate = session;
 	parser.shouldProcessNamespaces = YES;
+	parser.shouldReportNamespacePrefixes = YES;
 	parser.shouldResolveExternalEntities = NO;
 	parser.externalEntityResolvingPolicy = NSXMLParserResolveExternalEntitiesNever;
 
